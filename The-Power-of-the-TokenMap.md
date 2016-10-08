@@ -120,7 +120,7 @@ This behavior may seem overly complicated, but if it was any different it would 
 
 Prototypes are very useful. They allow a parent object to define a set of functions and attributes that will be accessible to all its child objects. But as JavaScript users know, they can do much more.
 
-There a few features for supporting prototypical inheritance, for instance all functions have access to a `this` pointer, allowing them to make changes on the TokenMap that contains them, and we also provide the functions `extend()` and `new()` that attempt to make prototypes to look more like classes.
+There are a few built-in features for supporting prototypical inheritance, for instance all functions receive as its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them. We also provide the functions `extend()` and `new()` that attempt to make prototypes to look more like classes.
 
 While the `extend(my_map)` function will return a child of `my_map`, `new(my_map)` will return a child of `my_map`, and if `my_map` has a function named `__init__` it will be used as a constructor on the newly created TokenMap.
 
