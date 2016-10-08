@@ -119,4 +119,10 @@ All built-in functions will receive a TokenMap as argument, in which all the val
 
 ### The `this` Reference
 
-Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called. Note that it is not always a TokenMap, it could also be a TokenList, or in the case of type-specific functions such as the string `len()` function, `this` will be set to the referred string.
+Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called.
+
+Note that it is not always a TokenMap, it could also be a TokenList, or in the case of type-specific functions such as the string `len()` function, `this` would be set to the referred string.
+
+# Type specific functions
+
+> Under construction
