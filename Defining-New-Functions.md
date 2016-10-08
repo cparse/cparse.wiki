@@ -49,36 +49,72 @@ struct MyStartupClass {
 
 ### Built-in Functions Features
 
-All built-in functions will receive a TokenMap as argument, in which all the actual values they will use will be stored as key-valued items. There are a total of 4 types of key-valued arguments a function will receive:
+All built-in functions will receive a TokenMap as argument, in which all the values they will have access to will be stored as key-valued items. There are a total of 4 types of key-valued arguments a function may receive:
 
-1. One item for each required argument.
+1. Named Positional Arguments:
+   
+   For each name passed to the CppFunction constructor as argument names, there will be a key-valued item
+   available on the function's scope with that name as would be expected. If the caller of the function
+   does not provide all the required values, those with no value will be set to `None`.
 
-   If the user does not provide one of the required arguments it's respective value will be set to None.
-
-2. One key-valued item will always be named "this".
-   This item will represent the TokenMap where the function called is stored in. If the function is not stored in
-   a TokenMap, it will point the the most local scope.
-
-3. One key-valued item will always be named "args", this argument will contain
-   any extra positional arguments passed to the function. For example if the fibonacci function above, was called like this:
+2. Extra Positional Arguments:
+   
+   If beyond the named positional arguments of the function, the caller pass more arguments the excess will
+   be piled up on a TokenList, and will be made available by the name of "args".
+   
+   For example if the `fibonacci` function described above, was called like this:
   
    ```C++
    calculator::calculate("fibonacci(10, 1, 2, 3)");
    ```
    
-   The "args" argument would contain the TokenList: `[1, 2, 3]`
+   Its "args" argument would contain the list: `[1, 2, 3]`
    
    This feature is useful when declaring functions that accept multiple arguments, like a `print()` or `sum()` function.
+
+3. Key-word arguments:
+
+   Key-word arguments are different from positional argument in 2 aspects:
    
-4. One key-valued item will always be named "kwargs", short for key-word arguments. This special feature is optional,
-   and can be removed from your programming language if you don't want it, but it works like Python key-word arguments.
-   The special operator used to generate key-word arguments is the `:`, so if one could call the fibonacci function
-   like this:
+   1. The order they are passed is not important
+   2. They must be passed as a pair of a string key, representing the argument name, followed by the argument value.
+     
+      For example we could call the `fibonacci` like this:
+      
+      ```C++
+      calculator::calculate("fibonacci('N': 10)");
+      ```
+   
+   This is useful for functions with many optional arguments, when often the caller will only want to use part of
+   these arguments. In that situation he can pass the optional arguments he want by name, and just ignore the ones
+   he does not want.
+   
+   Another important aspect of this feature is that it works as an extra documentation.
+   Passing arguments by name may help an unaware reader to better understand what the function
+   is expected to do with that argument.
+
+4. Extra key-word Arguments:
+
+   If the user passes key-word arguments whose name is not included on the named arguments of the function, they
+   will be stored on a special TokenMap available through the name of "kwargs".
+   
+   This is useful in some cases, when the function cannot know in advance the names of the arguments
+   it will receive. It may be hard to imagine such a function but in such cases it is a relief to
+   have this feature to help you. As a simple example of such a situation we have the built-in function
+   for constructing maps:
+
+   ```C++
+   calculator::calculate("my_map = map('atrb1': 1, 'atrb2': 2)");
+   ```
+   
+   If in a function like `fibonacci` we would pass extra key-word arguments like this:
 
    ```C++
    calculator::calculate("fibonacci('N':10, 'a':1, 'b':2, 'c':3)");
    ```
 
-   This would result in a kwargs containing the TokenMap: `{ "a": 1, "b": 2, "c": 3 }`.
-   Note that if the key of the argument is one of the required arguments (e.g. 'N') it won't appear on kwargs,
-   but instead as the value of the respective argument. So the call above would return the same as `fibonacci(10)`.
+   They would be available under the `kwargs` TokenMap that would look like this: `{ "a": 1, "b": 2, "c": 3 }`.
+
+### The `this` Reference
+
+Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called. Note that it is not always a TokenMap, it could also be a TokenList, or in the case of type-specific functions such as the string `len()` function, `this` will be set to the referred string.
