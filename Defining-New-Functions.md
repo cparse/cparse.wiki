@@ -109,7 +109,7 @@ All built-in functions will receive a TokenMap as argument, in which all the val
    calculator::calculate("my_map = map('atrb1': 1, 'atrb2': 2)");
    ```
    
-   If in a function like `fibonacci` we would pass extra key-word arguments like this:
+   If in a function like `fibonacci` we passed extra key-word arguments like this:
 
    ```C++
    calculator::calculate("fibonacci('N':10, 'a':1, 'b':2, 'c':3)");
