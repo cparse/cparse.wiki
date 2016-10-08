@@ -1,0 +1,126 @@
+## How to use it?
+
+The `calculator` class is our core parser, and everything else was built around it. You may check the [Basic Containers page][containers] to understand how tokens are kept as a C++ structures, but the really important thing is to learn how to use the calculator.
+
+[containers]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Basic-Containers
+[types]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Basic-Token-Types
+
+There are 2 ways to use the calculator, you may use its `calculate` static function:
+
+```C++
+TokenMap vars;
+vars["x"] = 10;
+packToken my_token = calculator::calculate("y = x**2 + 3*x + 2");
+```
+
+Or you may use its constructor and create a calculator object. Each one with
+a pre-compiled expression that can be later re-evaluated much more efficiently:
+
+```C++
+TokenMap vars;
+
+// This one comes with an empty expression:
+calculator C1;
+
+// So you can compile another expression explicity:
+C1.compile("my_var = x**3");
+
+// This one comes already compiled with a desired expression:
+calculator C2("my_var = x / 4 + 3");
+```
+
+After compiling some expressions you can evaluate them using different variable values, for example:
+
+```C++
+packToken result;
+vars["x"] = 10;
+result = C1.eval(vars); // 1000
+
+vars["x"] = 2;
+result = C1.eval(vars); // 8
+```
+
+Its also possible to change the compiled expression inside a calculator by recompiling it. But it is not much more efficient than creating a new calculator.
+
+### Using builtin functions and the default global scope
+
+One of the arguments of the calculator functions is a TokenMap. This TokenMap is used as the local namespace when the expression is evaluated. But by default the TokenMap constructor will return an empty TokenMap with no access to builtin functions and/or variables.
+
+To get access to these variables you might prefer to use the GlobalScope class, that is a sub class of TokenMap and works exactly like it, but comes with all the builtin functions and variables.
+
+So as an example:
+
+```C++
+GlobalScope vars;
+packToken y = calculator::calculate("y = x**3 + sqrt(abs(2*x)) + exp(x)**2", vars);
+```
+
+### Using it as a sub-parser
+
+The calculator class was designed to work together in a hierarchy of parsers, for this to work it must be able to parse a text until a defined delimiter (e.g. `;`) and return to its caller where it stopped parsing.
+
+To do that the *static calculate* function, the *compile* function and the *calculator constructor* have 2 extra optional arguments:
+
+```C++
+packToken calculate(const char* expr, TokenMap scope,
+                    const char* delim, const char** rest);
+```
+
+```C++
+void compile(const char* expr, TokenMap scope,
+             const char* delim, const char** rest);
+```
+
+```C++
+calculator(const char* expr, TokenMap scope,
+           const char* delim, const char** rest, ...);
+```
+
+> The calculator constructor actually accepts 6 arguments, lets focus only on these 4.
+
+So to parse a sequence of expressions delimited by the characters `;` and `\n` as is in Python, you could make a loop like this:
+
+```C++
+TokenMap vars;
+const char* pos;
+std::vector<calculator> compiled_code;
+
+while(1) {
+  compiled_code.push_back(calculator(pos, vars, "\n;", &pos));
+  if (*pos == '\0') break;
+  ++pos;
+}
+```
+
+> This example lacks some error checking so it would probably throw in a real test, but its illustrative.
+
+As you can see the same pointer used to give the starting position of the parser
+is used as return variable to keep track of the last parsed position.
+
+That string `";\n"` is how the calculator knows that it should stop parsing after finding one of those.
+
+One interesting feature to know is that the calculator makes sure to only end the parsing if the parenthesis are balanced. So for instance if you want to parse an expression inside an if statement, and declare `)` as the delimiting character it will work flawlessly even in cases like: `if (a == (true && false))`.
+
+## So what about making my OWN features for my language?
+
+The advanced features are split into different topics below. The first 2 topics explain just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
+
+> Most of the links below are under construction
+
+- [Using TokenMap prototypes to build the Scope concept](scope.com)
+- [Using TokenMap prototypes to build JavaScript-like Objects](prototype.com)
+- [Writing new functions][functions]
+- [Writing new operations][operations]
+- [Defining new types][types]
+- Defining special key-words *Not Implemented yet*
+
+[expression-parser]: expparser.com
+[operations]: operations.com
+[functions]: functions.com
+[types]: types.com
+[type-funcs]: type-funcs.com
+
+## I want to build my own Programming Language!
+
+To get right to work you should check the [examples](examples.com) page.
+There you'll have enough material to get your programming language started quickly.
