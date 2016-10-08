@@ -115,7 +115,7 @@ All built-in functions will receive a TokenMap as argument, in which all the val
    calculator::calculate("fibonacci('N':10, 'a':1, 'b':2, 'c':3)");
    ```
 
-   They would be available under the `kwargs` TokenMap that would look like this: `{ "a": 1, "b": 2, "c": 3 }`.
+   They would be available inside the `kwargs` TokenMap.
 
 ### The `this` Reference
 
