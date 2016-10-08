@@ -124,4 +124,4 @@ There are a few built-in features for supporting prototypical inheritance, for i
 
 Another interesting built-in feature are the functions `extend()` and `new()` that attempt to make prototypes to look more like classes. While the `extend(my_map)` function will return a child of `my_map`, `new(my_map)` will return a child of `my_map`, and if `my_map` has a function named `__init__` it will be used as a constructor on the newly created TokenMap, i.e. be executed with the `this` argument set to the newly created map.
 
-A future work will provide a way to define functions inside an expression, and consequently it will be easy to define functions inside a TokenMap making them as powerful as JavaScript Objects.
+> A future work will provide a way to define functions inside an expression, and consequently it will be easy to define functions inside a TokenMap making them as powerful as JavaScript Objects.
