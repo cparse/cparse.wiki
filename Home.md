@@ -28,7 +28,7 @@ It's not only a powerful parser it is a robust framework providing:
 
 To know more about it check the links below:
 
-* [Tutorial][tutorial] - getting started
+* [Getting Started][tutorial] - basic tutorial
 * [Reference section][reference] - all the details
 * [Examples][examples] - how to build your own programming language
 
