@@ -49,4 +49,36 @@ struct MyStartupClass {
 
 ### Built-in Function Features
 
-All functions will receive as argument a TokenMap; This TokenMap will contain 
+All built-in functions will receive a TokenMap as argument, in which all the actual values they will use will be stored as key-valued items. There are a total of 4 types of key-valued arguments a function will receive:
+
+1. One item for each required argument.
+
+   If the user does not provide one of the required arguments it's respective value will be set to None.
+
+2. One key-valued item will always be named "this".
+   This item will represent the TokenMap where the function called is stored in. If the function is not stored in
+   a TokenMap, it will point the the most local scope.
+
+3. One key-valued item will always be named "args", this argument will contain
+   any extra positional arguments passed to the function. For example if the fibonacci function above, was called like this:
+  
+   ```C++
+   calculator::calculate("fibonacci(10, 1, 2, 3)");
+   ```
+   
+   The "args" argument would contain the TokenList: `[1, 2, 3]`
+   
+   This feature is useful when declaring functions that accept multiple arguments, like a `print()` or `sum()` function.
+   
+4. One key-valued item will always be named "kwargs", short for key-word arguments. This special feature is optional,
+   and can be removed from your programming language if you don't want it, but it works like Python key-word arguments.
+   The special operator used to generate key-word arguments is the `:`, so if one could call the fibonacci function
+   like this:
+
+   ```C++
+   calculator::calculate("fibonacci('N':10, 'a':1, 'b':2, 'c':3)");
+   ```
+
+   This would result in a kwargs containing the TokenMap: `{ "a": 1, "b": 2, "c": 3 }`.
+   Note that if the key of the argument is one of the required arguments (e.g. 'N') it won't appear on kwargs,
+   but instead as the value of the respective argument. So the call above would return the same as `fibonacci(10)`.
