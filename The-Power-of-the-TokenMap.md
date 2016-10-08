@@ -5,11 +5,13 @@ To see the basic features of the TokenMap (those who are really important) make 
 
 ### TokenMaps and Prototypes
 
-The TokenMap class is the core key-value container used by the calculator class and it has interesting property: Every TokenMap has a pointer to a parent TokenMap, except for those on the top of the hierarchy.
+The TokenMap class is the core key-value container used by the calculator class and it has an interesting property: Every TokenMap has a pointer to a parent TokenMap. Making it an hierarchy, where only the ones on the top have no parent.
 
-The default TokenMap constructor will set `TokenMap::base_map()` as its base Object. While the default GlobalScope (which is a subclass of TokenMap) constructor will set `TokenMap::default_global()` as its base class, thus the only difference between these 2 classes.
+The default TokenMap constructor will set `TokenMap::base_map()` as its parent. While the default GlobalScope (which is a subclass of TokenMap) constructor will set `TokenMap::default_global()` as its parent, thus the only difference between these 2 classes.
 
-For those used to program in JavaScript this concept will fit with ease, the parent TokenMap is the prototype of that map as it is on JavaScript. For those not used to JavaScript, having a parent map means that if I try to search for a key "my_key" on map that doesn't have this key-value pair, it will first search on this map, fail, and then search on the parent map, and it goes on until there is no more parent maps to search. So to better illustrate this concept:
+If you want to add some function, or attribute to all TokenMaps, or to all GlobalScopes, just add it to their parent TokenMap. That's the best to way to do it.
+
+For those used to programming in JavaScript this concept will fit with ease, the parent TokenMap is the prototype of that map as it is on JavaScript. For those not used to JavaScript, having a parent map means that if I try to search for a key "my_key" on map that doesn't have this item, it will first search on this map, fail, and then search on the parent map, and it goes on until there is no more parent maps to search. So to better illustrate this concept:
 
 ```C++
 TokenMap Top;
@@ -24,10 +26,13 @@ TokenMap Bottom = Middle.getChild();
 Bottom["name"] = "bottom";
 Bottom["z"] = 30;
 
-cout << Bottom["name"] << ", "
-     << Bottom["x"] << ", "
-     << Bottom["y"] << ", "
-     << Bottom["z"] << endl;
+// The function find() is the one responsible for searching on
+// the entire hierarchy, note that it will return a NULL pointer
+// if the key was not found.
+cout << Bottom.find("name")->str() << ", "
+     << Bottom.find("x")->str() << ", "
+     << Bottom.find("y")->str() << ", "
+     << Bottom.find("z")->str() << endl;
 
 /* Result:
  * bottom, 10, 20, 30
@@ -40,8 +45,8 @@ It is also important to notice that setting values on child objects won't affect
 Bottom["x"] = 1;
 Bottom["y"] = 2;
 
-cout << Top["x"] << " vs " << Bottom["x"] << endl;
-cout << Middle["y"] << " vs " << Bottom["y"] << endl;
+cout << Top.find("x")->str() << " vs " << Bottom.find("x")->str() << endl;
+cout << Middle.find("y")->str() << " vs " << Bottom.find("y")->str() << endl;
 
 /* Result:
  * 10 vs 1
@@ -49,7 +54,7 @@ cout << Middle["y"] << " vs " << Bottom["y"] << endl;
  */
 ```
 
-On these examples, its easy to see that a prototype hierarchy works much like class inheritance hierarchy, with the differences that:
+On these examples, its easy to see that a prototype hierarchy works much like a class inheritance hierarchy, with the differences that:
 
 - There are no constructors
 - No private attributes
@@ -59,9 +64,12 @@ On these examples, its easy to see that a prototype hierarchy works much like cl
 
 Since the namespace of every expression evaluation is given by a TokenMap it is easy to manage more local scopes as child scopes, and more global scopes as parent scopes.
 
-For instance when you declare a GlobalScope instance, its parent will be the `TokenMap::default_global()` scope. On this scope it is written all the builtin functions and variables, so you can use it.
+For instance when you declare a GlobalScope instance, its parent will be the `TokenMap::default_global()` scope. On this scope it is written all the builtin functions and variables, so the final user can access them.
 
-Now there is a tricky part: Inside an expression maps work much like they do on C++ code, except when you are trying to make an assignment on a variable declared on the parent scope.
+Now there is a tricky part: Inside an expression maps work much like they do on C++ code, except in the situation when you:
+
+1. Declare a variable on the parent scope.
+2. Make an assignment on more child scope using the same name of that variable.
 
 ```C++
 TokenMap Global;
@@ -73,9 +81,9 @@ calculator::calculate("x = -10", Local);
 
 In this particular case, when you define a variable on the parent scope, then make assignment to it on the most local scope, the original value will be overwritten by the new one. This is the default behavior on most programming languages. The only way to make sure you won't overwrite a global variable is to explicit declare a local variable before making the assignment.
 
-Having said this, there is a builtin protection for variables on the `TokenMap::default_global()` scope. Since most users will never know what variables exist in global scope, allowing them to be overwritten by accident would be a liability. For that reason, the calculator explicit check it the referred variable on the assignment belong the the default global scope, and in that case only it will not overwrite the original value.
+Having said this, there is a builtin protection for variables on the `TokenMap::default_global()` scope. Since most users will never know what variables exist in the default global scope, allowing them to be overwritten by accident would be a liability. For that reason, the calculator explicit check if the referred variable on the assignment belongs to the default global scope, and, in that case only, it will not overwrite the original value, but create a local variable instead.
 
-This behavior may seem strange, but if it was different would certainly cause unpleasant surprises for our users. You now might be thiking: "What if I want to change a variable on the global scope?", well there are 2 solutions for that:
+This behavior may seem overly complicated, but if it was any different it would certainly cause unpleasant surprises for our users. You now might be thiking: "What if the final user wants to change a variable on the global scope?", well there are 2 ways of doing that:
 
 1. You might add a key-word `global` to the global scope, e.g.:
  
@@ -91,10 +99,12 @@ This behavior may seem strange, but if it was different would certainly cause un
   calculator::calculate("global.pop('abs')", vars);
   ```
 
-2. The second solution is in the case where you don't really want to overwrite the default_global scope,
-   only to have global variables you declared your self, in this case there is not a real problem, just
-   use a child from the default global scope as a custom unprotected global scope, e.g.:
-   
+2. The second solution is when you don't really want to overwrite the default_global scope,
+   but to be able to change values of global variables you declared your self,
+   in this case there isn't a real problem. You just need to have a second global scope
+   whose parent is the default global scope. The second one will not be protected and any
+   variables declared there can be accessed implicitly as you would expect.
+
    ```C++
    GlobalScope my_global;
    TokenMap my_local = my_global.getChild();
@@ -104,7 +114,7 @@ This behavior may seem strange, but if it was different would certainly cause un
    ```
 
    The final user will see no difference, and will not be exposed to the risk of overwriting
-   a global variables by accident.
+   default global variables by accident.
 
 ### Defining Custom Prototypes
 
