@@ -102,11 +102,11 @@ This behavior may seem overly complicated, but if it was any different it would 
 2. The second solution is when you don't really want to overwrite the default_global scope,
    but to be able to change values of global variables you declared your self,
    in this case there isn't a real problem. You just need to have a second global scope
-   whose parent is the default global scope. The second one will not be protected and any
+   whose parent is the default global scope. The child one will not be protected and any
    variables declared there can be accessed implicitly as you would expect.
 
    ```C++
-   GlobalScope my_global;
+   GlobalScope my_global /* whose parent is the default global */;
    TokenMap my_local = my_global.getChild();
    calculator::calculate("x = 10", my_global);
    calculator::calculate("x = 20", my_local);
