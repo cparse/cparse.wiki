@@ -100,7 +100,9 @@ All built-in functions will receive a TokenMap as argument, in which all the val
    
    This is useful in some cases, when the function cannot know in advance the names of the arguments
    it will receive. It may be hard to imagine such a function but in such cases it is a relief to
-   have this feature to help you. As a simple example of such a situation we have the built-in function
+   have this feature to help you.
+
+   As a simple example of such a situation we have the built-in function
    for constructing maps:
 
    ```C++
