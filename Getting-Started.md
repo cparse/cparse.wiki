@@ -113,11 +113,9 @@ The advanced features are split into different topics below. The first 2 topics 
 - Defining special key-words *Not Implemented yet*
 
 [prototypes]: https://github.com/bamos/cpp-expression-parser/wiki/The-Power-of-the-TokenMap
-[expression-parser]: expparser.com
+[functions]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Functions
 [operations]: operations.com
-[functions]: functions.com
 [types]: types.com
-[type-funcs]: type-funcs.com
 
 ## I want to build my own Programming Language!
 
