@@ -1,7 +1,7 @@
 TokenMaps are simple and yet powerful structures. This page is an advanced guide on what a TokenMap can do.
 To see the basic features of the TokenMap (those who are really important) make sure to read the [Basic Containers][containers] page before this one.
 
-[containers]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Basic-Containers
+[containers]: https://github.com/bamos/cpp-expression-parser/wiki/Basic-Containers
 
 ### TokenMaps and Prototypes
 
