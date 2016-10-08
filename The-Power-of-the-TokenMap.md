@@ -108,8 +108,10 @@ This behavior may seem strange, but if it was different would certainly cause un
 
 ### Defining Custom Prototypes
 
-Prototypes are very useful. They allow a parent object to define a set of functions and attributes that will be accessible to all its child objects. But as those used to JavaScript know, they can do much more.
+Prototypes are very useful. They allow a parent object to define a set of functions and attributes that will be accessible to all its child objects. But as JavaScript users know, they can do much more.
 
-There a few features for supporting prototypical inheritance, for instance all functions have access to a `this` pointer, allowing them to make changes on the TokenMap that contains them, and we the functions `extend()` and `new()` that attempt to make prototypes to look more like classes.
+There a few features for supporting prototypical inheritance, for instance all functions have access to a `this` pointer, allowing them to make changes on the TokenMap that contains them, and we also provide the functions `extend()` and `new()` that attempt to make prototypes to look more like classes.
 
-A future work will provide a way to define functions inside an expression, and consequently it will be possible to define functions inside a TokenMap making them as powerful as JavaScript Objects.
+While the `extend(my_map)` function will return a child of `my_map`, `new(my_map)` will return a child of `my_map`, and if `my_map` has a function named `__init__` it will be used as a constructor on the newly created TokenMap.
+
+A future work will provide a way to define functions inside an expression, and consequently it will be easy to define functions inside a TokenMap making them as powerful as JavaScript Objects.
