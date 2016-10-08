@@ -2,8 +2,7 @@
 
 The `calculator` class is our core parser, and everything else was built around it. You may check the [Basic Containers page][containers] to understand how tokens are kept as a C++ structures, but the really important thing is to learn how to use the calculator.
 
-[containers]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Basic-Containers
-[types]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Basic-Token-Types
+[containers]: https://github.com/bamos/cpp-expression-parser/wiki/Basic-Containers
 
 There are 2 ways to use the calculator, you may use its `calculate` static function:
 
@@ -107,13 +106,13 @@ The advanced features are split into different topics below. The first 2 topics 
 
 > Most of the links below are under construction
 
-- [Using TokenMap prototypes to build the Scope concept](scope.com)
-- [Using TokenMap prototypes to build JavaScript-like Objects](prototype.com)
+- [TokenMaps, Scopes and Prototypes][prototypes]
 - [Writing new functions][functions]
 - [Writing new operations][operations]
 - [Defining new types][types]
 - Defining special key-words *Not Implemented yet*
 
+[prototypes]: https://github.com/bamos/cpp-expression-parser/wiki/The-Power-of-the-TokenMap
 [expression-parser]: expparser.com
 [operations]: operations.com
 [functions]: functions.com
