@@ -33,7 +33,7 @@ To know more about it check the links below:
 * [Examples][examples] - how to build your own programming language
 
 [jspy]: https://github.com/VinGarcia/jSpy
-[tutorial]: https://github.com/VinGarcia/cpp-expression-parser/wiki/Getting-Started
+[tutorial]: https://github.com/bamos/cpp-expression-parser/wiki/Getting-Started
 [examples]: examples.com
 [reference]: reference.com
 
