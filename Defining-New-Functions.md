@@ -125,4 +125,34 @@ Note that it is not always a TokenMap, it could also be a TokenList, or in the c
 
 # Type specific functions
 
-> Under construction
+Defining type specific function is much like defining normal functions, except for 2 important differences:
+
+1. Here we use the typeMap instead of the default global map:
+
+   ```C++
+   struct Startup {
+     Startup() {
+       typeMap_t& typeMap = calculator::type_attribute_map();
+       typeMap[STR]["len"] = CppFunction(&str_len, {});
+       typeMap[LIST]["len"] = CppFunction(&list_len, {});
+       typeMap[MAP]["len"] = CppFunction(&map_size, {});
+     }
+   } Startup;
+   ```
+
+2. Inside the function declaration, `this` will point to the an element of the specific type instead of a TokenMap:
+
+   ```C++
+   packToken str_len(TokenMap scope) {
+     return scope["this"].asString().size();
+   }
+   ```
+
+## Ok, and how I use in my language?
+
+To use specific type functions, we have added an operation using the operator '.', you can write your own way of accessing these functions if you want just read the [Defining New Operations][operations] page. As an example with the built-in functions and operations you can call the string and list length like this:
+
+```C++
+int strLen = calculator::calculate("'my_str'.len()").asInt();
+int listLen = calculator::calculate("list(1,2,3).len()");
+```
