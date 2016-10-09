@@ -158,5 +158,5 @@ The syntax below allows you to use any type-specific function in your own langua
 
 ```C++
 int strLen = calculator::calculate("'my_str'.len()").asInt();
-int listLen = calculator::calculate("list(1,2,3).len()");
+int listLen = calculator::calculate("list(1,2,3).len()").asInt();
 ```
