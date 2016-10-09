@@ -121,13 +121,13 @@ All built-in functions will receive a TokenMap as argument, in which all the val
 
 Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called.
 
-Note that it is not always a TokenMap, it could also be a TokenList, or in the case of type-specific functions such as the string `len()` function, `this` would be set to the referred string.
+Note that `this` must not always be a TokenMap. For a function stored in a TokenList `this` would be that list, also in the case of type-specific, as explained on the next topic, in functions such as the `'str'.len()`, `this` is set to the respective object, in this case a the string `'str'`.
 
-# Type specific functions
+# Type-specific functions
 
-Defining type specific function is much like defining normal functions, except for 2 important differences:
+Defining type-specific function is much like defining normal functions, except for 2 important differences:
 
-1. Here we use the typeMap instead of the default global map:
+1. Here we store it in the default typeMap instead of the default global scope:
 
    ```C++
    struct Startup {
@@ -150,7 +150,11 @@ Defining type specific function is much like defining normal functions, except f
 
 ## Ok, and how I use it in my language?
 
-To use specific type functions, we have added an operation using the operator '.', you can write your own way of accessing these functions if you want just read the [Defining New Operations][operations] page. As an example with the built-in functions and operations you can call the string and list length like this:
+To use specific type functions, we have added a built-in operation using the operator '.', if you want to access them in any other way please read the [Defining New Operations][operations] page.
+
+[operations]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Operations/
+
+The syntax below allows you to use any type-specific function in your own language:
 
 ```C++
 int strLen = calculator::calculate("'my_str'.len()").asInt();
