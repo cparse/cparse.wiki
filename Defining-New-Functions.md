@@ -1,4 +1,4 @@
-The framework supports a feature to facilitate the declaration of new built-in function. All of the current built-in functions were declared that way, so if you want some examples you can take a look at [functions.cpp][funcs.cpp] file.
+The framework supports a feature to facilitate the declaration of new built-in functions. All of the current built-in functions were declared that way, so if you want some examples you can take a look at [functions.cpp][funcs.cpp] file.
 
 [funcs.cpp]: https://github.com/bamos/cpp-expression-parser/blob/master/functions.cpp
 
