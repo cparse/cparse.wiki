@@ -148,7 +148,7 @@ Defining type specific function is much like defining normal functions, except f
    }
    ```
 
-## Ok, and how I use in my language?
+## Ok, and how I use it in my language?
 
 To use specific type functions, we have added an operation using the operator '.', you can write your own way of accessing these functions if you want just read the [Defining New Operations][operations] page. As an example with the built-in functions and operations you can call the string and list length like this:
 
