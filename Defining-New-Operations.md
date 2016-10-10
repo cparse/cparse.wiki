@@ -120,7 +120,7 @@ struct myOperation : public BaseOperation {
   TokenBase* exec(TokenBase* left, const std::string& op, TokenBase* right) {
 
     if (left->type == REAL && right->type == REAL) {
-      // The Token<double> type inherits from TokenBase* and is the
+      // The Token<double> type inherits from TokenBase and is the
       // default type used for REAL tokens:
       double dleft = static_cast<Token<double>*>(left)->val;
       double dright = static_cast<Token<double>*>(right)->val;
