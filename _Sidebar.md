@@ -1,7 +1,7 @@
-1. [Home](https://github.com/bamos/cpp-expression-parser/wiki)
-2. [Download and Setup](https://github.com/bamos/cpp-expression-parser/wiki/Download-and-Setup)
-3. [Getting Started](https://github.com/bamos/cpp-expression-parser/wiki/Getting-Started)
-4. [Examples](https://github.com/bamos/cpp-expression-parser/wiki/Examples)
+**[Home](https://github.com/bamos/cpp-expression-parser/wiki)**
+- [Download and Setup](https://github.com/bamos/cpp-expression-parser/wiki/Download-and-Setup)
+- [Getting Started](https://github.com/bamos/cpp-expression-parser/wiki/Getting-Started)
+- [Examples](https://github.com/bamos/cpp-expression-parser/wiki/Examples)
 
 **Basic concepts**
 - [Basic Token Types](https://github.com/bamos/cpp-expression-parser/wiki/Basic-Token-Types)
