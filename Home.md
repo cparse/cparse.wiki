@@ -29,7 +29,7 @@ It's not only a powerful parser it is a robust framework providing:
 To know more about it check the links below:
 
 * [Getting Started][tutorial] - basic tutorial
-* [Reference section][reference] - all the details
+* > Reference section - all the details (under construction)
 * [Examples][examples] - how to build your own programming language
 
 [jspy]: https://github.com/VinGarcia/jSpy
