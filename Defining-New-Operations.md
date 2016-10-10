@@ -112,7 +112,9 @@ When using the BaseOperation super class the only change is that the virtual exe
 
 2. The packToken protects you from managing memory for the `TokenBase*`. So when using the Operation super class if you would like to return the right or left Token as result of the operation, you won't be able to do that; What actually happens is that the original token is copied into the result one, and the original (left or right token) are deleted.
 
-So if you want to make your calculator real fast you should use the BaseOperation super class. To do it, there is just one extra rule: Delete the left and right tokens if and only if you are returning a valid result, i.e. if you will throw or return a NULL pointer don't delete these tokens yourself:
+So to make your calculator as fast as possible you should use the BaseOperation super class as base for most of your operations.
+
+To do it, there is just one extra rule: Delete the left and right tokens if and only if you are returning a valid result, i.e. if you will throw or return a NULL pointer don't delete these tokens yourself:
 
 ```C++
 struct myOperation : public BaseOperation {
