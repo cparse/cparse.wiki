@@ -104,8 +104,6 @@ One interesting feature to know is that the calculator makes sure to only end th
 
 The advanced features are split into different topics below. The first 2 topics explain just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
 
-> Most of the links below are under construction
-
 - [TokenMaps, Scopes and Prototypes][prototypes]
 - [Writing new functions][functions]
 - [Writing new operations][operations]
