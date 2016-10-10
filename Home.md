@@ -29,8 +29,8 @@ It's not only a powerful parser it is a robust framework providing:
 To know more about it check the links below:
 
 * [Getting Started][tutorial] - basic tutorial
-* > Reference section - all the details (under construction)
 * [Examples][examples] - how to build your own programming language
+* Reference section - all the details (under construction)
 
 [jspy]: https://github.com/VinGarcia/jSpy
 [tutorial]: https://github.com/bamos/cpp-expression-parser/wiki/Getting-Started
