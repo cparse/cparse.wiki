@@ -1,4 +1,4 @@
-Declaring new operations is the most complicated customization feature of this library. It is harder than defining functions because you not only need to define what the operation does (i.e. write a function), but also to describe which triplet of operands and operator should trigger that operation (e.g. NUM, +, NUM).
+Declaring new operations is trickier than defining functions because you not only need to define what the operation does (i.e. write a function), but also to describe which triplet of operands and operator should trigger that operation (e.g. NUM, +, NUM).
 
 To describe these peculiarities the syntax is a little bit more tricky, and requires you to extend from the one of the 2 super class available for that:
 
@@ -7,16 +7,16 @@ To describe these peculiarities the syntax is a little bit more tricky, and requ
 
 The difference between them is that the first one is simpler, and the second is faster. Beginners should start learning with the Operation class.
 
-Also if you did not read how to [Define a new Function][functions] and about the [Basic Token Types][types] I strongly suggest you read them first. Because they ought to smooth the learning curve required here.
+Also if you did not read how to [Define a new Function][functions] and about the [Basic Token Types][types] I suggest you read them first.
 
 [functions]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Functions
 [types]: https://github.com/bamos/cpp-expression-parser/wiki/Basic-Token-Types
 
 ### Declaring New Operations
 
-To declare an operation 3 steps are needed:
+The easier way to do it, is following the steps described in these 3 code snippets:
 
-1. Describe how to operate it:
+1. Describe how to operate it overwriting the exec() function::
 
    ```C++
    struct myOperation : public Operation {
@@ -26,7 +26,7 @@ To declare an operation 3 steps are needed:
    } myOperation;
    ```
 
-2. Describe which operands it will accept:
+2. Describe which operands it will accept overwriting the getMask() function:
 
    ```C++
    struct myOperation : public Operation {
@@ -34,6 +34,7 @@ To declare an operation 3 steps are needed:
      packToken exec(packToken left, std::string op, packToken right) {
        return left.asDouble() + right.asDouble();
      }
+   // Make sure to declare a static instance of this class:
    } myOperation;
    ```
 
@@ -52,6 +53,10 @@ To declare an operation 3 steps are needed:
      }
    } Startup;
    ```
+
+On the 3° step you should declare the operator precedence for all operations together. The reason is that the operation precedence number of each operation only makes sense in comparison to the other operations. The number itself doesn't matter, but the fact the the operator "+" has less precedence than the operator "*" does matter.
+
+Having said that, the smaller the number the greater is its precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1.
 
 ### Understanding the build_mask() function
 
@@ -98,3 +103,34 @@ If we did it the operation would accept integers or real operands.
 The types IT refer to Iterable types, these are: `LIST`, `TUPLE` and `MAP`. If you want to define an operation that will rely on the fact that these 3 extend the Iterable interface, you could set its mask for `IT`.
 
 Last, but not least, sometimes you want your operation to work with any operand on the left and/or the right side. To do that use the special meaning type: `ANY_TYPE`. It is useful for example for the operator `==` and `!=`. Since they work for every type anyway.
+
+### Using the BaseOperation super class
+
+When using the BaseOperation super class the only change is that the virtual exec() function you must overwrite works with a type that is normally hidden inside the library, the `TokenBase*` type. There are 2 advantages on doing it:
+
+1. This is the native format the calculator uses within itself. So when you use the Operation class's exec() function you have the overhead of creating 2 temporary packTokens and destroying them right after the function returns.
+
+2. The packToken protects you from managing memory for the `TokenBase*`. So when using the Operation super class if you would like to return the right or left Token as result of the operation, you won't be able to do that; What actually happens is that the original token is copied into the result one, and the original (left or right token) are deleted.
+
+So if you want to make your calculator really fast try using the BaseOperation super class. To do it, there is just one extra rule: Delete the left and right tokens if and only if you are returning a valid result, i.e. if you will throw or return a NULL pointer don't delete these tokens yourself:
+
+```C++
+struct myOperation : public BaseOperation {
+  const opID_t getMask() { return Operation::build_mask(REAL, REAL); }
+  TokenBase* exec(TokenBase* left, const std::string& op, TokenBase* right) {
+
+    if (left->type == REAL && right->type == REAL) {
+      // The Token<double> type inherits from TokenBase* and is the
+      // default type used for REAL tokens:
+      double dleft = static_cast<Token<double>*>(left)->val;
+      double dright = static_cast<Token<double>*>(right)->val;
+      delete left;
+      delete right;
+      return dleft + dright;
+    } else {
+      return 0;
+    }
+  }
+// Make sure to declare a static instance of this class:
+} myOperation;
+```
