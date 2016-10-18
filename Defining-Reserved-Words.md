@@ -20,9 +20,26 @@ TokenBase* TrueParser(const char* expr, const char** rest, rpnBuilder* data) {
 }
 ```
 
-Or in the case of the new reserved word it is a little more complicated.
-We actually need to parse some code. On the example below we
-implement the `new` operator as an alias to the built-in `new()` function:
+After that you just need to add it to the reserved words map:
+
+```C++
+struct Startup {
+  Startup() {
+    rWordMap_t& rWord = calculator::default_rWordMap();
+    rWord["True"] = &TrueParser;
+  }
+} Startup;
+```
+
+### A More Advanced Example
+
+In the case of the new reserved word it is a little more complicated.
+
+We actually need to parse some code. On the code below for example we
+implement the `new` operator as an alias to the built-in `new()` function.
+
+Please note that this code was not tested, and it skips some error checking
+that would be nice to have in a real world example:
 
 ```C++
 // Lets for example replace the call to new for a call to the function new:
@@ -51,7 +68,3 @@ TokenBase* NewParser(const char* expr, const char** rest, rpnBuilder* data) {
   return result->clone();
 }
 ```
-
-Some error checking would be welcome on the code above, but it is probably working.
-
-Take care to never return a packToken since it would cause a seg. fault. (this should be fixed soon)
