@@ -6,7 +6,7 @@ calculator::calculate("my_instance = new my_class(arg1, arg2);");
 
 The new operator has a special meaning and will parse the rest of the expression with different rules. For instance my_class is not a function so if the normal rules were to be applied it would throw an exception stating that the call operator `()` is undefined for the operands my_class and (arg1, arg2).
 
-So although this is an advanced feature it is quite useful, and is not hard to use.
+So although this is an advanced feature it is quite useful, and is not too hard to use.
 
 ### Declaring a new Reserved Word
 
