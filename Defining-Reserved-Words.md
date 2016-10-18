@@ -1,0 +1,57 @@
+The framework supports a feature to allow an user to describe a parser to use every time a reserved word is found. This is very useful, you can use it to define constant values like: True, False, Null etc. Or you can use them for more complex concepts, for example:
+
+```C++
+calculator::calculate("my_instance = new my_class(arg1, arg2);");
+```
+
+The new operator has a special meaning and will parse the rest of the expression with different rules. For instance my_class is not a function so if the normal rules were to be applied it would throw an exception stating that the call operator `()` is undefined for the operands my_class and (arg1, arg2).
+
+So although this is an advanced feature it is quite useful, and is not hard to use.
+
+### Declaring a new Reserved Word
+
+To declare a new reserved word you must declare a custom parser as a function like this:
+
+```C++
+// expr starts right after the key-word, so if you print expr,
+// you'll see the part of the expression that was not parsed yet.
+TokenBase* TrueParser(const char* expr, const char** rest, rpnBuilder* data) {
+  return trueToken->clone();
+}
+```
+
+Or in the case of the new reserved word it is a little more complicated.
+We actually need to parse some code. On the example below we
+implement the `new` operator as an alias to the built-in `new()` function:
+
+```C++
+// Lets for example replace the call to new for a call to the function new:
+TokenBase* NewParser(const char* expr, const char** rest, rpnBuilder* data) {
+  // Parse the class name:
+  packToken Class = calculator(expr, data->scope, "(", &expr);
+  // Skip the '(':
+  ++expr;
+
+  // Parse the arguments:
+  TokenList args = calculator::calculate(expr, data->scope, ")", &expr).asList(); 
+  // Skip the ')':
+  ++expr;
+
+  // Add the Class as first argument:
+  args.list().push_front(Class);
+  
+  // Execute the `new` function:
+  Function* new_func = TokenMap::default_global()["new"].asFunc();
+  packToken result = Function::call(scope, new_func, &args, scope);
+  
+  // Set the rest pointer to where we stopped parsing:
+  *rest = expr;
+  
+  // Return a clone of result, (the clone is of the TokenBase* type)
+  return result->clone();
+}
+```
+
+Some error checking would be welcome on the code above, but it is probably working.
+
+Take care to never return a packToken since it would cause a seg. fault. (this should be fixed soon)
