@@ -116,6 +116,12 @@ The advanced features are split into different topics below. The first topic exp
 [types]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Types
 [rwords]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-Reserved-Words
 
+The easiest way to customize your calculator is using the [builtin-operations.cpp](../../blob/master/builtin-operations.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
+
+For this to work it is important that you remove the original `builtin-operations.o` file from your project. So there is no conflict between the features declared in both files.
+
+If you have any doubts the links above should be helpful.
+
 ## I want to build my own Programming Language!
 
 To get right to work you should check the [examples][examples] page.
