@@ -102,7 +102,11 @@ One interesting feature to know is that the calculator makes sure to only end th
 
 ## So what about making my OWN features for my language?
 
-The advanced features are split into different topics below. The first topic explains just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
+The easiest way to customize your calculator is using the [builtin-operations.cpp](../../blob/master/builtin-operations.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
+
+For this to work it is important that you remove the original `builtin-operations.o` file from your project. So there is no conflict between the features declared in both files.
+
+If you prefer to read first, program later these advanced features are explained in different topics below. The first topic explains just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
 
 - [TokenMaps, Scopes and Prototypes][prototypes]
 - [Writing new functions][functions]
@@ -115,12 +119,6 @@ The advanced features are split into different topics below. The first topic exp
 [operations]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Operations
 [types]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Types
 [rwords]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-Reserved-Words
-
-The easiest way to customize your calculator is using the [builtin-operations.cpp](../../blob/master/builtin-operations.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
-
-For this to work it is important that you remove the original `builtin-operations.o` file from your project. So there is no conflict between the features declared in both files.
-
-If you have any doubts the links above should be helpful.
 
 ## I want to build my own Programming Language!
 
