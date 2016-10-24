@@ -9,18 +9,18 @@
 [license-image]: http://img.shields.io/badge/license-MIT-blue.svg?style=flat
 [license]: LICENSE.mit
 
-This project provides a powerful expression parser capable of serving as a core parser for building a programming language. For those interested only in a simple expression parser the calculator class does the job and is quite easy to use.
+This project provides a powerful expression parser capable of serving as a core engine for building a programming language. For those interested only in a simple expression parser the calculator class does the job and is quite easy to use.
 The main parser follows Dijkstra's [Shunting-yard algorithm](http://en.wikipedia.org/wiki/Shunting-yard_algorithm),
 and modifies [Jesse Brown's original code]
 (http://www.daniweb.com/software-development/cpp/code/427500/calculator-using-shunting-yard-algorithm).
 
 *This project was developed by [Brandon Amos](http://bamos.github.io) and Vinícius Garcia.*
 
-## A Framework for Programming Languages
+## An Engine for Programming Languages
 
 This project was developed with 3 guidelines: Keep it simple, clean and organized. As it grew more and more it was becoming a more complete tool as to support the development of modern programming languages. Currently the library is (almost) fully customizable and easy to use.
 
-It's not only a powerful parser it is a robust framework providing:
+It's not only a powerful parser it is a robust Engine providing:
 
 1. Global variables, local variables and general scope management
 2. Generic data containers (List and Map)
@@ -39,7 +39,7 @@ To know more about it check the links below:
 
 ## Mathematical parser:
 
-If all you need is a mathematical parser, the example bellow shows how it works. The built-in operations are sane and will probably satisfy anything you need.
+If all you need is a mathematical parser, the example bellow shows how it works. The built-in operations are sane and will probably satisfy most things you may need.
 
 ```C++
 #include <iostream>
