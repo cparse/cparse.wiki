@@ -93,7 +93,7 @@ while(1) {
 
 > This example lacks some error checking so it would probably throw in a real test, but its illustrative.
 
-As you can see the same pointer used to give the starting position (`pos`) of the parser
+As you can see the same pointer used to give the starting position of the parser  (`pos`)
 is used as return variable to keep track of the last parsed position.
 
 That string `";\n"` is how the calculator knows that it should stop parsing after finding one of those.
