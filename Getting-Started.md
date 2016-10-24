@@ -102,7 +102,7 @@ One interesting feature to know is that the calculator makes sure to only end th
 
 ## So what about making my OWN features for my language?
 
-The advanced features are split into different topics below. The first topic explain just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
+The advanced features are split into different topics below. The first topic explains just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
 
 - [TokenMaps, Scopes and Prototypes][prototypes]
 - [Writing new functions][functions]
