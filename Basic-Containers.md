@@ -29,7 +29,7 @@ std::string p1_asString = p1.asString();
 ```
 
 Note that if your goal is to serialize a token `p1.str()` is the correct
-way to do it, since `asString()` would throw an error for tokens that are not strings.
+way to do it, since `asString()` is a cast and would throw an error for tokens that are not strings.
 
 ## TokenMap: The key-value container of packTokens
 
