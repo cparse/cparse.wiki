@@ -160,6 +160,6 @@ int strLen = calculator::calculate("'my_str'.len()").asInt();
 int listLen = calculator::calculate("list(1,2,3).len()").asInt();
 ```
 
-If you want to access them in your language using a different syntax read the [Defining New Operations][operations page].
+If you want to access them in your language using a different syntax read the [Defining New Operations page][operations].
 
 [operations]: ./Defining-New-Operations/
