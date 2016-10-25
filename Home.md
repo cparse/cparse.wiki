@@ -18,12 +18,10 @@ and modifies [Jesse Brown's original code]
 
 ## An Engine for Programming Languages
 
-This project was developed with 3 guidelines: Keep it simple, clean and organized. As it grew more and more it was becoming a more complete tool as to support the development of modern programming languages. Currently the library is (almost) fully customizable and easy to use.
+This project provides an Engine for programming languages, meaning it is equipped to support all the most complex features a programming language may need, such as:
 
-It's not only a powerful parser it is an Engine providing:
-
-1. Global variables, local variables and general scope management
-2. Generic data containers (List and Map)
+1. Global variables, local variables and scope management.
+2. Generic built-in data containers (List, Map, Tuples).
 3. A built-in garbage collector with reference counting.
 4. Fully customizable set of operations, functions, types and reserved words.
 
