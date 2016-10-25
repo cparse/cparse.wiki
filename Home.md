@@ -23,7 +23,7 @@ This project provides an Engine for programming languages, meaning it is equippe
 1. Global and local scope management.
 2. Generic built-in data containers (Lists, Maps, Tuples).
 3. A built-in garbage collector with reference counting.
-4. Fully customizable set of operations, functions, types and reserved words.
+4. A fully customizable set of operations, functions, types and reserved words.
 
 To know more about it check the links below:
 
