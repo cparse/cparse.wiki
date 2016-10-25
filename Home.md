@@ -28,13 +28,15 @@ It's not only a powerful parser it is a robust Engine providing:
 
 To know more about it check the links below:
 
+* [Download and Setup][setup]
 * [Getting Started][tutorial] - basic tutorial
 * [Examples][examples] - how to build your own programming language
 * Reference section - all the details (under construction)
 
 [jspy]: https://github.com/VinGarcia/jSpy
-[tutorial]: https://github.com/bamos/cpp-expression-parser/wiki/Getting-Started
-[examples]: https://github.com/bamos/cpp-expression-parser/wiki/Examples
+[setup]: ../Download-and-Setup
+[tutorial]: ../Getting-Started
+[examples]: ../Examples
 [reference]: reference.com
 
 ## Mathematical parser:
