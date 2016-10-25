@@ -24,7 +24,8 @@ It's not only a powerful parser it is an Engine providing:
 
 1. Global variables, local variables and general scope management
 2. Generic data containers (List and Map)
-3. And a built-in garbage collector with reference counting.
+3. A built-in garbage collector with reference counting.
+4. Fully customizable set of operations, functions, types and reserved words.
 
 To know more about it check the links below:
 
