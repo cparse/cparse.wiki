@@ -11,7 +11,9 @@ The default TokenMap constructor will set `TokenMap::base_map()` as its parent. 
 
 If you want to add some function, or attribute to all TokenMaps, or to all GlobalScopes, just add it to their parent TokenMap. That's the best to way to do it.
 
-For those used to programming in JavaScript this concept is easy to understand, the parent TokenMap is the prototype of that map as in JavaScript Objects. For those not used to JavaScript, having a parent map means that if I try to search for a key "my_key" on map that doesn't have this item, it will first search on this map, fail, and then search on the parent map, and it goes on until there is no more parent maps to search. So to better illustrate this concept:
+For those used to programming in JavaScript this concept is easy to understand, the parent TokenMap is the prototype of that map as in JavaScript Objects.
+
+For those not used to JavaScript, having a parent map means that if I try to search for a key "my_key" on map that doesn't have this item, it will first search on this map, fail, and then search on the parent map, and it goes on until there is no more parent maps to search. So to better illustrate this concept:
 
 ```C++
 TokenMap Top;
