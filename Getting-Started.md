@@ -1,4 +1,4 @@
-## [Download and Setup](./Download-and-Setup)
+### [Download and Setup](./Download-and-Setup)
 
 ## How to use it?
 
