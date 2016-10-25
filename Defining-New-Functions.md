@@ -153,13 +153,13 @@ Defining type-specific function is much like defining normal functions, except f
 
 ## Ok, and how do I use it?
 
-To use specific type functions, we have added a built-in operation using the operator `.`, if you want to access them in any other way please read the [Defining New Operations][operations] page.
-
-[operations]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Operations/
-
-The `.` syntax allows you to use any type-specific functions inside your programming language:
+To use specific type functions, we have added a built-in operation using the operator `.`:
 
 ```C++
 int strLen = calculator::calculate("'my_str'.len()").asInt();
 int listLen = calculator::calculate("list(1,2,3).len()").asInt();
 ```
+
+If you want to access them in your language using a different syntax read the [Defining New Operations][operations] page.
+
+[operations]: ./Defining-New-Operations/
