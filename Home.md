@@ -20,7 +20,7 @@ and modifies [Jesse Brown's original code]
 
 This project was developed with 3 guidelines: Keep it simple, clean and organized. As it grew more and more it was becoming a more complete tool as to support the development of modern programming languages. Currently the library is (almost) fully customizable and easy to use.
 
-It's not only a powerful parser it is a robust Engine providing:
+It's not only a powerful parser it is an Engine providing:
 
 1. Global variables, local variables and general scope management
 2. Generic data containers (List and Map)
