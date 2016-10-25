@@ -1,4 +1,4 @@
-To have this library working on your system please follow the steps on the [Download and Setup](./Download-and-Setup) page.
+To have this library working on your system first follow the steps on the [Download and Setup](./Download-and-Setup) page.
 
 ## How to use it?
 
