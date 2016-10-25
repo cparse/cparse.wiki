@@ -3,13 +3,13 @@
 [official-repo]: https://github.com/cparse/cparse
 
   ```bash
-  git clone https://github.com/bamos/cpp-expression-parser.git exp-parser
+  git clone https://github.com/bamos/cpp-expression-parser.git cparse
   ```
 
 2. Compile it using `make`:
 
   ```bash
-  $ cd exp-parser
+  $ cd cparse
   $ make release
   ```
   
@@ -30,13 +30,13 @@
 4. Compile your project including these 2 binaries and its headers:
   
   ```bash
-  $ g++ -I./exp-parser your_code.cpp exp-parser/{core-shunting-yard.o,builtin-operations.o}
+  $ g++ -I./cparse your_code.cpp cparse/{core-shunting-yard.o,builtin-operations.o}
   ```
 
-  If you want to write your own operations and functions, you should compile using only the core binary file:
+  If you want to write your own operations and functions, you should compile it using only the core binary file:
 
   ```bash
-  $ g++ -I./exp-parser your_code.cpp exp-parser/core-shunting-yard.o
+  $ g++ -I./cparse your_code.cpp cparse/core-shunting-yard.o
   ```
 
   When using this second option it's advisable to make a copy of `builtin-operations.cpp` into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving some work.
