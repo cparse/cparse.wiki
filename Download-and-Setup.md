@@ -33,12 +33,12 @@
   $ g++ -I./exp-parser your_code.cpp exp-parser/{core-shunting-yard.o,builtin-operations.o}
   ```
 
-If you want to write your own operations and functions, you should compile using only the core binary file:
+  If you want to write your own operations and functions, you should compile using only the core binary file:
 
   ```bash
   $ g++ -I./exp-parser your_code.cpp exp-parser/core-shunting-yard.o
   ```
 
-When using this second option it's advisable to make a copy of `builtin-operations.cpp` into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving some work.
+  When using this second option it's advisable to make a copy of `builtin-operations.cpp` into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving some work.
 
-Also note that this library with no defined operations is not useful, so you must define a set of operations somewhere.
+  Also note that this library with no defined operations is not useful, so you must define a set of operations somewhere.
