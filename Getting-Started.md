@@ -1,4 +1,4 @@
-To have this library working on your system first follow the steps on the [Download and Setup](./Download-and-Setup) page.
+For a short tutorial on how to download, compile and link our library to your project please click [here](./Download-and-Setup). To learn how to use the library please read the rest of this page.
 
 ## How to use it?
 
