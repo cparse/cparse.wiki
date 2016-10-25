@@ -41,4 +41,5 @@
 
   When using this second option it's advisable to make a copy of `builtin-operations.cpp` into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving some work.
 
-  Also note that this library with no defined operations is not useful, so you must define a set of operations somewhere.
+  Also note that this library with no defined operations is not useful, so you must define a set of operations somewhere
+  or use the built-in ones.
