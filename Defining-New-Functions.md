@@ -21,7 +21,7 @@ packToken fibonacci(TokenMap scope) {
 
 Note that the function must return a packToken and receive a TokenMap as argument. The TokenMap will contain all the function arguments, and the TokenMap parent will be the most local scope from where the function is being called.
 
-To create a Function Token you need to use the CppFunction class:
+To create a Function Token you need to use the CppFunction class so that you can store it as a packToken:
 
 ```C++
 packToken my_func = CppFunction(&fibonacci, {"N"});
