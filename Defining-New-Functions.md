@@ -29,7 +29,7 @@ packToken my_named_func = CppFunction(&fibonacci, {"N"}, "fib_name");
 ```
 
 The only difference between a named function and a normal function is
-how it shows when you call `packToken::str()`:
+how it shows when you call `packToken::str()` or try to print them:
 
 ```C++
 std::cout << my_func << std::endl; // [Function]
