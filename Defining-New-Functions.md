@@ -157,7 +157,7 @@ To use specific type functions, we have added a built-in operation using the ope
 
 [operations]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Operations/
 
-The syntax below allows you to use any type-specific function in your own language:
+This syntax allows you to use any type-specific functions inside your programming language:
 
 ```C++
 int strLen = calculator::calculate("'my_str'.len()").asInt();
