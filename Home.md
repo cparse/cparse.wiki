@@ -20,7 +20,7 @@ and modifies [Jesse Brown's original code]
 
 This project provides an Engine for programming languages, meaning it is equipped to support all the most complex features a programming language may need, such as:
 
-1. Global variables, local variables and scope management.
+1. Global and local scope management.
 2. Generic built-in data containers (List, Map, Tuples).
 3. A built-in garbage collector with reference counting.
 4. Fully customizable set of operations, functions, types and reserved words.
