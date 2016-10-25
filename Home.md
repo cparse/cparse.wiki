@@ -55,3 +55,5 @@ int main() {
   return 0;
 }
 ```
+
+To learn how to download, compile and link this library to your project please follow the steps on [this](./Download-and-Setup) tutorial.
