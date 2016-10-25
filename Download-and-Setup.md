@@ -13,7 +13,7 @@
   $ make release
   ```
   
-  This will create the `core-shunting-yard.o` and `operations.o` binaries.
+  This will create the `core-shunting-yard.o` and `builtin-operations.o` binaries.
 
 3. Write your code including the shunting-yard header file:
 
