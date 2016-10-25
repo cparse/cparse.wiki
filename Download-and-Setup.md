@@ -1,6 +1,6 @@
-1. Clone or download it from the [official github repo][bamos-repo] into your project's folder:
+1. Clone or download it from the [official github repo][official-repo] into your project's folder:
 
-[bamos-repo]: https://github.com/bamos/cpp-expression-parser
+[official-repo]: https://github.com/cparse/cparse
 
   ```bash
   git clone https://github.com/bamos/cpp-expression-parser.git exp-parser
