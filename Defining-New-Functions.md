@@ -21,20 +21,23 @@ packToken fibonacci(TokenMap scope) {
 
 Note that the function must return a packToken and receive a TokenMap as argument. The TokenMap will contain all the function arguments, and the TokenMap parent will be the most local scope from where the function is being called.
 
-To make a packToken out from this function use the CppFunction class:
+To create a Function Token you need to use the CppFunction class:
 
 ```C++
 packToken my_func = CppFunction(&fibonacci, {"N"});
+packToken my_named_func = CppFunction(&fibonacci, {"N"}, "fib_name");
 ```
 
-You may optionally add a name to it:
+The only difference between a named function and a normal function is
+how it shows when you call `packToken::str()`:
 
 ```C++
-packToken my_func = CppFunction(&fibonacci, {"N"}, "fibonacci");
-std::cout << my_func << std::endl; // [Function: fibonacci]
+std::cout << my_func << std::endl; // [Function]
+std::cout << my_named_func << std::endl; // [Function: fibonacci]
 ```
 
-Last but not least, insert it wherever you want, for instance the default global scope:
+To make a function available for the final user you must add it to an accessible map,
+for instance the `default global scope` is the most usual place to put them:
 
 ```C++
 struct MyStartupClass {
