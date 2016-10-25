@@ -23,7 +23,9 @@ std::cout << p3 << std::endl; // "{}" (an empty map)
 // Or even cast it between different compatible types:
 double p1_asDouble = p1.asDouble();
 int p1_asInt = p1.asInt();
-std::string p1_asString = p1.asString(); // throws an error
+
+// If the cast is invalid, it throws an error:
+std::string p1_asString = p1.asString();
 ```
 
 Note that if your goal is to serialize a token `p1.str()` is the correct
