@@ -124,13 +124,13 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
 
 Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called.
 
-Note that `this` must not always be a TokenMap. For a function stored in a TokenList `this` would be that list, also in the case of type-specific, as explained on the next topic, in functions such as the `'str'.len()`, `this` is set to the respective object, in this case a the string `'str'`.
+Note that `this` must not always be a TokenMap. For a function stored in a TokenList `this` would be that list, also in functions such as the `'str'.len()`, the reference `this` is set to the respective object, in this case the string `'str'`. This kind of function (Type-specific functions) are explained on the next topic.
 
 # Type-specific functions
 
 Defining type-specific function is much like defining normal functions, except for 2 important differences:
 
-1. Here we store it in the default typeMap instead of the default global scope:
+1. The function should be stored in the `default typeMap` of the desired type instead of the `default global scope` as normal functions would be:
 
    ```C++
    struct Startup {
