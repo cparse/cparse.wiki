@@ -151,7 +151,7 @@ Defining type-specific function is much like defining normal functions, except f
    }
    ```
 
-## Ok, and how do I use it in my language?
+## Ok, and how do I use it?
 
 To use specific type functions, we have added a built-in operation using the operator `.`, if you want to access them in any other way please read the [Defining New Operations][operations] page.
 
