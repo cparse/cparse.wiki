@@ -52,7 +52,7 @@ struct MyStartupClass {
 
 ### Built-in Function Features
 
-All built-in functions will receive a TokenMap as argument, in which all the values they will have access to will be stored as key-valued items. There are a total of 4 types of key-valued arguments a function may receive:
+All built-in functions will receive a TokenMap as argument called `scope`, all the values they will have access to will be stored as key-valued items on this map. A function receives 4 types of arguments:
 
 1. Named Positional Arguments:
    
