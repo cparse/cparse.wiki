@@ -50,7 +50,7 @@ struct MyStartupClass {
 } MyStartupInstance;
 ```
 
-### Built-in Functions Features
+### Built-in Function Features
 
 All built-in functions will receive a TokenMap as argument, in which all the values they will have access to will be stored as key-valued items. There are a total of 4 types of key-valued arguments a function may receive:
 
