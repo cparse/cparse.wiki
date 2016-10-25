@@ -1,3 +1,5 @@
+## [Download and Setup](./Download-and-Setup)
+
 ## How to use it?
 
 The `calculator` class is our core parser, and everything else was built around it. You may check the [Basic Containers page][containers] to understand how tokens are kept as a C++ structures, but the really important thing is to learn how to use the calculator.
