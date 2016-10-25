@@ -108,7 +108,7 @@ The easiest way to customize your calculator is using the [builtin-operations.cp
 
 For this to work it is important that you remove the original `builtin-operations.o` file from your project, as to prevent conflict between the features declared in both files, [see how to compile it](./Download-and-Setup).
 
-If you prefer to read first, work later the advanced features used on the `builtin-operations.cpp` file are explained in separated topics below.
+If you prefer to read first, work later the advanced features used on the `builtin-operations.cpp` file are explained below.
 
 The first topic explains just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
 
