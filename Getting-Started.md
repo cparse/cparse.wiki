@@ -104,7 +104,7 @@ One interesting feature to know is that the calculator makes sure to only end th
 
 ## So what about making my OWN features for my language?
 
-The easiest way to customize your calculator is using the [builtin-operations.cpp](../../blob/master/builtin-operations.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
+The easiest way to customize your calculator is using the [builtin-operations.cpp](../blob/master/builtin-operations.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
 
 For this to work it is important that you remove the original `builtin-operations.o` file from your project, as to prevent conflict between the features declared in both files.
 
