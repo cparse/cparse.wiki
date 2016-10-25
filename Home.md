@@ -34,9 +34,9 @@ To know more about it check the links below:
 * Reference section - all the details (under construction)
 
 [jspy]: https://github.com/VinGarcia/jSpy
-[setup]: ../Download-and-Setup
-[tutorial]: ../Getting-Started
-[examples]: ../Examples
+[setup]: ./Download-and-Setup
+[tutorial]: ./Getting-Started
+[examples]: ./Examples
 [reference]: reference.com
 
 ## Mathematical parser:
