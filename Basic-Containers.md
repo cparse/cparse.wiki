@@ -20,7 +20,7 @@ uint8_t p1_type = p1->type; // INT type.
 std::string str = p1.str(); // "10"
 std::cout << p3 << std::endl; // "{}" (an empty map)
 
-// Or even cast it between different types:
+// Or even cast it between different compatible types:
 double p1_asDouble = p1.asDouble();
 int p1_asInt = p1.asInt();
 std::string p1_asString = p1.asString(); // throws an error
