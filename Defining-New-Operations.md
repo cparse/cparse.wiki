@@ -1,16 +1,8 @@
-Declaring new operations is trickier than defining functions because you not only need to define what the operation does (i.e. write a function), but also to describe which triplet of operands and operator should trigger that operation (e.g. NUM, +, NUM).
+Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. NUM, "*", NUM).
 
-To describe these peculiarities the syntax is a little bit more tricky, and requires you to extend from the one of the 2 super class available for that:
+To understand which built-in types of tokens exists read the [Basic Token Types page][types], this will be useful when declaring new operations.
 
-1. Operation class
-2. BaseOperation class
-
-The difference between them is that the first one is simpler, and the second is faster. Beginners should start learning with the Operation class.
-
-Also if you did not read how to [Define a new Function][functions] and about the [Basic Token Types][types] I suggest you read them first.
-
-[functions]: https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Functions
-[types]: https://github.com/bamos/cpp-expression-parser/wiki/Basic-Token-Types
+[types]: ./Basic-Token-Types
 
 ### Declaring New Operations
 
