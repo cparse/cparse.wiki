@@ -24,7 +24,7 @@ The second step is to add it to the `default operation map` so it can be accesse
 This step is a little more complicated than it was when adding a new function for 2 reasons:
 
 1. You must declare all operators precedence before declaring the operations.
-2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier, and if they return all remaining operations will be checked.
+2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier, and if they execute all remaining operations will be ignored.
 
 ```C++
 struct Startup {
@@ -42,9 +42,14 @@ struct Startup {
   }
 } Startup;
 ```
+### Operator's Precedence
 
 About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator ("+"), since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
 
 Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
 
 To have a better idea of how this is done, you should check the Startup class of [builtin-operations.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
+
+### Operation Matching Loop
+
+> Under costruction
