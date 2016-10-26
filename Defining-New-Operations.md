@@ -66,6 +66,42 @@ If it throws instead of returning, it might mean 2 things:
 
 The `Reject` exception is useful when the mask system was not enough to restrict the operands you want, and you can then manually check and reject them inside the operation function. This process is a little slower, so if possible you should use this feature only in exceptional cases, and try to put the most common operations first on the list.
 
+To illustrate this feature lets have some examples:
+
+```C++
+packToken my_reject_operation(const packToken& left, const std::string& op, const packToken& right) {
+  throw Operation::Reject();
+}
+
+packToken my_throw_operation(const packToken& left, const std::string& op, const packToken& right) {
+  throw undefined_operation(op, left, right);
+}
+
+packToken my_operation(const packToken& left, const std::string& op, const packToken& right) {
+  return left.asDouble() + right.asDouble();
+}
+
+struct Startup {
+  Startup() {
+    OppMap_t& opp = calculator::default_opPrecedence();
+    opp["*"] = 1;
+    opp["+"] = 2;
+    
+    opMap_t& opMap = calculator::default_opMap();
+    opMap.add({NUM, "+", NUM}, &my_reject_operation);
+    opMap.add({NUM, "+", INT}, &my_throw_operation);
+    opMap.add({NUM, "+", NUM}, &my_operation);
+    opMap.add({NUM, "*", NUM}, &my_throw_operation);
+  }
+} Startup;
+```
+
+On the example above, the operations: `10 + 10` (INT, "+", INT) would match first `my_reject_operation`, but it would throw an Operation::Reject and then the loop would resume. After that the operation would match `my_throw_operation`, but this time the exception is not an expected one, meaning it will end the loop with an error, an the operation will not be processed.
+
+If we try to run the operation: `10 + 10.0` the first match would be with `my_reject_operation` resulting in nothing being done, and the second match would be with `my_operation` that would return and the stop the matching loop.
+
+If we try to run the operation: `10 * 10` all the operations using "+" would be ignored and the only one available would throw an undefined_operation exception ending the matching loop.
+
 ### Using Masks
 
 The mask system is mostly hidden from the user, and there isn't much to talk about it. But the important rule is this:
