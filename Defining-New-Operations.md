@@ -77,7 +77,9 @@ The mask system is mostly hidden from the user, and there isn't much to talk abo
    3. 001 -> Implies the token is a number, e.g. an integer or a real number. Maybe a complex number as well.
 3. The remaining 5 bits are used normally to store the type ID. Ideally they should be different for each type meaning it is possible to have at most `2^5 = 32` different types, which is probably enough.
 
-Why is this important? When describing your operation you can make use of this feature, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
+Why is this important?
+
+Its useful when describing your operation, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
 
 ```C++
 opMap.add({INT, "+", INT}, &my_int_sum);
