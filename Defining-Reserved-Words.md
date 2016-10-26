@@ -1,4 +1,4 @@
-The framework supports a feature to allow an user to describe a parser to use every time a reserved word is found. This is very useful, you can use it to define constant values like: True, False, Null etc. Or you can use them for more complex concepts, for example:
+The framework supports a feature to allow an user to describe a custom parser to be used to parse reserved words. This is very useful, you can use it to define constant values like: True, False, Null etc. Or you can use them for more complex concepts, for example:
 
 ```C++
 calculator::calculate("my_instance = new my_class(arg1, arg2);");
@@ -33,7 +33,7 @@ struct Startup {
 
 ### A More Advanced Example
 
-In the case of the new reserved word it is a little more complicated.
+In the case of the `new` reserved word it is a little more complicated.
 
 We actually need to parse some code. On the code below for example we
 implement the `new` operator as an alias to the built-in `new()` function.
