@@ -70,7 +70,7 @@ For instance when you declare a GlobalScope instance, its parent will be the `To
 
 Now there is a tricky part: Inside an expression maps work much like they do on C++ code, except in the situation when you:
 
-1. Declare a variable on the parent scope.
+1. Declare a variable on the parent scope and,
 2. Make an assignment on more child scope using the same name of that variable.
 
 ```C++
