@@ -74,7 +74,7 @@ packToken my_reject_operation(const packToken& left, const std::string& op, cons
 }
 
 packToken my_throw_operation(const packToken& left, const std::string& op, const packToken& right) {
-  throw undefined_operation(op, left, right);
+  throw my_exception("my message");
 }
 
 packToken my_operation(const packToken& left, const std::string& op, const packToken& right) {
@@ -88,6 +88,7 @@ struct Startup {
     opp["+"] = 2;
     
     opMap_t& opMap = calculator::default_opMap();
+    opMap.add({REAL, "+", REAL}, &my_operation);
     opMap.add({NUM, "+", NUM}, &my_reject_operation);
     opMap.add({NUM, "+", INT}, &my_throw_operation);
     opMap.add({NUM, "+", NUM}, &my_operation);
@@ -96,11 +97,13 @@ struct Startup {
 } Startup;
 ```
 
-On the example above, the operations: `10 + 10` (INT, "+", INT) would match first `my_reject_operation`, but it would throw an Operation::Reject and then the loop would resume. After that the operation would match `my_throw_operation`, but this time the exception is not an expected one, meaning it will end the loop with an error, an the operation will not be processed.
+Now if we run: `10.0 + 10.0` the first match would be on the REAL/REAL mask, and it would return normally, making the loop ignore all remaining operations on the list.
 
-If we try to run the operation: `10 + 10.0` the first match would be with `my_reject_operation` resulting in nothing being done, and the second match would be with `my_operation` that would return and the stop the matching loop.
+The INT/INT operation: `10 + 10` would ignore the REAL/REAL mask and match first `my_reject_operation`, but it would throw an Operation::Reject and then the loop would resume. After that the operation would match NUM/INT mask, but this time the exception is not an expected one, meaning it will end the loop with an error, an the operation will not be processed.
 
-If we try to run the operation: `10 * 10` all the operations using "+" would be ignored and the only one available would throw an undefined_operation exception ending the matching loop.
+If we try to run the INT/REAL operation: `10 + 10.0` the first match would be with `my_reject_operation` resulting in nothing being done, and the second match would be with `my_operation` that would return and then end the matching loop.
+
+If we try to run the operation: `10 * 10` all the operations using "+" would be ignored and the only one available would throw a `my_exception` instance ending the matching loop with an error.
 
 ### Using Masks
 
