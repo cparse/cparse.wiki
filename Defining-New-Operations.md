@@ -6,49 +6,46 @@ To understand which built-in types of tokens exist read the [Basic Token Types p
 
 ### Declaring New Operations
 
-The easier way to do it, is following the steps described in these 3 code snippets:
+The first thing to do is to declare a function describing how the operation should behave:
+```C++
+packToken my_sum(const packToken& left, const std::string& op, const packToken& right) {
+  return left.asDouble() + right.asDouble();
+}
+```
 
-1. Describe how to operate it overwriting the exec() function::
+Note that since the return type is a packToken you can use its constructors, meaning you can return, integers, doubles, TokenMaps, TokenLists, etc.
 
-   ```C++
-   struct myOperation : public Operation {
-     packToken exec(packToken left, std::string op, packToken right) {
-       return left.asDouble() + right.asDouble();
-     }
-   } myOperation;
-   ```
+The second step is to add it to the `default operation map` so it can be accessed by the calculator class.
 
-2. Describe which operands it will accept overwriting the getMask() function:
+This step is a little more complicated than it was when adding a new function for 2 reasons:
 
-   ```C++
-   struct myOperation : public Operation {
-     const opID_t getMask() { return Operation::build_mask(REAL, REAL); }
-     packToken exec(packToken left, std::string op, packToken right) {
-       return left.asDouble() + right.asDouble();
-     }
-   // Make sure to declare a static instance of this class:
-   } myOperation;
-   ```
+1. You must declare all operators precedence before declaring the operations.
+2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier, and if they return all remaining operations will be checked.
 
-3. Initialize it on a Startup class:
+```C++
+struct Startup {
+  Startup() {
+    OppMap_t& opp = calculator::default_opPrecedence();
 
-   ```C++
-   struct Startup {
-     Startup() {
-       OppMap_t& opp = calculator::default_opPrecedence();
-       // Define its precedence (any number > 0 works for now):
-       opp["+"] = 2;
+    // Define its precedence relative to other operations
+    // any number between 0 and 0x7FFFFFF is a valid precedence.
+    // The smaller the number the greater is its precedence.
+    opp["+"] = 2;
 
-       // Register it:
-       opMap_t& opMap = calculator::default_opMap();
-       opMap["+"].push_back(&myOperation);
-     }
-   } Startup;
-   ```
+    // Add it to the default opMap:
+    opMap_t& opMap = calculator::default_opMap();
+    opMap.add({NUM, "+", NUM}, &my_sum);
+  }
+} Startup;
+```
 
-On the 3° step you should declare the operator precedence for all operations together. The reason is that the operation precedence number of each operation only makes sense in comparison to the other operations. The number itself doesn't matter, but the fact the the operator "+" has less precedence than the operator "*" does matter.
+About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator ("+"), since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
 
-Having said that, the smaller the number the greater is its precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1.
+Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
+
+To have a better idea of how this is done, you should check the Startup class of [builtin-operations.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
+
+[builtin]: ../blob/master/builtin-operations.cpp
 
 ### Understanding the build_mask() function
 
