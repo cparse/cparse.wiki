@@ -68,10 +68,12 @@ Since the namespace of every expression evaluation is given by a TokenMap it is 
 
 For instance when you declare a GlobalScope instance, its parent will be the `TokenMap::default_global()` scope. On this scope it is written all the builtin functions and variables, so the final user can access them.
 
-Now there is a tricky part: Inside an expression maps work much like they do on C++ code, except in the situation when you:
+Now there is a tricky part: Inside an expression maps work much like they do on C++ code, except in the corner situation where you:
 
-1. Declare a variable on the parent scope and,
-2. Make an assignment on more child scope using the same name of that variable.
+1. First declare a variable on a parent scope
+2. And then make an assignment on child scope using the same name of that variable.
+
+e.g.:
 
 ```C++
 TokenMap Global;
@@ -85,7 +87,7 @@ In this particular case, when you define a variable on the parent scope, then ma
 
 Having said this, there is a builtin protection for variables on the `TokenMap::default_global()` scope. Since most users will never know what variables exist in the default global scope, allowing them to be overwritten by accident would be a liability. For that reason, the calculator explicit check if the referred variable on the assignment belongs to the default global scope, and, in that case only, it will not overwrite the original value, but create a local variable instead.
 
-This behavior may seem overly complicated, but if it was any different it would certainly cause unpleasant surprises for our users. You now might be thiking: "What if the final user wants to change a variable on the global scope?", well there are 2 ways of doing that:
+This behavior may seem overly complicated, but if it was any different it would certainly cause unpleasant surprises for our users. You now might be thiking: "What if the final user wants to change a variable on the global scope?", well there are 2 easy ways to allow that:
 
 1. You might add a key-word `global` to the global scope, e.g.:
  
@@ -93,7 +95,7 @@ This behavior may seem overly complicated, but if it was any different it would 
   TokenMap::default_global()["global"] = TokenMap::default_global();
   ```
 
-  This way an user could explicitly overwrite or even erase any variable he wants on the global scope:
+  This way an user could explicitly overwrite or even erase any variable he wants on the global scope accessing it as a normal TokenMap:
   
   ```C++
   GlobalScope vars;
