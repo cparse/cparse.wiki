@@ -56,7 +56,7 @@ cout << Middle.find("y")->str() << " vs " << Bottom.find("y")->str() << endl;
  */
 ```
 
-On these examples, its easy to see that a prototype hierarchy works much like a class inheritance hierarchy, with the differences that:
+On these examples, its easy to see that a prototype hierarchy has some resemblance with class inheritance, with the following differences:
 
 - There are no constructors
 - No private attributes
