@@ -79,7 +79,7 @@ The mask system is mostly hidden from the user, and there isn't much to talk abo
 
 Why is this important?
 
-Its useful when describing your operation, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
+It is useful when describing your operation, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
 
 ```C++
 opMap.add({INT, "+", INT}, &my_int_sum);
