@@ -52,4 +52,48 @@ To have a better idea of how this is done, you should check the Startup class of
 
 ### Operation Matching Loop
 
-> Under costruction
+To execute an operation, first the calculator identify the correct function to use. This process is done by the Operation Matching Loop.
+
+Internally the operations are stored by key, where the key is the operator string, e.g.: "==" or "+". So the first step when matching operations is to find the operations that work with that specific operator. All others are discarded (except for those whose operator is the ANY_OP wildcard).
+
+Once the operator group was selected the operations are stored in a list. And starting from the beginning of the list the system tries to execute it. To do so it will first try to match the `left operand mask` with the left operand and the `right operand mask` with the right operand (more on masks on the section below). If they match the operation function is called and if it returns normally the matching process stops here.
+
+If it throws instead of returning, it might mean 2 things:
+
+1. A problem was found, stop it all.
+2. The exception was of the type `Operation::Reject`. In this case the operation
+   execution is ignore, as if it never happened, and the matching loop resumes.
+
+The `Reject` exception is useful when the mask system was not enough to restrict the operands you want, and you can then manually check and reject them inside the operation function. This process is a little slower, so if possible you should use this feature only in exceptional cases, and try to put the most common operations first on the list.
+
+### Using Masks
+
+The mask system is mostly hidden from the user, and there isn't much to talk about it. But the important rule is this:
+
+1. Every type is denoted in 8 bits.
+2. The uppermost 3 bits have special meaning:
+   1. 100 -> Implies a reference type (not accessible by the user)
+   2. 010 -> Implies an iterator type, meaning this Token inherits from the Iterable class (i.e. maps, lists and tuples).
+   3. 001 -> Implies the token is a number, e.g. an integer or a real number. Maybe a complex number as well.
+3. The remaining 5 bits are used normally to store the type ID. Ideally they should be different for each type meaning it is possible to have at most `2^5 = 32` different types, which is probably enough.
+
+Why is this important? When describing your operation you can make use of this feature, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
+
+```C++
+opMap.add({INT, "+", INT}, &my_int_sum);
+opMap.add({NUM, "+", NUM}, &my_sum);
+```
+
+This way the both operands are integers I can make a function that will always return a token of the INT type. And if they are not, the second operation is used and it will always return a token of the REAL type.
+
+In other occasions you might want your operation to accept any operands on one or both sides, e.g.:
+
+```C++
+opMap.add({ANY_TYPE, "==", ANY_TYPE}, &my_equality_test);
+```
+
+And sometimes you want to handle all operations with a given pair of operands my yourself, e.g.:
+
+```C++
+opMap.add({NUM, ANY_OP, NUM}, &my_numerical_operations_handler);
+```
