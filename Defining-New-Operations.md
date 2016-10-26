@@ -17,7 +17,7 @@ packToken my_sum(const packToken& left, const std::string& op, const packToken& 
 }
 ```
 
-Note that since the return type is a packToken you can use its constructors, meaning you can return, integers, doubles, TokenMaps, TokenLists, etc.
+Note that since the return type is a packToken you can use its constructors, meaning you can return, integers, doubles, TokenMaps, TokenLists, etc and they will be converted automatically to packTokens.
 
 The second step is to add it to the `default operation map` so it can be accessed by the calculator class.
 
