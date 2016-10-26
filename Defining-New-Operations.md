@@ -77,16 +77,18 @@ The mask system is mostly hidden from the user, and there isn't much to talk abo
    3. 001 -> Implies the token is a number, e.g. an integer or a real number. Maybe a complex number as well.
 3. The remaining 5 bits are used normally to store the type ID. Ideally they should be different for each type meaning it is possible to have at most `2^5 = 32` different types, which is probably enough.
 
-Why is this important?
+There is also 2 special defined masks: ANY_OP = "0xFF" and ANY_TYPE = 0xFF. Their code isn't important, but it is important do know they should be used when you don't care which operation or which operand your operation will receive.
 
-It is useful when describing your operation, for example when describing the `my_sum` operation described on the beginning of this page, we could write it as follows:
+Ok, and why is this important?
+
+It is important to describing when your operation should be executed and when it should be ignored. For example when describing the `my_sum` operation described on the beginning of this page, we could write it a little different:
 
 ```C++
-opMap.add({INT, "+", INT}, &my_int_sum);
+opMap.add({INT, "+", INT}, &my_int_sum); // (Note that this one is being inserted first on the operation list)
 opMap.add({NUM, "+", NUM}, &my_sum);
 ```
 
-This way the both operands are integers I can make a function that will always return a token of the INT type. And if they are not, the second operation is used and it will always return a token of the REAL type.
+This way when both operands are integers I can make a function that will always return a token of the INT type. And if they are not, the second operation is used and it will always return a token of the REAL type.
 
 In other occasions you might want your operation to accept any operands on one or both sides, e.g.:
 
@@ -94,7 +96,7 @@ In other occasions you might want your operation to accept any operands on one o
 opMap.add({ANY_TYPE, "==", ANY_TYPE}, &my_equality_test);
 ```
 
-And sometimes you want to handle all operations with a given pair of operands my yourself, e.g.:
+And sometimes you might want to handle all operations with a given pair of operands my yourself, e.g.:
 
 ```C++
 opMap.add({NUM, ANY_OP, NUM}, &my_numerical_operations_handler);
