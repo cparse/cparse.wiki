@@ -84,7 +84,8 @@ Ok, and why is this important?
 It is important to describing when your operation should be executed and when it should be ignored. For example when describing the `my_sum` operation described on the beginning of this page, we could write it a little different:
 
 ```C++
-opMap.add({INT, "+", INT}, &my_int_sum); // (Note that this one is being inserted first on the operation list)
+// Note that the order is important:
+opMap.add({INT, "+", INT}, &my_int_sum);
 opMap.add({NUM, "+", NUM}, &my_sum);
 ```
 
