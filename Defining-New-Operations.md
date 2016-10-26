@@ -97,7 +97,7 @@ In other occasions you might want your operation to accept any operands on one o
 opMap.add({ANY_TYPE, "==", ANY_TYPE}, &my_equality_test);
 ```
 
-And sometimes you might want to handle all operations with a given pair of operands my yourself, e.g.:
+And sometimes you might want to handle all operations with a given pair of operands by yourself, e.g.:
 
 ```C++
 opMap.add({NUM, ANY_OP, NUM}, &my_numerical_operations_handler);
