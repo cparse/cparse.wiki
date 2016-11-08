@@ -15,8 +15,8 @@ To declare a new reserved word you must declare a custom parser as a function li
 ```C++
 // expr starts right after the key-word, so if you print expr,
 // you'll see the part of the expression that was not parsed yet.
-TokenBase* TrueParser(const char* expr, const char** rest, rpnBuilder* data) {
-  return trueToken->clone();
+void TrueParser(const char* expr, const char** rest, rpnBuilder* data) {
+  data->rpn.push(trueToken->clone());
 }
 ```
 
@@ -42,8 +42,9 @@ Please note that this code was not tested, and it skips some error checking
 that would be nice to have in a real world example:
 
 ```C++
+// Note: This code has not been tested yet
 // Lets for example replace the call to new for a call to the function new:
-TokenBase* NewParser(const char* expr, const char** rest, rpnBuilder* data) {
+void NewParser(const char* expr, const char** rest, rpnBuilder* data) {
   // Parse the class name:
   packToken Class = calculator(expr, data->scope, "(", &expr);
   // Skip the '(':
@@ -65,6 +66,6 @@ TokenBase* NewParser(const char* expr, const char** rest, rpnBuilder* data) {
   *rest = expr;
   
   // Return a clone of result, (the clone is of the TokenBase* type)
-  return result->clone();
+  data->rpn.push(result->clone());
 }
 ```
