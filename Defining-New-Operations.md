@@ -1,8 +1,8 @@
 Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. `{NUM, "*", NUM}`).
 
-Since all builtin operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look on how it is done on the [builtin-operations.cpp file][builtin].
+Since all builtin operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look on how it is done on the [builtin-features.cpp file][builtin].
 
-[builtin]: ../blob/master/builtin-operations.cpp
+[builtin]: ../blob/master/builtin-features.cpp
 
 To understand which built-in types of tokens exist read the [Basic Token Types page][types], this will be useful when declaring new operations.
 
@@ -48,7 +48,7 @@ About operators precedence: it is a relative value that describes which operator
 
 Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
 
-To have a better idea of how this is done, you should check the Startup class of [builtin-operations.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
+To have a better idea of how this is done, you should check the Startup class of [builtin-features.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
 
 ### Operation Matching Loop
 
