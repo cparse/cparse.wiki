@@ -1,6 +1,6 @@
-The framework supports a feature to facilitate the declaration of new built-in functions. All of the current built-in functions were declared that way, so if you want some examples you can take a look at [builtin-operations.cpp file][builtin] under the namespace `builtin_functions`.
+The framework supports a feature to facilitate the declaration of new built-in functions. All of the current built-in functions were declared that way, so if you want some examples you can take a look at [builtin-features.cpp file][builtin] under the namespace `builtin_functions`.
 
-[builtin]: ../builtin-operations.cpp
+[builtin]: ../builtin-features.cpp
 
 ### Declaring a new function
 
