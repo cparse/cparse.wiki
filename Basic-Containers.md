@@ -99,7 +99,7 @@ std::cout << L[1] << std::endl; // 10
 std::cout << L[2] << std::endl; // throw an std::out_of_range exception
 ```
 
-Also note that you can access the internal std::vector using the `TokenList::list()` getter:
+Also note that you can access the internal `std::vector` using the `TokenList::list()` getter:
 
 ```C++
 std::cout << L.list()[0] << std::endl; // "my string"
