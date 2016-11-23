@@ -42,7 +42,7 @@ You can create an empty map.
 TokenMap M;
 ```
 
-Add stuff to it as you please:
+Add stuff to it as you like:
 
 ```
 M["int"] = 10;
@@ -67,16 +67,45 @@ std::cout << M1["who"] << std::endl; // "this is the map M1"
 
 ## TokenList: The serial container of packTokens
 
-The **TokenList** is implemented as an `std::vector` thus
+The **TokenList** is implemented as an `std::vector<packToken>` thus
 optimized for random access read and writes.
 
-Its usage is very similar of the TokenMap's, except it works with a numerical indexes:
+To build a list just `push` each element into it:
 
 ```C++
 TokenList L;
 
-L[0] = "my string"
-L[1] = 10;
-L[2] = TokenMap();
-L[3] = TokenList();
+L.push("my value");
+L.push(10);
+L.push(TokenMap());
+L.push(TokenList());
+
+std::cout << packToken(L) << std::endl;  // [ "my value", 10, {}, [] ]
 ```
+
+Remove elements only from the back:
+
+```C++
+std::cout << L.pop() << std::endl;  // []
+std::cout << L.pop() << std::endl;  // {}
+std::cout << packToken(L) << std::endl;  // [ "my value", 10 ]
+```
+
+Access items by index:
+
+```C++
+std::cout << L[0] << std::endl; // "my string"
+std::cout << L[1] << std::endl; // 10
+std::cout << L[2] << std::endl; // throw an std::out_of_range exception
+```
+
+Also note that you can access the internal std::vector using the `TokenList::list()` getter:
+
+```C++
+std::cout << L.list()[0] << std::endl; // "my string"
+std::cout << L.list()[1] << std::endl; // 10
+std::cout << L.list()[2] << std::endl; // {}
+std::cout << L.list()[3] << std::endl; // []
+```
+
+It is a little bit faster but does not protect you from accessing invalid positions.
