@@ -11,7 +11,7 @@ There are 2 ways to use the calculator, you may use its `calculate` static funct
 ```C++
 TokenMap vars;
 vars["x"] = 10;
-packToken my_token = calculator::calculate("y = x**2 + 3*x + 2");
+packToken my_token = calculator::calculate("y = x**2 + 3*x + 2", vars);
 ```
 
 Or you may use its constructor and create a calculator object. Each one with
