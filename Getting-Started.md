@@ -60,7 +60,7 @@ packToken y = calculator::calculate("y = x**3 + sqrt(abs(2*x)) + exp(x)**2", var
 
 The calculator class was designed to work together in a hierarchy of parsers, for this to work it must be able to parse a text until a defined delimiter (e.g. `;`) and report back to its caller where it did stop parsing.
 
-To do that the `static calculate` function, the `compile` function and the `calculator constructor` have 2 extra optional arguments:
+To do that the `static calculate` function, the `compile` function and the `calculator constructor` have 2 extra optional arguments, `delim` and `rest`:
 
 ```C++
 packToken calculate(const char* expr, TokenMap scope,
@@ -77,7 +77,7 @@ calculator(const char* expr, TokenMap scope,
            const char* delim, const char** rest, ...);
 ```
 
-> The calculator constructor actually accepts 6 arguments, lets focus only on these 4.
+> The `calculator constructor` actually accepts 6 arguments, lets focus only on these 4.
 
 So to parse a sequence of expressions delimited by the characters `;` and `\n` as is in Python, you could make a loop like this:
 
