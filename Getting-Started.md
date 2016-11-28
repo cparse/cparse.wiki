@@ -79,7 +79,7 @@ calculator(const char* expr, TokenMap scope,
 
 > The `calculator constructor` actually accepts 6 arguments, lets focus only on these 4.
 
-So to parse a sequence of expressions delimited by the characters `;` and `\n` as is in Python, you could make a loop like this:
+So to parse a sequence of expressions delimited by the characters `;` and `\n` as it is in Python, you could make a loop like this:
 
 ```C++
 TokenMap vars;
