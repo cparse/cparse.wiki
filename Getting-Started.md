@@ -60,7 +60,7 @@ packToken y = calculator::calculate("y = x**3 + sqrt(abs(2*x)) + exp(x)**2", var
 
 The calculator class was designed to work together in a hierarchy of parsers, for this to work it must be able to parse a text until a defined delimiter (e.g. `;`) and report back to its caller where it did stop parsing.
 
-To do that the *static calculate* function, the *compile* function and the *calculator constructor* have 2 extra optional arguments:
+To do that the `static calculate` function, the `compile` function and the `calculator constructor` have 2 extra optional arguments:
 
 ```C++
 packToken calculate(const char* expr, TokenMap scope,
