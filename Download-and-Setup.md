@@ -3,7 +3,7 @@
 [official-repo]: https://github.com/cparse/cparse
 
   ```bash
-  git clone https://github.com/bamos/cpp-expression-parser.git cparse
+  git clone https://github.com/cparse/cparse.git cparse
   ```
 
 2. Compile it using `make`:
