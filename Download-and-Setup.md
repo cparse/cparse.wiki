@@ -42,4 +42,4 @@
   When using this second option it's **strongly advisable** to make a copy of **`builtin-features.cpp`** into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving a *lot* of work.
 
   Also note that this library with no defined operations is not functional and can not evaluate anything.
-  When using this option you must either define a set of operations on your code or use the built-in ones.
+  When using this option you must either define a set of operations on your code or use copy and edit the built-in ones.
