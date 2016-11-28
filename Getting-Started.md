@@ -100,7 +100,7 @@ is used as return variable to keep track of the last parsed position.
 
 That string `";\n"` is how the calculator knows that it should stop parsing after finding one of those characters.
 
-One interesting feature to know is that the calculator makes sure to only end the parsing if the parenthesis are balanced. So for instance if you want to parse an expression inside an if statement, and declare `)` as the delimiting character it will work flawlessly even in cases like: `if (a == (true && false))`.
+One interesting feature to know is that the calculator makes sure to only end the parsing if the parenthesis are balanced. So for instance if you want to parse an expression inside an if statement, and declare `)` as the delimiting character it will work as expected even in cases like: `if (a == (true && false))`, interpreting the first `)` as part of the expression and the second as the delimiting character.
 
 ## So what about making my OWN features for my language?
 
