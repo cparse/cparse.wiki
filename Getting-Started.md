@@ -98,7 +98,7 @@ while(1) {
 As you can see the same pointer used to give the starting position of the parser  (`pos`)
 is used as return variable to keep track of the last parsed position.
 
-That string `";\n"` is how the calculator knows that it should stop parsing after finding one of those.
+That string `";\n"` is how the calculator knows that it should stop parsing after finding one of those characters.
 
 One interesting feature to know is that the calculator makes sure to only end the parsing if the parenthesis are balanced. So for instance if you want to parse an expression inside an if statement, and declare `)` as the delimiting character it will work flawlessly even in cases like: `if (a == (true && false))`.
 
