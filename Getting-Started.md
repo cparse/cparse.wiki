@@ -35,10 +35,10 @@ After compiling some expressions you can evaluate them using different variable 
 ```C++
 packToken result;
 vars["x"] = 10;
-result = C1.eval(vars); // 1000
+result = C1.eval(vars); // 10**3 = 1000
 
 vars["x"] = 2;
-result = C1.eval(vars); // 8
+result = C1.eval(vars); // 2**3 = 8
 ```
 
 Its also possible to change the compiled expression inside a calculator by recompiling it. But it is not much more efficient than creating a new calculator.
