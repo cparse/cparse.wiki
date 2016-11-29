@@ -16,7 +16,7 @@ To declare a new reserved word you must declare a custom parser as a function li
 // expr starts right after the key-word, so if you print expr,
 // you'll see the part of the expression that was not parsed yet.
 void TrueParser(const char* expr, const char** rest, rpnBuilder* data) {
-  data->rpn.push(trueToken->clone());
+  data->handle_token(trueToken->clone());
 }
 ```
 
@@ -66,6 +66,6 @@ void NewParser(const char* expr, const char** rest, rpnBuilder* data) {
   *rest = expr;
   
   // Return a clone of result, (the clone is of the TokenBase* type)
-  data->rpn.push(result->clone());
+  data->handle_token(result->clone());
 }
 ```
