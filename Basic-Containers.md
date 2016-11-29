@@ -83,7 +83,7 @@ L.push(TokenList());
 std::cout << packToken(L) << std::endl;  // [ "my value", 10, {}, [] ]
 ```
 
-Remove elements with the pop function (always from the back of the list):
+Remove elements with the `pop()` function (always from the back of the list):
 
 ```C++
 std::cout << L.pop() << std::endl;  // []
