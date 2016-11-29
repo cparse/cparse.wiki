@@ -124,8 +124,33 @@ This behavior may seem overly complicated, but if it was any different it would 
 
 Prototypes are very useful. They allow a parent object to define a set of functions and attributes that will be accessible to all its child objects. But as JavaScript users know, they can do much more.
 
-There are a few built-in features for supporting prototypical inheritance, for instance all functions receive as its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them.
+There are a few built-in features for supporting prototypical inheritance, for instance all functions receive as its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them, e.g.:
 
-Another interesting built-in feature are the functions `extend()` and `new()` that attempt to make prototypes to look more like classes. While the `extend(my_map)` function will return a child of `my_map`, `new(my_map)` will return a child of `my_map`, and if `my_map` has a function named `__init__` it will be used as a constructor on the newly created TokenMap, i.e. be executed with the `this` argument set to the newly created map.
+```C++
+packToken triangle_area(TokenMap scope) {
+  return scope["this"]["height"] * scope["this"]["width"] / 2;
+}
 
-> A future work will provide a way to define functions inside an expression, thus allowing to declare an object with the `__init__` function defined within. Making it easy for the final user to define prototypes that feel like classes.
+packToken new_triangle(TokenMap scope) {
+  TokenMap triangle = scope["this"].getChild();
+  triangle["width"] = scope["width"];
+  triangle["height"] = scope["height"];
+  return triangle;
+}
+
+int main() {
+  GlobalScope scope;
+  scope["Triangle"] = TokenMap();
+  scope["Triangle"]["area"] = CppFunction(&triangle_area, "area");
+  scope["Triangle"]["new"] = CppFunction(&new_triangle, {"width", "height"}, "new triangle");
+  calculator::calculate("T = Triangle.new(10, 8)", scope);
+  std::cout << calculator::calculate("T.area()") << std::endl; // 40
+}
+```
+
+Also note there is a built-in function named `extend` that will return the child of a given map, from within an expression:
+
+```C++
+calculator::calculate("parent = {}");
+calculator::calculate("child = extend(parent)");
+```
