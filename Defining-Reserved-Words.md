@@ -33,6 +33,8 @@ struct Startup {
 
 ### A More Advanced Example
 
+> TODO: This section must be reviewed and the example tested
+
 In the case of the `new` reserved word it is a little more complicated.
 
 We actually need to parse some code. On the code below for example we
