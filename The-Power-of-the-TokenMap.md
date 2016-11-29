@@ -142,7 +142,7 @@ int main() {
   GlobalScope scope;
   scope["Triangle"] = TokenMap();
   scope["Triangle"]["area"] = CppFunction(&triangle_area, "area");
-  scope["Triangle"]["new"] = CppFunction(&new_triangle, {"width", "height"}, "new triangle");
+  scope["Triangle"]["new"] = CppFunction(&new_triangle, {"width", "height"}, "");
   calculator::calculate("T = Triangle.new(10, 8)", scope);
   std::cout << calculator::calculate("T.area()") << std::endl; // 40
 }
