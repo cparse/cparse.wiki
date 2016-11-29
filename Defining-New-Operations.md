@@ -37,7 +37,7 @@ struct Startup {
     // Define its precedence relative to other operations
     // any number between 0 and 0x7FFFFFF is a valid precedence.
     // The smaller the number the greater is its precedence.
-    opp["+"] = 2;
+    opp.add("+", 2);
 
     // Add it to the default opMap:
     opMap_t& opMap = calculator::default_opMap();
@@ -45,6 +45,7 @@ struct Startup {
   }
 } Startup;
 ```
+
 ### Operator's Precedence
 
 About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator ("+"), since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
@@ -78,23 +79,23 @@ The `Reject` exception is useful when the mask system was not enough to restrict
 To illustrate this feature lets have some examples:
 
 ```C++
-packToken my_reject_operation(const packToken& left, const std::string& op, const packToken& right) {
+packToken my_reject_operation(const packToken& left, const packToken& right, evaluationData* data) {
   throw Operation::Reject();
 }
 
-packToken my_throw_operation(const packToken& left, const std::string& op, const packToken& right) {
+packToken my_throw_operation(const packToken& left, const packToken& right, evaluationData* data) {
   throw my_exception("my message");
 }
 
-packToken my_operation(const packToken& left, const std::string& op, const packToken& right) {
+packToken my_operation(const packToken& left, const packToken& right, evaluationData* data) {
   return left.asDouble() + right.asDouble();
 }
 
 struct Startup {
   Startup() {
     OppMap_t& opp = calculator::default_opPrecedence();
-    opp["*"] = 1;
-    opp["+"] = 2;
+    opp.add("*", 1);
+    opp.add("+", 2);
     
     opMap_t& opMap = calculator::default_opMap();
     opMap.add({REAL, "+", REAL}, &my_operation);
