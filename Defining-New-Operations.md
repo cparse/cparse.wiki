@@ -11,8 +11,9 @@ To understand which built-in types of tokens exist read the [Basic Token Types p
 ### Declaring New Operations
 
 The first thing to do is to declare a function describing how the operation should behave:
+
 ```C++
-packToken my_sum(const packToken& left, const std::string& op, const packToken& right) {
+packToken my_sum(const packToken& left, const packToken& right, evaluationData* data) {
   return left.asDouble() + right.asDouble();
 }
 ```
@@ -49,6 +50,12 @@ About operators precedence: it is a relative value that describes which operator
 Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
 
 To have a better idea of how this is done, you should check the Startup class of [builtin-features.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
+
+### Operator's Associativity:
+
+This describes if the operator will evaluate from left to right, or from right to left. Usually it is expected that an operator to work from left to right, e.g.: `3 - 2 - 1` should return 0, i.e: `(3 - 2) - 1`, but if its associativity was set as right-to-left, it would evaluate into: `3 - (2 - 1) == 2`.
+
+By default all operators associate from left to right. If you want to change this behavior for an specific operator just set is operator precedence to a negative value. The negative sign will be discarded but internally it will remember to associate it from right to left.
 
 ### Operation Matching Loop
 
