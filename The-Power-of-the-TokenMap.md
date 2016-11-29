@@ -124,7 +124,7 @@ This behavior may seem overly complicated, but if it was any different it would 
 
 Prototypes are very useful. They allow a parent object to define a set of functions and attributes that will be accessible to all its child objects. But as JavaScript users know, they can do much more.
 
-There are a few built-in features for supporting prototypical inheritance, for instance all functions receive as its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them, e.g.:
+There are a few built-in features for supporting prototypical inheritance, for instance all functions receive among its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them, e.g.:
 
 ```C++
 packToken triangle_area(TokenMap scope) {
