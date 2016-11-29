@@ -13,7 +13,7 @@ packToken p3 = TokenMap();
 And it helps you to work with different types of tokens:
 
 ```C++
-// Findout its type:
+// Find out its type:
 uint8_t p1_type = p1->type; // INT type.
 
 // Serialize it:
