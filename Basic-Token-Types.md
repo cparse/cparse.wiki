@@ -79,6 +79,7 @@ packToken int2 = calculator::calculate("my_var = 10");
 ```C++
 packToken list1 = TokenList();
 packToken list2 = calculator::calculate("my_var = list(1,2,3)");
+packToken list3 = calculator::calculate("my_var = [1,2,3]");
 ```
 
 ### TUPLE type:
@@ -93,4 +94,5 @@ packToken tuple2 = calculator::calculate("my_var = (1,2,3)");
 ```C++
 packToken map1 = TokenMap();
 packToken map2 = calculator::calculate("my_var = map('a': 1, 'b': 2, 'c': 3)");
+packToken map3 = calculator::calculate("my_var = {'a': 1, 'b': 2, 'c': 3}");
 ```
