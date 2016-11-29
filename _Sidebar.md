@@ -14,4 +14,4 @@
 - [Defining New Functions](https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Functions)
 - [Defining New Operations](https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Operations)
 - [Defining New Types](https://github.com/bamos/cpp-expression-parser/wiki/Defining-New-Types)
-- [Defining new Reserved Words](https://github.com/bamos/cpp-expression-parser/wiki/Defining-Reserved-Words)
+- [Defining New Reserved Words](https://github.com/bamos/cpp-expression-parser/wiki/Defining-Reserved-Words)
