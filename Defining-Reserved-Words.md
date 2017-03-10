@@ -63,41 +63,30 @@ This would not be possible if `=` was a reserved word, since the interpreter wou
  
 ### A More Advanced Example
 
-> TODO: This section must be reviewed and the example tested
+Lets get to a more complex example: Lets declare a `function` keyword to mark a function declaration. The example below was extracted from the [JSpy Programming Language][jspy] that uses **CParse** as its base engine.
 
-In the case of the `new` reserved word it is a little more complicated.
+[jspy]: https://github.com/VinGarcia/jSpy
 
-We actually need to parse some code. On the code below for example we
-implement the `new` operator as an alias to the built-in `new()` function.
-
-Please note that this code was not tested, and it skips some error checking
-that would be nice to have in a real world example:
+> Side Note: The name of the function is ignored on the code below because this code is meant to declare anonymous functions.
 
 ```C++
-// Note: This code has not been tested yet
-// Lets for example replace the call to new for a call to the function new:
-void NewParser(const char* expr, const char** rest, rpnBuilder* data) {
-  // Parse the class name:
-  packToken Class = calculator(expr, data->scope, "(", &expr);
-  // Skip the '(':
-  ++expr;
+void function_parser(const char* expr, const char** rest, rpnBuilder* data) {
+  // Ignore white spaces:
+  while (isspace(*expr)) ++expr;
 
-  // Parse the arguments:
-  TokenList args = calculator::calculate(expr, data->scope, ")", &expr).asList(); 
-  // Skip the ')':
-  ++expr;
+  if (isalpha(*expr) || *expr == '_') {
+    // Ignore the name:
+    while (isalnum(*expr) || *expr == '_') ++expr;
+    // Ignore white spaces:
+    while (isspace(*expr)) ++expr;
+  }
 
-  // Add the Class as first argument:
-  args.list().push_front(Class);
-  
-  // Execute the `new` function:
-  Function* new_func = TokenMap::default_global()["new"].asFunc();
-  packToken result = Function::call(scope, new_func, &args, scope);
-  
-  // Set the rest pointer to where we stopped parsing:
+  data->handle_token(new CompiledFunc(expr, &expr, data->scope));
+
+  data->handle_op("()");
+
+  data->handle_token(new Tuple());
+
   *rest = expr;
-  
-  // Return a clone of result, (the clone is of the TokenBase* type)
-  data->handle_token(result->clone());
 }
 ```
