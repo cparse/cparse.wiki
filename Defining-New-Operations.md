@@ -32,7 +32,7 @@ This step is a little more complicated than it was when adding a new function fo
 ```C++
 struct Startup {
   Startup() {
-    OppMap_t& opp = calculator::default_opPrecedence();
+    OppMap_t& opp = calculator::Default().opPrecedence;
 
     // Define its precedence relative to other operations
     // any number between 0 and 0x7FFFFFF is a valid precedence.
@@ -40,7 +40,7 @@ struct Startup {
     opp.add("+", 2);
 
     // Add it to the default opMap:
-    opMap_t& opMap = calculator::default_opMap();
+    opMap_t& opMap = calculator::Default().opMap;
     opMap.add({NUM, "+", NUM}, &my_sum);
   }
 } Startup;
@@ -93,11 +93,11 @@ packToken my_operation(const packToken& left, const packToken& right, evaluation
 
 struct Startup {
   Startup() {
-    OppMap_t& opp = calculator::default_opPrecedence();
+    OppMap_t& opp = calculator::Default().opPrecedence;
     opp.add("*", 1);
     opp.add("+", 2);
     
-    opMap_t& opMap = calculator::default_opMap();
+    opMap_t& opMap = calculator::Default().opMap;
     opMap.add({REAL, "+", REAL}, &my_operation);
     opMap.add({NUM, "+", NUM}, &my_reject_operation);
     opMap.add({NUM, "+", INT}, &my_throw_operation);
