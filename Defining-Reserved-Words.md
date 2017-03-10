@@ -31,6 +31,36 @@ struct Startup {
 } Startup;
 ```
 
+### Declaring a new Reserved Character
+
+A reserved character is almost the same thing as a reserved word and it is declared in much the same way, e.g.:
+
+```C++
+struct Startup {
+  Startup() {
+    parserMap_t& parser = calculator::Default().parserMap;
+    // Reserved word:
+    parser.add("//", &SlashCommentParser);
+    // Reserved character:
+    parser.add('/', &RegExpParser);
+  }
+} Startup;
+```
+
+It is useful when you want a character to have a meaning regardless of the character that follows it, e.g. the `=` character on the expression:
+
+```C++
+v =-1
+```
+
+Should be interpreted just like:
+
+```C++
+v = -1
+```
+
+This would not be possible if `=` was a reserved word, since the interpreter would read both characters `=-` as a single operator.
+ 
 ### A More Advanced Example
 
 > TODO: This section must be reviewed and the example tested
