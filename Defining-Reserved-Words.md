@@ -25,8 +25,8 @@ After that you just need to add it to the reserved words map:
 ```C++
 struct Startup {
   Startup() {
-    rWordMap_t& rWord = calculator::default_rWordMap();
-    rWord["True"] = &TrueParser;
+    parserMap_t& parser = calculator::Default().parserMap;
+    parser.add("True", &TrueParser);
   }
 } Startup;
 ```
