@@ -83,10 +83,6 @@ void function_parser(const char* expr, const char** rest, rpnBuilder* data) {
 
   data->handle_token(new CompiledFunc(expr, &expr, data->scope));
 
-  data->handle_op("()");
-
-  data->handle_token(new Tuple());
-
   *rest = expr;
 }
 ```
