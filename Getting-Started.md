@@ -45,7 +45,7 @@ Its also possible to change the compiled expression inside a calculator by recom
 
 ### Using builtin functions and the default global scope
 
-One of the arguments of the calculator functions is a TokenMap. This TokenMap is used as the local namespace when the expression is evaluated. But by default the TokenMap constructor will return an empty TokenMap with no access to builtin functions and/or variables.
+One of the arguments of the calculator functions is a TokenMap. This TokenMap is used as the *local namespace* when the expression is evaluated. As such, you might expect it to contain the built-in functions, however, by default the TokenMap constructor will return an empty TokenMap with no access to builtin functions and/or variables.
 
 To get access to these variables you might prefer to use the GlobalScope class, that is a sub class of TokenMap and works exactly like it, but comes with all the builtin functions and variables.
 
