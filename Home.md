@@ -11,8 +11,7 @@
 
 This project provides a powerful expression parser capable of serving as a core engine for building a programming language. For those interested only in a simple expression parser the calculator class does the job and is quite easy to use.
 The main parser follows Dijkstra's [Shunting-yard algorithm](http://en.wikipedia.org/wiki/Shunting-yard_algorithm),
-and modifies [Jesse Brown's original code]
-(http://www.daniweb.com/software-development/cpp/code/427500/calculator-using-shunting-yard-algorithm).
+and modifies [Jesse Brown's original code](http://www.daniweb.com/software-development/cpp/code/427500/calculator-using-shunting-yard-algorithm).
 
 *This project was developed by [Brandon Amos](http://bamos.github.io) and Vinícius Garcia.*
 
