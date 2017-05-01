@@ -111,11 +111,12 @@ Interpreting the first `)` as part of the expression and the second as the delim
 
 ## So what about making my OWN features for my language?
 
-The easiest way to customize your calculator is by using the [builtin-features.cpp](../blob/master/builtin-features.cpp) file as a template, i.e. copy it into your project and play with it. Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
+The easiest way to customize your calculator is by using the [builtin-features.cpp](../blob/master/builtin-features.cpp) file and the builtin-features directory as a template, i.e. copy them into your project and change the definitions to see what happens.
+Since all builtin features are defined in there, it should be easy to use them as base to create your own or edit/remove some of the existing ones.
 
 For this to work it is important that you remove the original `builtin-features.o` file from your project, as to prevent conflict between the features declared in both files, [see how to compile it](./Download-and-Setup).
 
-If you prefer to read first, work later the advanced features used on the `builtin-features.cpp` file are explained below.
+If you prefer to read first and work later the advanced features used on the `builtin-features.cpp` file are explained below.
 
 The first topic explains just how powerful is the TokenMap class, the other 4 explain how define the behavior of the calculator class or even extend it to make your own custom type of calculators.
 
