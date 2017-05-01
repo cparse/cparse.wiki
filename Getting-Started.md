@@ -83,7 +83,8 @@ So to parse a sequence of expressions delimited by the characters `;` and `\n` a
 
 ```C++
 TokenMap vars;
-const char* pos;
+const char* exp = "a = 10; b = 20\n print(a+b);";
+const char* pos = exp;
 std::vector<calculator> compiled_code;
 
 while(1) {
