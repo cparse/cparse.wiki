@@ -52,7 +52,8 @@ About operators precedence: it is a relative value that describes which operator
 
 Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
 
-To have a better idea of how this is done, you should check the Startup class of [builtin-features.cpp file][builtin] under the namespace `builtin_operations`. This class has all the built-in operations declared in a sane order and with sane precedences.
+To have a better idea of how this is done, you should check the Startup class of [builtin-features/operations.h file][builtin].
+This class has all the built-in operations declared in a sane order and with sane precedences.
 
 ### Operator's Associativity:
 
