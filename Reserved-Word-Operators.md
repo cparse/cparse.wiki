@@ -5,7 +5,7 @@ To understand this part of the tutorial you should read first the [Defining New 
 
 This page will describe how to create an operator using alphabetical characters that will be processed by the parser engine.
 
-## Creating the Operator and Operation
+## Creating the Operator and the Operation
 
 This process is not different from what you would do with normal operators, first you should declare a function describing the operation, e.g.:
 
