@@ -62,7 +62,7 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
 
 2. Extra Positional Arguments:
    
-   If beyond the named positional arguments of the function, the caller pass more arguments the excess will
+   If besides the named positional arguments of the function, the caller passes more arguments the excess will
    be piled up on a TokenList, and will be made available by the name of "args".
    
    For example if the `fibonacci` function described above, was called like this:
