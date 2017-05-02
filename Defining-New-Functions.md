@@ -62,8 +62,8 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
 
 2. Extra Positional Arguments:
    
-   If besides the named positional arguments of the function, the caller passes more arguments the excess will
-   be piled up on a TokenList, and will be made available by the name of "args".
+   If the caller passes more arguments than required by the named positional arguments of the function,
+   the excess will be piled up on a TokenList, and will be made available by the name of "args".
    
    For example if the `fibonacci` function described above, was called like this:
   
@@ -73,7 +73,7 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
    
    Its "args" argument would contain the list: `[1, 2, 3]`
    
-   This feature is useful when declaring functions that accept multiple arguments, like a `print()` or `sum()` function.
+   This feature is useful when declaring functions that accept multiple arguments, like a `print()` or a `sum()` function.
 
 3. Key-word arguments:
 
@@ -88,8 +88,9 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
       calculator::calculate("fibonacci('N': 10)");
       ```
    
-   This is useful for functions with many optional arguments, when often the caller will only want to use part of
-   these arguments. In that situation he can pass the optional arguments he want by name, and just ignore the ones
+   This is useful for functions with many optional arguments,
+   since the caller will often only want to use some of these optional arguments.
+   In that situation he can pass the optional arguments he want by name, and just ignore the ones
    he does not want.
    
    Another important aspect of this feature is that it works as an extra documentation.
@@ -112,13 +113,14 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
    calculator::calculate("my_map = map('atrb1': 1, 'atrb2': 2)");
    ```
    
-   If in a function like `fibonacci` we passed extra key-word arguments like this:
+   If in a function like `fibonacci` we may also pass extra key-word arguments like this:
 
    ```C++
    calculator::calculate("fibonacci('N':10, 'a':1, 'b':2, 'c':3)");
    ```
 
-   They would be available inside the `kwargs` TokenMap.
+   Although the `fibonacci` function will make no use of these extra arguments,
+   they would be available inside the `kwargs` TokenMap.
 
 ### The `this` Reference
 
