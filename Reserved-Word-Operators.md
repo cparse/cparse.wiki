@@ -33,6 +33,8 @@ struct Startup_Op {
 } Startup_Op;
 ```
 
+## Registering the Reserved Word
+
 After that you must define a parser for your reserved word operator, and add it to the parser map:
 
 ```C++
