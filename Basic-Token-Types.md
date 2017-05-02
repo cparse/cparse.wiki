@@ -61,7 +61,7 @@ packToken myFunc(TokenMap scope) {
 }
 
 int main() {
-  packToken f1 = CppFunction(&my_func, {"arg_name1", "arg_name2"});
+  packToken f1 = CppFunction(&my_func, {"arg_name1", "arg_name2"}, "my_func");
 }
 ```
 
