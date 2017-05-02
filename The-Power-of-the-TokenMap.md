@@ -85,9 +85,9 @@ calculator::calculate("x = -10", Local);
 
 In this particular case, when you define a variable on the parent scope, then make an assignment to it on the most local scope, the original value will be overwritten by the new one. This is the default behavior on most programming languages. The only way to make sure you won't overwrite an externally declared variable is to explicit declare a local variable before making the assignment.
 
-Having said this, there is a builtin protection for variables on the `TokenMap::default_global()` scope. Since most users will never know what variables exist in the default global scope, allowing them to be overwritten by accident would be a liability. For that reason, the calculator explicit check if the referred variable on the assignment belongs to the default global scope, and, in that case only, it will not overwrite the original value, but create a local variable instead.
+Having said this, there is a builtin protection for variables on the `TokenMap::default_global()` scope. Since most users will never know what variables exist in the default global scope, allowing them to be overwritten by accident would be a liability. For that reason, the calculator explicitly check if the referred variable on the assignment belongs to the default global scope, and, in that case only, it will not overwrite the original value, but instead create a local variable.
 
-This behavior may seem overly complicated, but if it was any different it would certainly cause unpleasant surprises for our users. You now might be thiking: "What if the final user wants to change a variable on the global scope?", well there are 2 easy ways to allow that:
+This behavior may seem overly complicated, but if it was any different it would certainly cause unpleasant surprises for our users. You now might be thinking: "What if the final user wants to change a variable on the global scope?", well there are 2 easy ways to allow that:
 
 1. You might add a key-word `global` to the global scope, e.g.:
  
