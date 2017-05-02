@@ -141,11 +141,11 @@ The mask system is mostly hidden from the user, and there isn't much to talk abo
    3. 001 -> Implies the token is a number, e.g. an integer or a real number. Maybe a complex number as well.
 3. The remaining 5 bits are used normally to store the type ID. Ideally they should be different for each type meaning it is possible to have at most `2^5 = 32` different types, which is probably enough.
 
-There is also 2 special defined masks: ANY_OP = "0xFF" and ANY_TYPE = 0xFF. Their code isn't important, but it is important do know they should be used when you don't care which operation or which operand your operation will receive.
+There is also 2 masks with special meaning: ANY_OP = "0xFF" and ANY_TYPE = 0xFF. Their code isn't important, but it is important to know they should be used when you don't care which operation or which operand your operation will receive.
 
 Ok, and why is this important?
 
-It is important to describing when your operation should be executed and when it should be ignored. For example when describing the `my_sum` operation described on the beginning of this page, we could write it a little different:
+It is important to describe when your operation should be executed and when it should be ignored. For example when describing the `my_sum` operation described on the beginning of this page, we could write it a little differently:
 
 ```C++
 // Note that the order is important:
