@@ -10,7 +10,7 @@ To understand which built-in types of tokens exist read the [Basic Token Types p
 
 ### Related pages
 
-To declare an operator using alphabetic characters (e.g. an operator "and", "or" and "in" as in Python), take a look at the [Reserved Word Operators page][rword-op], however you should read the rest of the page since it is a requirement to understand the former.
+To declare an operator using alphabetic characters (e.g. an operator "and", "or" and "in" as in Python), take a look at the [Reserved Word Operators page][rword-op], however, you should read the rest of the page since it is a requirement to understand the former.
 
 [rword-op]: ./Reserved-Word-Operators
 
