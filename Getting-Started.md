@@ -1,4 +1,6 @@
-For a short tutorial on how to download, compile and link our library to your project please click [here](./Download-and-Setup). To learn how to use the library please read the rest of this page.
+## Download and Setup
+
+For a short tutorial on how to download, compile and link our library to your project please read the [Download and Setup page](./Download-and-Setup). To learn how to use the library please read the rest of this page.
 
 ## How to use it?
 
