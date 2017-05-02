@@ -1,4 +1,4 @@
-Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. `{NUM, "*", NUM}` for operation with the operator "*" between 2 numbers).
+Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. `{NUM, "*", NUM}` for an operation with the operator "*" between 2 numerical tokens).
 
 Since all built-in operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look at how it is done on the [builtin-features/operations.h file][builtin].
 
