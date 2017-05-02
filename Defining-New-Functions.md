@@ -24,11 +24,11 @@ Note that the function must return a packToken and receive a TokenMap as argumen
 To create a Function Token you need to use the CppFunction class so that you can store it as a packToken:
 
 ```C++
-packToken my_func = CppFunction(&fibonacci, {"N"});
+packToken my_func = CppFunction(&fibonacci, {"N"}, "");
 packToken my_named_func = CppFunction(&fibonacci, {"N"}, "fib_name");
 ```
 
-The only difference between a named function and a normal function is
+The only difference between a named function and an empty name function is
 how it shows when you call `packToken::str()` or try to print them:
 
 ```C++
