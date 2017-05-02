@@ -126,7 +126,7 @@ All built-in functions will receive a TokenMap as argument called `scope`, all t
 
 Besides all the forms of passing arguments to a function there is one more argument that will be always available, its the `this` reference. The `this` reference is a reference to the container that contains the function being called.
 
-Note that `this` must not always be a TokenMap. For a function stored in a TokenList `this` would be that list, also in functions such as the `'str'.len()`, the reference `this` is set to the respective object, in this case the string `'str'`. This kind of function (Type-specific functions) are explained on the next topic.
+Note that `this` must not always be a TokenMap. For a function stored in a TokenList `this` would be that list, also in functions such as the `'str'.len()`, the reference `this` is set to the respective object, in this case the string `'str'`. This kind of function (Type-specific functions) are explained on the next section.
 
 # Type-specific functions
 
