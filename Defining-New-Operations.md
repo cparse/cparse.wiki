@@ -67,12 +67,12 @@ This describes if the operator will evaluate from left to right, or from right t
 
 By default all operators associate from left to right. If you want to change this behavior for an specific operator just set it's operator precedence to a *negative value*. The negative sign will be discarded but internally it will remember to associate it from right to left.
 
-To exemplify this if we wanted to set the operator "*" to associate from right-to-left having the same precedence we set on the last section, we would define it like this:
+To exemplify this if we wanted to set the operator "-" to associate from right-to-left having the same precedence we set for the operator "+", we could define it like this:
 
 ```C++
     OppMap_t& opp = calculator::Default().opPrecedence;
-    opp.add("*", -1);
-    opp.add("+", 2);
+    opp.add("*", 1);
+    opp.add("+", 2); opp.add("-", -2);
 ```
 
 ### Operation Matching Loop
