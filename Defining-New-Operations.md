@@ -35,7 +35,7 @@ struct Startup {
     OppMap_t& opp = calculator::Default().opPrecedence;
 
     // Define the operator precedence relative to the other operators
-    // any number between 0 and 0x7FFFFFF is a valid precedence.
+    // any number between 1 and 0x7FFFFFF is a valid precedence.
     // The smaller the number the greater is its precedence.
     opp.add("+", 2);
 
@@ -50,16 +50,30 @@ struct Startup {
 
 About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator ("+"), since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
 
-Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 0 or 1, that are valid values and are smaller than the precedence of "+" which was set to 2.
+Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 1, that is a valid value and smaller than the precedence of "+" which was set to 2, e.g.:
+
+```C++
+    OppMap_t& opp = calculator::Default().opPrecedence;
+    opp.add("*", 1);
+    opp.add("+", 2);
+```
 
 To have a better idea of how this is done, you should check the Startup class of [builtin-features/operations.h file][builtin].
 This class has all the built-in operations declared in a sane order and with sane precedences.
 
 ### Operator's Associativity:
 
-This describes if the operator will evaluate from left to right, or from right to left. Usually it is expected that an operator to work from left to right, e.g.: `3 - 2 - 1` should return 0, i.e: `(3 - 2) - 1`, but if its associativity was set as right-to-left, it would evaluate into: `3 - (2 - 1) == 2`.
+This describes if the operator will evaluate from left to right, or from right to left. Usually it is expected of an operator to work from left to right, e.g.: `3 - 2 - 1` should return 0, i.e: `(3 - 2) - 1`, but if its associativity was set as right-to-left instead, it would evaluate into: `3 - (2 - 1) == 2`.
 
-By default all operators associate from left to right. If you want to change this behavior for an specific operator just set is operator precedence to a negative value. The negative sign will be discarded but internally it will remember to associate it from right to left.
+By default all operators associate from left to right. If you want to change this behavior for an specific operator just set is operator precedence to a *negative value*. The negative sign will be discarded but internally it will remember to associate it from right to left.
+
+To exemplify this if we wanted to set the operator "*" to associate from right-to-left having the same precedence we set on the last section, we would define like this:
+
+```C++
+    OppMap_t& opp = calculator::Default().opPrecedence;
+    opp.add("*", -1);
+    opp.add("+", 2);
+```
 
 ### Operation Matching Loop
 
