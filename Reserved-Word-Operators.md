@@ -1,4 +1,4 @@
-To understand this part of the tutorial you should read the [Defining New Operations][operations] and the [Defining Reserved Words][rwords] pages before.
+To understand this part of the tutorial you should read first the [Defining New Operations][operations] and the [Defining Reserved Words][rwords] pages.
 
 [rwords]: ./Defining-Reserved-Words
 [operations]: ./Defining-New-Operations
