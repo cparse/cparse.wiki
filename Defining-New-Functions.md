@@ -130,7 +130,7 @@ Note that `this` must not always be a TokenMap. For a function stored in a Token
 
 # Type-specific functions
 
-Defining type-specific function is much like defining normal functions, except for 2 important differences:
+Defining type-specific functions is much like defining normal functions, except for 2 important differences:
 
 1. The function should be stored in the `default typeMap` of the desired type instead of the `default global scope` as normal functions would be:
 
@@ -149,6 +149,7 @@ Defining type-specific function is much like defining normal functions, except f
 
    ```C++
    packToken str_len(TokenMap scope) {
+     // "this" points to an STR token:
      return scope["this"].asString().size();
    }
    ```
