@@ -87,7 +87,7 @@ If it throws instead of returning, it might mean 2 things:
 
 1. A problem was found, stop it all.
 2. The exception was of the type `Operation::Reject`. In this case the operation
-   execution is ignore, as if it never happened, and the matching loop resumes.
+   execution is ignored, as if it never happened, and the matching loop resumes.
 
 The `Reject` exception is useful when the mask system was not enough to restrict the operands you want, and you can then manually check and reject them inside the operation function. This process is a little slower, so if possible you should use this feature only in exceptional cases, and try to put the most common operations first on the list.
 
