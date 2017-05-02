@@ -54,4 +54,7 @@ struct Startup_Parser {
 } Startup_Parser;
 ```
 
-And that should do the trick. Now when the code is being parsed it will read the word "and" and then add the operator "my op" to the expression, then when executing the *Operation Matching Loop* it will access the definitions we wrote on `Startup_Op`. Also there is no reason to keep 2 startup functions, you may join both of them to simplify things.
+And that should do the trick. Now when the code is being parsed it will read the word "and" and then add the operator "my op" to the expression, then when executing the *Operation Matching Loop* it will access the definitions we wrote on `Startup_Op`.
+
+> Note: To keep it simpler you might want to join both startup functions into a single one.
+> There is no need for 2 of them.
