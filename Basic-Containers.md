@@ -44,9 +44,9 @@ TokenMap M;
 
 Add stuff to it as you like:
 
-```
-M["int"] = 10;
-M["string"] = "text";
+```C++
+M["my_int"] = 10;
+M["my_string"] = "text";
 ```
 
 Even add other maps or lists:
