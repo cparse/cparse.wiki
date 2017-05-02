@@ -65,7 +65,7 @@ This class has all the built-in operations declared in a sane order and with san
 
 This describes if the operator will evaluate from left to right, or from right to left. Usually it is expected of an operator to work from left to right, e.g.: `3 - 2 - 1` should return 0, i.e: `(3 - 2) - 1`, but if its associativity was set as right-to-left instead, it would evaluate into: `3 - (2 - 1) == 2`.
 
-By default all operators associate from left to right. If you want to change this behavior for an specific operator just set is operator precedence to a *negative value*. The negative sign will be discarded but internally it will remember to associate it from right to left.
+By default all operators associate from left to right. If you want to change this behavior for an specific operator just set it's operator precedence to a *negative value*. The negative sign will be discarded but internally it will remember to associate it from right to left.
 
 To exemplify this if we wanted to set the operator "*" to associate from right-to-left having the same precedence we set on the last section, we would define like this:
 
