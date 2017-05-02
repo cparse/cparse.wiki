@@ -9,7 +9,7 @@ The TokenMap class is the core key-value container used by the calculator class 
 
 The default TokenMap constructor will set `TokenMap::base_map()` as its parent. While the default GlobalScope (which is a subclass of TokenMap) constructor will set `TokenMap::default_global()` as its parent, and that is the only difference between these 2 classes.
 
-If you want to add some function, or attribute to all TokenMaps, or to all GlobalScopes, just add it to their parent TokenMap, so it will be accessible to all o them.
+If you want to add some function, or attribute to all TokenMaps, or to all GlobalScopes, just add it to their parent TokenMap, so it will be accessible to all of them.
 
 For those used to programming in JavaScript this concept is easy to understand, the parent TokenMap is the prototype of that map as in JavaScript Objects.
 
