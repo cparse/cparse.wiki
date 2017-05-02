@@ -3,7 +3,7 @@ To understand this part of the tutorial you should read first the [Defining New 
 [rwords]: ./Defining-Reserved-Words
 [operations]: ./Defining-New-Operations
 
-This page will describe how to create an operator using alphabetical characters that will be processed by the engine.
+This page will describe how to create an operator using alphabetical characters that will be processed by the parser engine.
 
 ## Creating the Operator and Operation
 
