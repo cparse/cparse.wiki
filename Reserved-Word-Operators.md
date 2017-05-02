@@ -1,6 +1,7 @@
 To understand this part of the tutorial you should read the [Defining New Operations][operations] and the [Defining Reserved Words][rwords] pages before.
 
 [rwords]: ./Defining-Reserved-Words
+[operations]: ./Defining-New-Operations
 
 This page will describe how to create an operator using alphabetical characters that will be processed by the engine.
 
