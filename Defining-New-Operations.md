@@ -27,7 +27,7 @@ The second step is to add it to the `default operation map` so it can be accesse
 This step is a little more complicated than it was when adding a new function for 2 reasons:
 
 1. You must declare all operators precedence before declaring the operations.
-2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier, and if they execute all remaining operations will be ignored.
+2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier and only the first matching operation will be used, so in ambiguous cases the first ones have priority.
 
 ```C++
 struct Startup {
