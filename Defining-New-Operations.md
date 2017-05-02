@@ -34,12 +34,12 @@ struct Startup {
   Startup() {
     OppMap_t& opp = calculator::Default().opPrecedence;
 
-    // Define its precedence relative to other operations
+    // Define the operator precedence relative to the other operators
     // any number between 0 and 0x7FFFFFF is a valid precedence.
     // The smaller the number the greater is its precedence.
     opp.add("+", 2);
 
-    // Add it to the default opMap:
+    // Add the operation function to the default opMap:
     opMap_t& opMap = calculator::Default().opMap;
     opMap.add({NUM, "+", NUM}, &my_sum);
   }
