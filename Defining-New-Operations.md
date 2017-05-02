@@ -1,10 +1,10 @@
 > TODO: This page requires a review and lacks usage examples of all these features
 
-Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. `{NUM, "*", NUM}`).
+Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept (e.g. `{NUM, "*", NUM}` for operation with the operator "*" between 2 numbers).
 
-Since all builtin operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look on how it is done on the [builtin-features.cpp file][builtin].
+Since all builtin operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look at how it is done on the [builtin-features/operations.h file][builtin].
 
-[builtin]: ../blob/master/builtin-features.cpp
+[builtin]: ../blob/master/builtin-features/operations.h
 
 To understand which built-in types of tokens exist read the [Basic Token Types page][types], this will be useful when declaring new operations.
 
