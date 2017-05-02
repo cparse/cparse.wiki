@@ -1,6 +1,6 @@
 The framework supports a feature to facilitate the declaration of new built-in functions. All of the current built-in functions were declared that way, so if you want some examples you can take a look at [builtin-features/functions.h file][builtin].
 
-[builtin]: ../builtin-features/functions.h
+[builtin]: https://github.com/cparse/cparse/blob/master/builtin-features/functions.h
 
 ### Declaring a new function
 
