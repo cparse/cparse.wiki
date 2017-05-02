@@ -127,10 +127,12 @@ Prototypes are very useful. They allow a parent object to define a set of functi
 There are a few built-in features for supporting prototypical inheritance, for instance all functions receive among its arguments a token named `this`, allowing them to make changes on the TokenMap that contains them. The example below shows how to create a `Triangle` object, that knows how to calculate its own area:
 
 ```C++
+// The function to calculate the area of a triangle:
 packToken triangle_area(TokenMap scope) {
   return scope["this"]["height"] * scope["this"]["width"] / 2;
 }
 
+// A Triangle Constructor, expects 2 args: "width" and "height":
 packToken new_triangle(TokenMap scope) {
   TokenMap triangle = scope["this"].getChild();
   triangle["width"] = scope["width"];
@@ -148,9 +150,11 @@ int main() {
 }
 ```
 
-Also note there is a built-in function named `extend` that will return the child of a given map, from within an expression:
+Also note there is a built-in function named `extend` that will return a new TokenMap whose parent is the map received as argument e.g.:
 
 ```C++
 calculator::calculate("parent = {}");
 calculator::calculate("child = extend(parent)");
 ```
+
+This function might be useful for using as base to create your own class system.
