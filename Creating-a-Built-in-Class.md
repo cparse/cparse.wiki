@@ -53,7 +53,7 @@ Lets then define 2 functions that will be useful `read()` and `close()` function
 Since we want them to work as a class, we expect to call them like this:
 
 ```JavaScript
-file = Open_File("address/of/the/file", "r");
+file = open("address/of/the/file", "r");
 text = file.read();
 file.close();
 ```
@@ -104,4 +104,13 @@ struct Startup {
     BASE_file["close"] = CppFunction(file_close);
   }
 } Startup;
+```
+
+This should do the trick. Now it should be possible to open start your class like this:
+
+```C++
+  GlobalScope vars;
+  calculator::calculate("my_file = open('addr/to/file')");
+  std::string = calculator::calculate("my_file.read()").asString();
+  calculator::calculate("my_file.close()");
 ```
