@@ -106,7 +106,7 @@ struct Startup {
 } Startup;
 ```
 
-This should do the trick. Now it should be possible to open start your class like this:
+This should do the trick. Now it should be possible to use your class to read files like this:
 
 ```C++
   GlobalScope vars;
