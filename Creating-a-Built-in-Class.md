@@ -1,0 +1,105 @@
+To understand this page you should first read the pages [The Power of the TokenMap][tokenmap] and [Defining New Functions][funcs].
+
+[tokenmap]: ./The-Power-of-the-TokenMap
+[funcs]: ./Defining-New-Functions
+
+## Creating a Built-in Class
+
+It is sometimes useful to define a built-in class, i.e. an object that will keep reference of its state and that will contain some function to deal with the data it contains.
+
+A simple example could account for a type "FILE", it should contain a reference to an open file, allow the user to write on it and close it.
+
+Since the basic key-value container of the engine is a `TokenMap` we should start by declaring one to represent the base class, it will keep all the functions and attributes necesssary for the class.
+
+```C++
+// The base class for the file objects.
+TokenMap BASE_file;
+```
+
+Then we will then need to define a constructor function,
+to make instances of this map available for the user:
+
+```C++
+// Arguments: "addr" and "mode"
+packToken default_open(TokenMap scope) {
+  std::string addr = scope.find("addr")->asString();
+  packToken p_mode = *scope.find("mode");
+  std::string mode;
+
+  if (p_mode->type == NONE) {
+    mode = "r";
+  } else {
+    mode = p_mode.asString();
+  }
+
+  FILE* file = fopen(addr.c_str(), mode.c_str());
+
+  // Create a child of the BASE class:
+  TokenMap obj_file = BASE_file.getChild();
+
+  // Add the file pointer as an integer attribute:
+  // (A crude but effective way to do it)
+  obj_file["fp"] = reinterpret_cast<int64_t>(file);
+
+  return obj_file;
+}
+```
+
+The object returned by this function will contain a single attribute "fp", however it will also be related to the base class, making it possible to access any functions defined as members of the base class.
+
+Lets then define 2 functions that will be useful `read()` and `close()` functions.
+Since we want them to work as a class, we expect to call them like this:
+
+```JavaScript
+file = Open_File("address/of/the/file", "r");
+text = file.read();
+file.close();
+```
+
+To define these 2 functions we will first have to write them as C++ functions as explained in [Defining New Functions][funcs] page:
+
+```C++
+packToken file_read(TokenMap scope) {
+  TokenMap _this = scope.find("this")->asMap();
+
+  FILE* file = reinterpret_cast<FILE*>(_this["fp"].asInt());
+
+  // Read the file:
+  char c = fgetc(file);
+  std::stringstream ss;
+  while (c && c != EOF) {
+    ss << c;
+    c = fgetc(file);
+  }
+
+  // Return it as a single string:
+  return ss.str();
+}
+
+// Close the file:
+packToken file_close(TokenMap scope) {
+  TokenMap _this = scope.find("this")->asMap();
+
+  FILE* file = reinterpret_cast<FILE*>(_this["fp"].asInt());
+  fclose(file);
+  _this["fp"] = 0;
+
+  return packToken::None();
+}
+```
+
+Now it will be required to register each of these 3 functions, the constructor and the 2 class functions.
+To do this we should declare a Startup struct like this:
+
+```C++
+struct Startup {
+  Startup() {
+    TokenMap& global = TokenMap::default_global();
+    global["open"] = CppFunction(&default_open, {"addr", "mode"}, "open");
+
+    // Startup the BASE_file prototype:
+    BASE_file["read"] = CppFunction(file_read);
+    BASE_file["close"] = CppFunction(file_close);
+  }
+} Startup;
+```
