@@ -10,7 +10,7 @@ So although this is an advanced feature it is quite useful, and is not too hard 
 
 ### Declaring a new Reserved Word
 
-To declare a new reserved word you must declare a custom parser as a function like this:
+To declare a new reserved word you must first declare a parser function like this:
 
 ```C++
 // expr starts right after the key-word, so if you print expr,
@@ -65,9 +65,9 @@ This would not be possible if `=` was a reserved word, since the interpreter wou
 
 Lets get to a more complex example: Lets declare a `function` keyword to mark a function declaration. The example below was extracted from the [JSpy Programming Language][jspy] that uses **CParse** as its base engine.
 
-[jspy]: https://github.com/VinGarcia/jSpy
+[jspy]: https://github.com/jSpy-pl/jSpy
 
-> Side Note: The name of the function is ignored on the code below because this code is meant to declare anonymous functions.
+> Side Note: Since the function being parsed would be a nameless function, even if the user provide a name it will be ignored. That is an expected behavior.
 
 ```C++
 void function_parser(const char* expr, const char** rest, rpnBuilder* data) {
@@ -75,7 +75,7 @@ void function_parser(const char* expr, const char** rest, rpnBuilder* data) {
   while (isspace(*expr)) ++expr;
 
   if (isalpha(*expr) || *expr == '_') {
-    // Ignore the name:
+    // Ignore the name if provided:
     while (isalnum(*expr) || *expr == '_') ++expr;
     // Ignore white spaces:
     while (isspace(*expr)) ++expr;
