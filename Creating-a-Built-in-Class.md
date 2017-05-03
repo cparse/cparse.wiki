@@ -5,7 +5,7 @@ To understand this page you should first read the pages [The Power of the TokenM
 
 ## Creating a Built-in Class
 
-It is sometimes useful to define a built-in class, i.e. an object that will keep reference of its state and that will contain some function to deal with the data it contains.
+It is sometimes useful to define a built-in class, i.e. an object that will keep reference of its state and that will contain some functions to deal with the data it contains.
 
 A simple example could account for a type "FILE", it should contain a reference to an open file, allow the user to write on it and close it.
 
