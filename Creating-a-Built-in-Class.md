@@ -62,7 +62,7 @@ To define these 2 functions we will first have to write them as C++ functions as
 
 ```C++
 packToken file_read(TokenMap scope) {
-  TokenMap _this = scope.find("this")->asMap();
+  TokenMap _this = scope["this"].asMap();
 
   FILE* file = reinterpret_cast<FILE*>(_this["fp"].asInt());
 
@@ -80,7 +80,7 @@ packToken file_read(TokenMap scope) {
 
 // Close the file:
 packToken file_close(TokenMap scope) {
-  TokenMap _this = scope.find("this")->asMap();
+  TokenMap _this = scope["this"].asMap();
 
   FILE* file = reinterpret_cast<FILE*>(_this["fp"].asInt());
   fclose(file);
