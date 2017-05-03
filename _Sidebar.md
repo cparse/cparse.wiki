@@ -18,4 +18,4 @@
 
 ### Advanced Examples
 
-- [Defining Reserved Word Operators](https://github.com/bamos/cpp-expression-parser/wiki/Reserved-Word-Operators)
+- [Reserved Word Operators](https://github.com/bamos/cpp-expression-parser/wiki/Reserved-Word-Operators)
