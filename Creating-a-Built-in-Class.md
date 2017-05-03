@@ -40,7 +40,7 @@ packToken default_open(TokenMap scope) {
   TokenMap obj_file = BASE_file.getChild();
 
   // Add the file pointer as an integer attribute:
-  // (A crude but effective way to do it)
+  // (A crude but effective way to store the file as an attribute)
   obj_file["fp"] = reinterpret_cast<int64_t>(file);
 
   return obj_file;
