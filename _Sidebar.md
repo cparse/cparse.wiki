@@ -19,3 +19,4 @@
 ### Advanced Examples
 
 - [Reserved Word Operators](https://github.com/bamos/cpp-expression-parser/wiki/Reserved-Word-Operators)
+- [Creating a Built-in Class](https://github.com/bamos/cpp-expression-parser/wiki/Creating-a-Built-in-Class)
