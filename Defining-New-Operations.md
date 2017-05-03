@@ -8,12 +8,6 @@ To understand which built-in types of tokens exist read the [Basic Token Types p
 
 [types]: ./Basic-Token-Types
 
-### Reserved Word Operators
-
-To declare an operator using alphabetic characters (e.g. an operator "and", "or" and "in" as in Python), take a look at the [Reserved Word Operators page][rword-op], however, you should read the rest of the current page since it is a requirement to understand the former.
-
-[rword-op]: ./Reserved-Word-Operators
-
 ### Declaring New Operations
 
 The first thing to do is to declare a function describing how the operation should behave:
