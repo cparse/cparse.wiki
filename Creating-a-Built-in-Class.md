@@ -7,25 +7,27 @@ To understand this page you should first read the pages [The Power of the TokenM
 
 It is sometimes useful to define a built-in class, i.e. an object that will keep reference of its state and that will contain some functions to deal with the data it contains.
 
-A simple example could account for a type "FILE", it should contain a reference to an open file, allow the user to write on it and close it.
+When designing your language you will probably need for example a FILE object to keep track of opened files.
+The best way to represent this concept is to create a built-in class.
 
-Since the basic key-value container of the engine is a `TokenMap` we should start by declaring one to represent the base class, it will keep all the functions and attributes necesssary for the class.
+Since the basic key-value container of the engine is a `TokenMap` we should start by declaring one to represent our base class, it will keep all the functions and attributes necessary for the class:
 
 ```C++
 // The base class for the file objects.
 TokenMap BASE_file;
 ```
 
-Then we will then need to define a constructor function,
+Then we will need to define a constructor function,
 to make instances of this map available for the user:
 
 ```C++
 // Arguments: "addr" and "mode"
 packToken default_open(TokenMap scope) {
-  std::string addr = scope.find("addr")->asString();
-  packToken p_mode = *scope.find("mode");
+  std::string addr = scope["addr"].asString();
+  packToken p_mode = scope["mode"];
   std::string mode;
 
+  // Set "r" as the default value for mode:
   if (p_mode->type == NONE) {
     mode = "r";
   } else {
