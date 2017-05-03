@@ -1,10 +1,10 @@
-The framework supports a feature to allow an user to describe a custom parser to be used to parse reserved words. This is very useful, you can use it to define constant values like: True, False, Null etc. Or you can use them for more complex concepts, for example:
+The framework supports a feature to allow an user to describe a custom parser to be used to parse reserved words. This is very useful, you can use it to define constant values like: `True`, `False`, `Null`, etc. Or you can use them for more complex concepts, for example:
 
 ```C++
 calculator::calculate("my_instance = new my_class(arg1, arg2);");
 ```
 
-The new operator has a special meaning and will parse the rest of the expression with different rules. For instance my_class is not a function so if the normal rules were to be applied it would throw an exception stating that the call operator `()` is undefined for the operands my_class and (arg1, arg2).
+The `new` operator has a special meaning and will cause the parsing of the rest of the expression to use different rules. For instance `my_class` is not a function so if the normal rules were to be applied it would throw an exception stating that the call operator `()` is undefined for the operands `my_class` and `(arg1, arg2)`.
 
 So although this is an advanced feature it is quite useful, and is not too hard to use.
 
