@@ -1,4 +1,8 @@
-Defining new types is an important aspect of the engine.
+**Requirements:** To read this page it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
+
+[functions]: ./Defining-New-Functions
+[operations]: ./Defining-New-Operations
+[class]: ./Creating-a-Built-in-Class
 
 There are two ways to declare new types: Defining a *Primitive Data Type*, which is sightly more efficient, and by defining a *Object Data Type* which is easier to implement.
 
