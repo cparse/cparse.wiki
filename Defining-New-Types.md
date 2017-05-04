@@ -115,7 +115,7 @@ Some notes on this implementation:
 
 2. Using the `Operator::Reject()` exception is useful but should be avoided. An option to avoid it is to process all your map operations in a single function, e.g.:
   
-  ```C++
-    opMap.add({MAP, ANY_OP, NUM}, &my_map_operations);
-  ```
+   ```C++
+     opMap.add({MAP, ANY_OP, NUM}, &my_map_operations);
+   ```
 
