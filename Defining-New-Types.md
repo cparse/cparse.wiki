@@ -1,9 +1,3 @@
-**Requirements:** To read this page it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
-
-[functions]: ./Defining-New-Functions
-[operations]: ./Defining-New-Operations
-[class]: ./Creating-a-Built-in-Class
-
 There are two ways to declare new types: Defining a *Primitive Data Type*, which is sightly more efficient, and by defining a *Object Data Type* which is easier to implement.
 
 The engine limits the number of primitive data types to a max of 29.
@@ -14,6 +8,12 @@ Implementing a Primitive Data Type is **not** recommended since it requires deep
 The sections below will first explain the recommended method of defining new Types as specializations of the type `MAP`, and later it is explained how to create primitive types.
 
 ## Creating a Object Data Type
+
+**Requirements:** To read this section it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
+
+[functions]: ./Defining-New-Functions
+[operations]: ./Defining-New-Operations
+[class]: ./Creating-a-Built-in-Class
 
 To create a new Object Data Type is like creating a new class as described on [Creating a Built-in Class][class]: It is necessary to first define a TokenMap to represent the class, it should contain:
 
