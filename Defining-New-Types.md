@@ -9,8 +9,7 @@ The sections below will first explain the recommended method of defining new Typ
 
 ## Creating a Object Data Type
 
-> **Note:** To read this section it is recommended to read first the pages: [Defining New Functions]
-[functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
+> **Note:** To read this section it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
 
 [functions]: ./Defining-New-Functions
 [operations]: ./Defining-New-Operations
