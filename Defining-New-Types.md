@@ -15,12 +15,10 @@ The sections below will first explain the recommended method of defining new Typ
 [operations]: ./Defining-New-Operations
 [class]: ./Creating-a-Built-in-Class
 
-To create a new Object Data Type is like creating a new class as described on [Creating a Built-in Class][class]: It is necessary to first define a TokenMap to represent the class, it should contain:
-
-[class]: Creating-a-Built-in-Class
+To create a new Object Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the shared attributes of the type:
 
 - A tag attribute to identify the type.
-- Any built-in functions that should be available on the type (e.g. `my_type.length()`)
+- Any built-in functions that should be available on the type (e.g. `my_type.toStr()`)
 
 ```C++
 // The base class for the file objects.
@@ -32,18 +30,18 @@ struct Startup {
     BASE_myType["__type__"] = "my_type";
     
     // Add any functions you believe are necessary, e.g.:
-    BASE_myType["sqrt"] = CppFunction(&myType_sqrt, {"power"}, "sqrt");
+    BASE_myType["toStr"] = CppFunction(&myType_toStr, "toStr");
   }
 } Startup;
 ```
 
-Then it will be needed to define a constructor for the type, e.g. `complex(real_part, complex_part)` could be used as the constructor for a complex numbers type and it could be defined like this:
+Then it will be needed to define a constructor for the type, e.g. `complex(real_part, complex_part)` could be used as the constructor for a *complex numbers type* and it could be defined like this:
 
 ```C++
 packToken default_myType_constructor(TokenMap scope) {
   TokenMap instance = BASE_myType.getChild();
 
-  // Use arguments from `scope` to create new instance of the class:
+  // Use arguments from `scope` to set up the new instance of the class:
   instance["real"] = scope["real"];
   instance["complex"] = scope["complex"];
 
@@ -51,40 +49,31 @@ packToken default_myType_constructor(TokenMap scope) {
 }
 ```
 
-After that we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operators], e.g.:
-
-[operators]: ./Defining-New-Operations
+After that we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
 
 ```C++
 packToken my_complex_sum(const packToken& left, const packToken& right, evaluationData* data) {
-  double left_real, left_complex=0;
-  double left_real, right_complex=0;
+  double left_real, left_complex;
+  double left_real, right_complex;
 
   // Extract the information from both operands:
-  if (left->type == MAP) {
-    TokenMap mleft = left.asMap();
-    // Use `find` to search all the inheritance tree
-    // for the type attribute:
-    packToken* type = mleft->find("__type__");
-    if (type && type->asString() == "my_type") {
-      left_real = mleft["real"];
-      left_complex = mleft["complex"];
-    } else {
-      // If one of the maps is not of the expected type reject it:
-      throw Operation::Reject();
-      // Or if you know there is no more operations possible using a MAP on
-      // the left side and the operator "+", you may throw a proper error report:
-      throw undefined_operation(data->op, left, right);
-    }
-  } else if ((left->type & NUM) != 0) {
-    left_real = left.asDouble();
+  TokenMap mleft = left.asMap();
+
+  // Use `find` to search all the inheritance tree
+  // for the '__type__' attribute:
+  packToken* type = mleft->find("__type__");
+  if (type && type->asString() == "my_type") {
+    left_real = mleft["real"];
+    left_complex = mleft["complex"];
+  } else {
+    // If one of the maps is not of the expected type reject it:
+    throw Operation::Reject();
+    // Or if you know there is no more operations possible using a MAP on
+    // the left side and the operator "+", you may throw a proper error report:
+    throw undefined_operation(data->op, left, right);
   }
 
-  if (right->type == MAP) {
-    // ... same as on the previous if ...
-  } else if ((right->type & NUM) != 0) {
-    right_real = right.asDouble();
-  }
+  /* ... do the same to get information from the right token ... */
   
   // Then create a new "complex" instance:
   TokenMap result = BASE_myType.getChild();
@@ -106,9 +95,9 @@ struct Startup {
 
     // Add the operation function to the default opMap:
     opMap_t& opMap = calculator::Default().opMap;
-    opMap.add({MAP, "+", NUM}, &my_complex_sum);
     opMap.add({MAP, "+", MAP}, &my_complex_sum);
-    opMap.add({NUM, "+", MAP}, &my_complex_sum);
+    opMap.add({MAP, "+", NUM}, &my_complex_on_num_sum);
+    opMap.add({NUM, "+", MAP}, &my_num_on_complex_sum);
   }
 } Startup;
 ```
@@ -117,10 +106,12 @@ Some notes on this implementation:
 
 1. You should prefer to declare all your operations in the same startup struct, since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section.
 
-2. Using the `Operator::Reject()` exception is useful but should be avoided. An option to avoid it is to process all your map operations in a single function, e.g.:
+2. Using the `Operator::Reject()` exception is useful but should be avoided, since it is inneficient. An option to avoid it is to process all your map operations in a single function, e.g.:
   
    ```C++
+     opMap.add({MAP, ANY_OP, MAP}, &my_map_operations);
      opMap.add({MAP, ANY_OP, NUM}, &my_map_operations);
+     opMap.add({NUM, ANY_OP, MAP}, &my_map_operations);
    ```
 
    Then you could use a `switch (data->op[0]) { ... }` to identify which operator is being used inside the function.
