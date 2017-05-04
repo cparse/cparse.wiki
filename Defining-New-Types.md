@@ -119,3 +119,4 @@ Some notes on this implementation:
      opMap.add({MAP, ANY_OP, NUM}, &my_map_operations);
    ```
 
+   Then you could use a `switch (data->op[0]) { ... }` to identify which operator is being used inside the function.
