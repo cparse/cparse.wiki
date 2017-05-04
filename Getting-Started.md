@@ -1,6 +1,6 @@
 ## Download and Setup
 
-For a short tutorial on how to download, compile and link our library to your project please read the [Download and Setup page](./Download-and-Setup). To learn how to use the library please read the rest of this page.
+For a short tutorial on how to download, compile and link the CParse library to your project please read the [Download and Setup page](./Download-and-Setup). To learn how to use the library please read the rest of this page.
 
 ## How to use it?
 
