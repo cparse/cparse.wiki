@@ -68,8 +68,8 @@ packToken my_complex_sum(const packToken& left, const packToken& right, evaluati
     } else {
       // If one of the maps is not of the expected type reject it:
       throw Operation::Reject();
-      // Or if you know there is no more operations possible using a MAP on the left side
-      // and the operator "+", you may throw a proper error report:
+      // Or if you know there is no more operations possible using a MAP on
+      // the left side and the operator "+", you may throw a proper error report:
       throw undefined_operation(data->op, left, right);
     }
   } else if ((left->type & NUM) != 0) {
