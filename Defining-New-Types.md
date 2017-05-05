@@ -148,7 +148,7 @@ struct complex_struct : public TokenBase {
 };
 ```
 
-Then it will be necessary to: (1) Choose a numerical representation for the type and (2) create a type constructor that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
+Then it will be necessary to (1) choose a numerical representation for the type and (2) create a type constructor that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
 
 Let's choose the numeral `0x23`, which is compatible with the convention of keeping the bit `0x20` set for all numeral types:
 
@@ -253,6 +253,6 @@ struct Startup {
 ```
 
 There are some drawbacks in using this method. The most notable are the need to implement functions to convert the type to the desired one and need of manually setting and checking the correct type.
-However, this method also makes you loose support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
+However, this method also makes you lose support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
 
-We are trying to think of a way to expose an API for the user to add your own strinfigy method for the packToken::str() function, however, this is does not have a high priority since it is not a necessary feature for the CParse engine.
+We are trying to think of a way to expose an API for the user to add your own stringify method for the `packToken::str()` function, however, this is not a high priority task since the system works without it.
