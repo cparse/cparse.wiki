@@ -240,7 +240,19 @@ After that, you just need to add these operations to the operations map as descr
 [operations]: ./Defining-New-Operations
 
 ```C++
-Defining-New-Operations
+struct Startup {
+  Startup() {
+    OppMap_t& opp = calculator::Default().opPrecedence;
+    // This is only necessary if the operator's precedence for "+" was not
+    // registered yet. 
+    opp.add("+", 2);
+
+    // Link operations to respective operators:
+    opMap_t& opMap = calculator::Default().opMap;
+    opMap.add({COMPLEX, "+", COMPLEX}, &ComplexAdd);
 ```
 
-There are some drawbacks in using this method. The most notable is the need to implement functions to convert the type to the desired one and setting the correct type.
+There are some drawbacks in using this method. The most notable are the need to implement functions to convert the type to the desired one and need of manually setting and checking the correct type.
+However, this method also makes you loose support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
+
+We are trying to think of a way to expose an API for the user to add your own strinfigy method for the packToken::str() function, however, this is does not have a high priority since it is not a necessary feature for the CParse engine.
