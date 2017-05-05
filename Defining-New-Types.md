@@ -1,13 +1,13 @@
-There are two ways to declare new types: Defining a *Primitive Data Type*, which is sightly more efficient, and by defining a *Object Data Type* which is easier to implement.
+There are two ways to declare new types: Defining a *Primitive Data Type*, which is slightly more efficient, and by defining a *Object Data Type* which is easier to implement.
 
 The engine limits the number of primitive data types to a max of 29.
-Furthermore, the engine already contain some Primitive Data Types defined these are:
+Furthermore, the engine already contains some Primitive Data Types defined these are:
 `STR`, `INT`, `REAL`, `MAP`, `LIST` and a few others that are listed on the `tokType` enumeration defined on [shunting-yard.h](../blob/master/shunting-yard.h).
 
 Implementing a Primitive Data Type is **not** recommended since it requires deep knowledge of the internal mechanics of the calculator.
 The sections below will first explain the recommended method of defining new Types as specializations of the type `MAP`, and later it is explained how to create primitive types.
 
-## Creating a Object Data Type
+## Creating an Object Data Type
 
 > **Note:** To read this section it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
 
@@ -49,7 +49,7 @@ packToken default_myType_constructor(TokenMap scope) {
 }
 ```
 
-After that we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
+After that, we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
 
 ```C++
 packToken my_complex_sum(const packToken& left, const packToken& right, evaluationData* data) {
@@ -104,9 +104,9 @@ struct Startup {
 
 Some notes on this implementation: 
 
-1. You should prefer to declare all your operations in the same startup struct, since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section.
+1. You should prefer to declare all your operations in the same startup struct since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section.
 
-2. Using the `Operator::Reject()` exception is useful but should be avoided, since it is inneficient. An option to avoid it is to process all your map operations in a single function, e.g.:
+2. Using the `Operator::Reject()` exception is useful but should be avoided, since it is inefficient. An option to avoid it is to process all your map operations in a single function, e.g.:
   
    ```C++
      opMap.add({MAP, ANY_OP, MAP}, &my_map_operations);
@@ -115,3 +115,132 @@ Some notes on this implementation:
    ```
 
    Then you could use a `switch (data->op[0]) { ... }` to identify which operator is being used inside the function.
+
+## Creating a Primitive Data Type
+
+To create a primitive data type it is necessary to use some knowledge of the internal behavior of the calculator. In this section, we will attempt to minimize the need for that knowledge.
+
+The first step when defining a new primitive type is to choose the C++ structure that will hold this data. For a simple example, let's consider we want to add a new COMPLEX type, to keep complex numerals and perform operations between them. A good way to store this type of data is to keep two real values (i.e. double) one for the real part and one for the imaginary part, e.g.:
+
+```C++
+struct complex_struct {
+  double real;
+  double img;
+};
+```
+
+Then you must make this struct become compatible with the type `TokenBase`, there are 2 possible ways of doing you, choose the one you like the most:
+
+```C++
+#include "shunting-yard.h"
+// First way:
+typedef Token<complex_struct> complex_type;
+
+// Second way is to make complex_struct inherit from TokenBase:
+struct complex_struct : public TokenBase {
+  double real;
+  double img;
+
+  // Implementing required virtual function:
+  TokenBase* clone() const {
+    return new complex_struct(*this);
+  }
+};
+```
+
+Then it will be necessary to: (1) Choose a numerical representation for the type and (2) create a type constructor that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
+
+Let's choose the numeral `0x23`, which is compatible with the convention of keeping the bit `0x20` set for all numeral types:
+
+```C++
+enum myTypes {
+  COMPLEX = 0x23
+}
+```
+
+For the type constructor there are also two ways to implement, depending on how method you used to make your type passable as a `TokenBase`:
+
+```C++
+// First way:
+typedef Token<complex_struct> complex_type;
+TokenBase* complex_constructor(double real, double img) {
+  complex_type* result = new complex_type();
+  result->real = real;
+  result->img = img;
+  result->type = COMPLEX;
+  return result;
+}
+
+// Second way:
+struct complex_struct : public TokenBase {
+  double real;
+  double img;
+  
+  complex_struct(double r, double i) : real(r), img(i) {
+    this->type = COMPLEX;
+  }
+
+  // Implementing required virtual function:
+  TokenBase* clone() const {
+    return new complex_struct(*this);
+  }
+};
+```
+
+It is also useful to declare a function or macro to attempt to convert a TokenBase* into your type, e.g.:
+
+```C++
+#include "shunting-yard-exceptions.h"
+
+// First way:
+inline complex_type* asComplex(TokenBase* base) {
+  // Note: If you are concerned with efficiency you could create an `unsafe_asComplex()` function
+  // to make this conversion without checking if the type is COMPLEX,
+  // in several cases this check is redundant.
+  if (base->type != COMPLEX) {
+    throw bad_cast("The token `" + packToken::str(base) + "` is not of type COMPLEX!");
+  }
+  return static_cast<complex_type*>(base->val);
+}
+
+// Second way (where complex_struct inherits from TokenBase):
+inline complex_struct* asComplex(TokenBase* base) {
+  if (base->type != COMPLEX) {
+    throw bad_cast("The token `" + packToken::str(base) + "` is not of type COMPLEX!");
+  }
+  /* the only difference is on the following line: */
+  return static_cast<complex_type*>(base);
+}
+```
+
+> Note: When converting a function to your type, make sure it does not delete the original `TokenBase*`, since if it comes from inside a packToken the packToken itself will be responsible for deleting it.
+
+Then finally you have finished declaring your new type.
+However, you will still need to implement functions and operations to use it.
+To exemplify how to do this, let's implement an operator to add two complex numerals:
+
+```C++
+// First way:
+packToken ComplexAdd(const packToken& left, const packToken& right, evaluationData* data) {
+  complex_type left = asComplex(left->token());
+  complex_type right = asComplex(right->token());
+  return complex_constructor(left.real + right.real, left.img + right.img);
+}
+
+// Second way:
+packToken ComplexAdd(const packToken& left, const packToken& right, evaluationData* data) {
+  complex_struct left = asComplex(left->token());
+  complex_struct right = asComplex(right->token());
+  return complex_struct(left.real + right.real, left.img + right.img);
+}
+```
+
+After that, you just need to add these operations to the operations map as described on [Defining New Operations][operations] page:
+
+[operations]: ./Defining-New-Operations
+
+```C++
+Defining-New-Operations
+```
+
+There are some drawbacks in using this method. The most notable is the need to implement functions to convert the type to the desired one and setting the correct type.
