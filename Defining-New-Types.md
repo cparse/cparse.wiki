@@ -1,4 +1,4 @@
-There are two ways to declare new types: Defining a *Primitive Data Type*, which is slightly more efficient, and by defining a *Object Data Type* which is easier to implement.
+There are two ways to declare new types: Defining a *Primitive Data Type*, which is slightly more efficient, and by defining a *Compound Data Type* which is easier to implement.
 
 The engine limits the number of primitive data types to a max of 29.
 Furthermore, the engine already contains some Primitive Data Types defined these are:
@@ -7,7 +7,7 @@ Furthermore, the engine already contains some Primitive Data Types defined these
 Implementing a Primitive Data Type is **not** recommended since it requires deep knowledge of the internal mechanics of the calculator.
 The sections below will first explain the recommended method of defining new Types as specializations of the type `MAP`, and later it is explained how to create primitive types.
 
-## Creating an Object Data Type
+## Creating a Compound Data Type
 
 > **Note:** To read this section it is recommended to read first the pages: [Defining New Functions][functions], [Defining New Operations][operations] and [Creating a Built-in Class][class].
 
@@ -15,7 +15,7 @@ The sections below will first explain the recommended method of defining new Typ
 [operations]: ./Defining-New-Operations
 [class]: ./Creating-a-Built-in-Class
 
-To create a new Object Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the shared attributes of the type:
+To create a new Compound Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the shared attributes of the type:
 
 - A tag attribute to identify the type.
 - Any built-in functions that should be available on the type (e.g. `my_type.toStr()`)
