@@ -129,7 +129,7 @@ struct complex_struct {
 };
 ```
 
-Then you must make this struct become compatible with the type `TokenBase`, there are 2 possible ways of doing you, choose the one you like the most:
+Then you must make this struct become compatible with the type `TokenBase`, there are two possible ways of doing it, choose the one you like the most:
 
 ```C++
 #include "shunting-yard.h"
@@ -253,6 +253,6 @@ struct Startup {
 ```
 
 There are some drawbacks in using this method. The most notable are the need to implement functions to convert the type to the desired one and need of manually setting and checking the correct type.
-However, this method also makes you lose support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
+However, this method also makes you lose the support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
 
 We are trying to think of a way to expose an API for the user to add your own stringify method for the `packToken::str()` function, however, this is not a high priority task since the system works without it.
