@@ -150,11 +150,11 @@ struct complex_struct : public TokenBase {
 
 Then it will be necessary to (1) choose a numerical representation for the type and (2) create a type constructor that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
 
-Let's choose the numeral `0x23`, which is compatible with the convention of keeping the bit `0x20` set for all numeral types:
+Let's choose the numeral `0x24`, which is compatible with the convention of keeping the bit `0x20` set for all numeral types:
 
 ```C++
 enum myTypes {
-  COMPLEX = 0x23
+  COMPLEX = 0x24
 }
 ```
 
