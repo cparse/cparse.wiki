@@ -46,7 +46,8 @@ packToken default_myType_constructor(TokenMap scope) {
 struct Startup {
   MyStartup() {
     TokenMap& global = TokenMap::default_global();
-    global["complex"] = CppFunction(&default_myType_constructor, {"real", "imaginary"}, "complex");
+    global["complex"] = CppFunction(&default_myType_constructor,
+                                    {"real", "imaginary"}, "complex");
   }
 } Startup; 
 ```
@@ -54,7 +55,8 @@ struct Startup {
 After that, we would need to create operations to interact with this data type. The operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
 
 ```C++
-packToken my_complex_sum(const packToken& left, const packToken& right, evaluationData* data) {
+packToken my_complex_sum(const packToken& left,
+                         const packToken& right, evaluationData* data) {
   double left_real, left_img;
   double left_real, right_img;
 
