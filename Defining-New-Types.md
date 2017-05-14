@@ -30,7 +30,7 @@ struct Startup {
 } Startup;
 ```
 
-> Note: to learn how to write functions for your class such as the `myType_toStr` function, read [Creating a Built in Class](./Creating-a-Built-in-Class).
+> Note: to learn how to write functions for your class such as the `myType_toStr` function above, read [Creating a Built in Class](./Creating-a-Built-in-Class).
 
 Then it will be needed to define a constructor for the type, e.g. `complex(real_part, complex_part)` could be used as the constructor for a *complex numbers type* and it could be defined like this:
 
