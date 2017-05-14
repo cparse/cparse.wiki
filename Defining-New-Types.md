@@ -51,7 +51,7 @@ struct MyStartup {
 } mystartup; 
 ```
 
-After that, we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
+After that, we would need to create operations to interact with this data type. The operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
 
 ```C++
 packToken my_complex_sum(const packToken& left, const packToken& right, evaluationData* data) {
