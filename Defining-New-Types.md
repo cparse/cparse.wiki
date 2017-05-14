@@ -13,7 +13,7 @@ Implementing *Primitive Data Types* is **not** recommended for three reasons: (1
 To create a new Compound Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the attributes of the type:
 
 - A **TAG** attribute just to identify the type.
-- Any built-in functions that should be available on the type (e.g. `my_type.toStr()`)
+- Any built-in functions that you want available for the users of your type (e.g. `my_type.toStr()`)
 
 ```C++
 // The base class for the file objects.
