@@ -120,10 +120,10 @@ Some notes on this implementation:
 
 ### Special meaning attributes
 
-For facilitating the creation of *Compound Types* there are currently 2 attribute names that are given an special meaning:
+For facilitating the creation of *Compound Types* there are currently 2 attribute names that are given a special meaning:
 
-- `__type__`: Will be used by the global type() function and expects a token of type STR.
-- `__str__`: Will be used by the global str() function and by the packToken::str() function and expects a token of type FUNC that returns a string.
+- `__type__`: Will be used by the global `type()` function and expects a token of type STR.
+- `__str__`: Will be used by the global `str()` function and by the `packToken::str()` function and expects a token of type FUNC that returns a string.
 
 The first one is used by the built in function `default_type()` the second one is used by function `packToken_str()` both on file `builtin-function/functions.h`.
 
