@@ -250,6 +250,8 @@ struct Startup {
     // Link operations to respective operators:
     opMap_t& opMap = calculator::Default().opMap;
     opMap.add({COMPLEX, "+", COMPLEX}, &ComplexAdd);
+  }
+} startup;
 ```
 
 There are some drawbacks in using this method. The most notable are the need to implement functions to convert the type to the desired one and need of manually setting and checking the correct type.
