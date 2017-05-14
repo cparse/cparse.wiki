@@ -80,6 +80,13 @@ packToken int1 = 10;
 packToken int2 = calculator::calculate("my_var = 10");
 ```
 
+### BOOL type:
+
+```C++
+packToken bool1 = true;
+packToken bool2 = calculator::calculate("my_var = True");
+```
+
 ### LIST type:
 
 ```C++
