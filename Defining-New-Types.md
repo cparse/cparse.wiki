@@ -127,8 +127,8 @@ For facilitating the creation of *Compound Types* there are currently 2 attribut
 
 The first one is used by the built in function `default_type()` the second one is used by function `packToken_str()` both on file `builtin-function/functions.h`.
 
-Note that if you don't like this feature you can use the approach described on [Download and Setuṕ](./Download-and-Setup) to remove it: copy `builtin-features.cpp` and the `builtin-features` directory into your project, modify it by removing the references to `__type__` and `__str__`, and then compile it and link to your project.
-Just remember not to include both the original and the altered version of `builtin-features.o` in your project at the same time or the compiler will complain about multiple definitions of the same functions.
+Note that if you don't like this feature you can use the approach described on [Download and Setuṕ](./Download-and-Setup) to remove it: copy `builtin-features.cpp` and the `builtin-features` directory into your project, modify it by removing the hard coded references to `__type__` and `__str__`, and then compile it and link to your project.
+Just remember not to include both the original and the altered versions of `builtin-features.o` in your project at the same time or the compiler will complain about multiple definitions of the same functions.
 
 ## Creating a Primitive Data Type
 
