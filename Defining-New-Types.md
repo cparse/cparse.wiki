@@ -38,25 +38,25 @@ packToken default_myType_constructor(TokenMap scope) {
 
   // Use arguments from `scope` to set up the new instance of the class:
   instance["real"] = scope["real"];
-  instance["complex"] = scope["complex"];
+  instance["imaginary"] = scope["imaginary"];
 
   return instance;
 }
 
-struct MyStartup {
+struct Startup {
   MyStartup() {
     TokenMap& global = TokenMap::default_global();
-    global["complex"] = CppFunction(&default_myType_constructor, {"real", "complex"}, "complex");
+    global["complex"] = CppFunction(&default_myType_constructor, {"real", "imaginary"}, "complex");
   }
-} mystartup; 
+} Startup; 
 ```
 
 After that, we would need to create operations to interact with this data type. The operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
 
 ```C++
 packToken my_complex_sum(const packToken& left, const packToken& right, evaluationData* data) {
-  double left_real, left_complex;
-  double left_real, right_complex;
+  double left_real, left_img;
+  double left_real, right_img;
 
   // Extract the information from both operands:
   TokenMap mleft = left.asMap();
@@ -66,7 +66,7 @@ packToken my_complex_sum(const packToken& left, const packToken& right, evaluati
   packToken* type = mleft->find("__type__");
   if (type && type->asString() == "my_type") {
     left_real = mleft["real"];
-    left_complex = mleft["complex"];
+    left_img = mleft["imaginary"];
   } else {
     // If one of the maps is not of the expected type reject it:
     throw Operation::Reject();
@@ -80,7 +80,7 @@ packToken my_complex_sum(const packToken& left, const packToken& right, evaluati
   // Then create a new "complex" instance:
   TokenMap result = BASE_myType.getChild();
   result["real"] = left_real + right_real;
-  result["complex"] = left_complex + right_complex;
+  result["imaginary"] = left_img + right_img;
 
   return result;
 }
@@ -91,7 +91,7 @@ Finally, you may register the operations you created on a Startup struct, e.g.:
 ```C++
 struct Startup {
   Startup() {
-    // If the plus op precedence was not defined yet:
+    // If the add op precedence was not defined yet:
     OppMap_t& opp = calculator::Default().opPrecedence;
     opp.add("+", 2);
 
@@ -106,7 +106,7 @@ struct Startup {
 
 Some notes on this implementation: 
 
-1. You should prefer to declare all your operations in the same startup struct since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section.
+1. You should prefer to declare all your operations in the same startup struct since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section. Also note that if you want to have multiple startups you will have to choose distinct names for each, e.g. `Startup1`.
 
 2. Using the `Operator::Reject()` exception is useful but should be avoided, since it is inefficient. An option to avoid it is to process all your map operations in a single function, e.g.:
   
