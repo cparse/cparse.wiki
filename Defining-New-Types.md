@@ -1,6 +1,6 @@
 There are two ways to declare new types: Defining a *Primitive Data Type*, which is slightly more efficient, and by defining a *Compound Data Type* which is easier to implement.
 
-The engine limits the number of primitive data types to a max of 29.
+The engine limits the number of *Primitive Data Types* to a max of 29.
 Furthermore, the engine already contains some Primitive Data Types defined these are:
 `STR`, `INT`, `REAL`, `MAP`, `LIST` and a few others that are listed on the `tokType` enumeration defined on [shunting-yard.h](../blob/master/shunting-yard.h).
 
