@@ -106,7 +106,7 @@ struct Startup {
 
 Some notes on this implementation: 
 
-1. You should prefer to declare all your operations in the same startup struct since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section. Also note that if you want to have multiple startups you will have to choose distinct names for each, e.g. `Startup1`.
+1. You should prefer to declare all your operations in the same startup struct since the order they are defined matters as described on [Operation Matching Loop](https://github.com/cparse/cparse/wiki/Defining-New-Operations#operation-matching-loop) section. Also note that if you want to have multiple startups you will have to choose distinct names for each, e.g. `Startup1` and `Startup2`.
 
 2. Using the `Operator::Reject()` exception is useful but should be avoided, since it is inefficient. An option to avoid it is to process all your map operations in a single function, e.g.:
   
