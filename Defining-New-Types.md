@@ -216,7 +216,8 @@ inline complex_type* asComplex(TokenBase* base) {
   // to make this conversion without checking if the type is COMPLEX,
   // since in several cases this check is redundant.
   if (base->type != COMPLEX) {
-    throw bad_cast("The token `" + packToken::str(base) + "` is not of type COMPLEX!");
+    throw bad_cast("The token `" + packToken::str(base) +
+                   "` is not of type COMPLEX!");
   }
   return static_cast<complex_type*>(base->val);
 }
@@ -224,7 +225,8 @@ inline complex_type* asComplex(TokenBase* base) {
 // Second way (where complex_struct inherits from TokenBase):
 inline complex_struct* asComplex(TokenBase* base) {
   if (base->type != COMPLEX) {
-    throw bad_cast("The token `" + packToken::str(base) + "` is not of type COMPLEX!");
+    throw bad_cast("The token `" + packToken::str(base) +
+                   "` is not of type COMPLEX!");
   }
   /* the only difference is on the following line: */
   return static_cast<complex_type*>(base);
@@ -246,7 +248,8 @@ packToken ComplexAdd(const packToken& left, const packToken& right, evaluationDa
 }
 
 // Second way:
-packToken ComplexAdd(const packToken& left, const packToken& right, evaluationData* data) {
+packToken ComplexAdd(const packToken& left,
+                     const packToken& right, evaluationData* data) {
   complex_struct left = asComplex(left->token());
   complex_struct right = asComplex(right->token());
   return complex_struct(left.real + right.real, left.img + right.img);
@@ -261,8 +264,8 @@ After that, you just need to add these operations to the operations map as descr
 struct Startup {
   Startup() {
     OppMap_t& opp = calculator::Default().opPrecedence;
-    // This is only necessary if the operator's precedence for "+" was not
-    // registered yet. 
+    // This is only necessary if the operator's precedence
+    // for "+" was not registered previously. 
     opp.add("+", 2);
 
     // Link operations to respective operators:
