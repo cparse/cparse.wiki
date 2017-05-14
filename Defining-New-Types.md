@@ -10,9 +10,9 @@ Implementing *Primitive Data Types* is **not** recommended for three reasons: (1
 [operations]: ./Defining-New-Operations
 [class]: ./Creating-a-Built-in-Class
 
-To create a new Compound Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the shared attributes of the type:
+To create a new Compound Data Type is like creating a [new built-in class][class]: It is necessary to first define a TokenMap containing the attributes of the type:
 
-- A tag attribute to identify the type.
+- A **TAG** attribute just to identify the type.
 - Any built-in functions that should be available on the type (e.g. `my_type.toStr()`)
 
 ```C++
@@ -42,6 +42,13 @@ packToken default_myType_constructor(TokenMap scope) {
 
   return instance;
 }
+
+struct MyStartup {
+  MyStartup() {
+    TokenMap& global = TokenMap::default_global();
+    global["complex"] = CppFunction(&default_myType_constructor, {"real", "complex"}, "complex");
+  }
+} mystartup; 
 ```
 
 After that, we would need to create operations to interact with this data type. By default the operations `=`, `==` and `!=` will work by default with any new data type, however, you might have to redefine operations such as `Complex + Complex`, `Complex - Complex` using the method described in [Defining New Operations][operations], e.g.:
