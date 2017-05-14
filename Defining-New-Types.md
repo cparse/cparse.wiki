@@ -25,7 +25,7 @@ struct Startup {
     BASE_myType["__type__"] = "my_type";
     
     // Add any functions you believe are necessary, e.g.:
-    BASE_myType["toStr"] = CppFunction(&myType_toStr, "toStr");
+    BASE_myType["__str__"] = CppFunction(&myType_toStr, "str");
   }
 } Startup;
 ```
@@ -117,6 +117,17 @@ Some notes on this implementation:
    ```
 
    Then you could use a `switch (data->op[0]) { ... }` to identify which operator is being used inside the function.
+
+### Special meaning attributes
+
+For facilitating the creation of *Compound Types* there are currently 2 attribute names that are given an special meaning:
+
+- "__type__": Will be used by the global type() function and expects a token of type STR.
+- "__str__": Will be used by the global str() function and by the packToken::str() function and expects a token of type FUNC that returns a string.
+
+The first one is used by the built in function `default_type()` the second one is used by function `packToken_str()` both on file `builtin-function/functions.h`.
+
+Note that if you don't like this feature you can edit the code of both these functions as explained in [Defining New Functions][functions] page.
 
 ## Creating a Primitive Data Type
 
