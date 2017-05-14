@@ -127,14 +127,14 @@ For facilitating the creation of *Compound Types* there are currently 2 attribut
 
 The first one is used by the built in function `default_type()` the second one is used by function `packToken_str()` both on file `builtin-function/functions.h`.
 
-Note that if you don't like this feature you can use the approach described on [Download and Setuṕ](./Download-and-Setup) to remove it: copy `builtin-features.cpp` and the `builtin-features` directory into your project, modify it by removing the hard coded references to `__type__` and `__str__`, and then compile it and link to your project.
+Note that if you don't like this feature you can use the approach described on [Download and Setuṕ](./Download-and-Setup) to remove it: copy `builtin-features.cpp` and the `builtin-features` directory into your project, modify it by removing the hard-coded references to `__type__` and `__str__`, and then compile it and link to your project.
 Just remember not to include both the original and the altered versions of `builtin-features.o` in your project at the same time or the compiler will complain about multiple definitions of the same functions.
 
 ## Creating a Primitive Data Type
 
-To create a primitive data type it is necessary to use some knowledge of the internal behavior of the calculator. In this section, we will attempt to minimize the need for that knowledge.
+To create a *Primitive Data Type* it is necessary to use some knowledge of the internal behavior of the calculator. In this section, we will attempt to minimize the need for that knowledge.
 
-The first step when defining a new primitive type is to choose the C++ structure that will hold this data. For a simple example, let's consider we want to add a new COMPLEX type, to keep complex numerals and perform operations between them. A good way to store this type of data is to keep two real values (i.e. double) one for the real part and one for the imaginary part, e.g.:
+The first step when defining a new primitive type is to choose the C++ structure that will hold this data. For a simple example, let's consider we want to create a new COMPLEX type, to represent complex numerals and perform operations between them. A good way to store this type of data is to keep two real values (i.e. double) one for the real part and one for the imaginary part, e.g.:
 
 ```C++
 struct complex_struct {
@@ -162,9 +162,9 @@ struct complex_struct : public TokenBase {
 };
 ```
 
-Then it will be necessary to (1) choose a numerical representation for the type and (2) create a type constructor that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
+Then it will be necessary to (1) choose a `uint8_t` C++ representation for the type and (2) create a type **constructor** that will ensure the type is set correctly. To choose the numerical representation it is only necessary to make sure the type does not conflict with the types defined on `enum tokType { ... }` on the file [shunting-yard.h](../blob/master/shunting-yard.h).
 
-Let's choose the numeral `0x24`, which is compatible with the convention of keeping the bit `0x20` set for all numeral types:
+Let's choose the numeral `0x24`, which does not conflict with the existing ones and is compatible with the convention of keeping the bit `0x20` set for all numeral types:
 
 ```C++
 enum myTypes {
@@ -172,7 +172,7 @@ enum myTypes {
 }
 ```
 
-For the type constructor there are also two ways to implement, depending on how method you used to make your type passable as a `TokenBase`:
+For the type constructor there are also two ways to implement, depending on which method you used to make your type passable as a `TokenBase`:
 
 ```C++
 // First way:
@@ -201,7 +201,7 @@ struct complex_struct : public TokenBase {
 };
 ```
 
-It is also useful to declare a function or macro to attempt to convert a TokenBase* into your type, e.g.:
+It is also useful to declare a function or macro that attempts to convert a TokenBase* into your type, e.g.:
 
 ```C++
 #include "shunting-yard-exceptions.h"
@@ -210,7 +210,7 @@ It is also useful to declare a function or macro to attempt to convert a TokenBa
 inline complex_type* asComplex(TokenBase* base) {
   // Note: If you are concerned with efficiency you could create an `unsafe_asComplex()` function
   // to make this conversion without checking if the type is COMPLEX,
-  // in several cases this check is redundant.
+  // since in several cases this check is redundant.
   if (base->type != COMPLEX) {
     throw bad_cast("The token `" + packToken::str(base) + "` is not of type COMPLEX!");
   }
