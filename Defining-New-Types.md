@@ -205,7 +205,7 @@ inline complex_type& asComplex(TokenBase* base) {
 }
 ```
 
-> Note: When working with `TokenBase*` remember one thing: You should not delete any `TokenBase*` contained within a `packToken` instance, because the packToken is already responsible for deleting it.
+> Note: When working with `TokenBase*` remember one thing: You should not delete any `TokenBase*` contained within a `packToken` instance because the packToken is already responsible for deleting it.
 
 Then finally you have finished declaring your new type.
 However, you will still need to implement functions and operations to use it.
@@ -269,25 +269,25 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
 1. Do not delete tokens associated with packTokens:
 
    ```C++
-   TokenBase* my_token = new complex_constructor(1,2);
+   TokenBase* my_token = new complex_type(1,2);
    packToken p(my_token); // (When `p` destructs it will delete `my_token`)
    delete my_token; // Will cause a segmentation fault.
    ```
    or
    ```C++
-   packToken p(new complex_constructor(1,2));
+   packToken p(new complex_type(1,2));
    delete p.token(); // Will cause a segmentation fault.
    ```
 2. If you need you may clone the `TokenBase*`:
 
    ```C++
-   TokenBase* my_token = new complex_constructor(1,2);
+   TokenBase* my_token = new complex_type(1,2);
    packToken p(my_token->clone());
    delete my_token; // It's ok and necessary.
    ```
    or
    ```C++
-   packToken p(new complex_constructor(1,2));
+   packToken p(new complex_type(1,2));
    TokenBase* my_clone = p.token()->clone();
    delete my_clone; // It is ok and necessary.
    ```
@@ -295,7 +295,7 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
 3. When possible avoid using `TokenBase*`, prefer instead to convert directly to your type:
    
    ```C++
-   packToken p1(new complex_constructor(1,2)), p2;
+   packToken p1(new complex_type(1,2)), p2;
    p2 = p1; // Makes a clone implicitly.
 
    complex_type& c = asComplex(p2.token());
@@ -303,10 +303,28 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
    packToken result(c);
    ```
 
-   Also note that the packToken default constructors should recognize your type, so you can return it as if it was a packToken, e.g.:
+   Also, note that the packToken default constructors should recognize your type, so you can return it as if it was a packToken, e.g.:
    
    ```C++
    packToken myFunc(TokenMap scope) {
-     return complex_constructor(1,2); // This should work.
+     return complex_type(1,2); // This should work.
    }
    ```
+
+One last comment is that while the packToken constructor accepts a `TokenBase*` it will not work implicitly, i.e.:
+
+```C++
+packToken myFunc(TokenMap scope) {
+  return new complex_type(1,2); // This won't work.
+}
+```
+
+The reason for this is to protect you from giving a pointer to packToken by accident. Instead, you must explicitly call the constructor:
+
+```C++
+packToken myFunc(TokenMap scope) {
+  return packToken(new complex_type(1,2)); // This will work.
+}
+```
+
+However, you might have noted that just returning the `complex_type()` instance is easier and has the same effect.
