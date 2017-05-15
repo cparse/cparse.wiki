@@ -191,17 +191,20 @@ struct complex_type : public TokenBase {
 };
 ```
 
-It is also useful to declare a function or macro that attempts to convert a TokenBase* into your type, e.g.:
+It is also useful to declare a function or macro that attempts to convert a packToken into your type, e.g.:
 
 ```C++
 #include "shunting-yard-exceptions.h"
 
-inline complex_type& asComplex(TokenBase* base) {
-  if (base->type != COMPLEX) {
-    throw bad_cast("The token `" + packToken::str(base) +
+inline complex_type& asComplex(packToken token) {
+  if (token->type != COMPLEX) {
+    throw bad_cast("The token `" + token.str() +
                    "` is not of type COMPLEX!");
   }
-  return *static_cast<complex_type*>(base);
+
+  // The `packToken::token()` function will
+  // return the internal `TokenBase*`:
+  return *static_cast<complex_type*>(token.token());
 }
 ```
 
@@ -213,10 +216,10 @@ However, you will still need to implement functions and operations to use it.
 To exemplify how to do this, let's implement an operator to add two complex numerals:
 
 ```C++
-packToken ComplexAdd(const packToken& left,
-                     const packToken& right, evaluationData* data) {
-  complex_type& left = asComplex(left->token());
-  complex_type& right = asComplex(right->token());
+packToken ComplexAdd(const packToken& p_left,
+                     const packToken& p_right, evaluationData* data) {
+  complex_type& left = asComplex(p_left);
+  complex_type& right = asComplex(p_right);
   return complex_type(left.real + right.real, left.img + right.img);
 }
 ```
@@ -249,6 +252,9 @@ There is an example on how to do this on file `builtin-features/functions.h`, it
 ```C++
 std::string packToken_str(const TokenBase* base, uint32_t nest) {
   // ...
+  return "str representation";
+  // or return an empty string:
+  return ""; // This will cause `packToken::str()` to resume its normal behavior.
 }
 
 struct Startup {
