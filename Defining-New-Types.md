@@ -256,8 +256,9 @@ std::string packToken_str(const TokenBase* base, uint32_t nest) {
     // ... build the str representation ...
     return str_representation;
   } else {
-    // return an empty string:
-    return ""; // This will cause `packToken::str()` to resume its normal behavior.
+    // return an empty string to make `packToken::str()`
+    // resume its normal behavior:
+    return "";
   }
 }
 
