@@ -136,7 +136,7 @@ Just remember not to include both the original and the altered versions of `buil
 
 ## Creating a Primitive Data Type
 
-To create a *Primitive Data Type* it is necessary to use some knowledge of the internal behavior of the calculator. In this section, we will attempt to minimize the need for that knowledge.
+To create a *Primitive Data Type* it is necessary to use some knowledge of the internal behavior of the calculator, namely the `TokenBase*`. In this section, we will attempt to ease the learning curve to use this type.
 
 The first step when defining a new primitive type is to choose the C++ structure that will hold this data. For a simple example, let's consider we want to create a new COMPLEX type, to represent complex numerals and perform operations between them. A good way to store this type of data is to keep two real values (i.e. double) one for the real part and one for the imaginary part, e.g.:
 
