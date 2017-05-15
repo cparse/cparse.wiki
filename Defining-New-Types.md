@@ -270,7 +270,7 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
 
    ```C++
    TokenBase* my_token = new complex_constructor(1,2);
-   packToken p(my_token1);
+   packToken p(my_token1); // (When `p` destructs it will delete my_token1)
    delete my_token; // Will cause a segmentation fault.
    ```
    or
