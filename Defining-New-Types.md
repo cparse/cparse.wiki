@@ -268,7 +268,7 @@ In this case, since we are dealing with global variables, there is one caveat: Y
 
 So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
 
-### What not to do when working with `TokenBase*`
+### What **NOT** to do when working with `TokenBase*`
 
 Working with `TokenBase*` is a little dangerous since you have to concern yourself with memory management. There are some rules that can keep you safe:
 
