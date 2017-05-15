@@ -305,7 +305,10 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
    p2 = p1; // Makes a clone implicitly.
 
    complex_type& c = asComplex(p2.token());
+
    // ... Do whatever you need with c ...
+
+   // Make a new packToken with a copy of `c` if you need:
    packToken result(c);
    ```
 
