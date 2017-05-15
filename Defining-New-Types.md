@@ -208,7 +208,7 @@ inline complex_type& asComplex(packToken token) {
 }
 ```
 
-> Note: When working with `TokenBase*` remember one thing: You should not delete any `TokenBase*` contained within a `packToken` instance because the packToken is already responsible for deleting it.
+> Note: Please read the section below on what **not** to do when working with `TokenBase*`.
 
 Then finally you have finished declaring your new type.
 However, you will still need to implement functions and operations to use it.
