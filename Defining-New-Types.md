@@ -141,27 +141,24 @@ To create a *Primitive Data Type* it is necessary to use some knowledge of the i
 The first step when defining a new primitive type is to choose the C++ structure that will hold this data. For a simple example, let's consider we want to create a new COMPLEX type, to represent complex numerals and perform operations between them. A good way to store this type of data is to keep two real values (i.e. double) one for the real part and one for the imaginary part, e.g.:
 
 ```C++
-struct complex_struct {
+struct complex_type {
   double real;
   double img;
 };
 ```
 
-Then you must make this struct become compatible with the type `TokenBase`, there are two possible ways of doing it, choose the one you like the most:
+Then you must make this struct become compatible with the type `TokenBase`:
 
 ```C++
 #include "shunting-yard.h"
-// First way:
-typedef Token<complex_struct> complex_type;
-
-// Second way is to make complex_struct inherit from TokenBase:
-struct complex_struct : public TokenBase {
+// Make complex_type inherit from TokenBase:
+struct complex_type : public TokenBase {
   double real;
   double img;
 
   // Implementing required virtual function:
   TokenBase* clone() const {
-    return new complex_struct(*this);
+    return new complex_type(*this);
   }
 };
 ```
@@ -176,31 +173,20 @@ enum myTypes {
 }
 ```
 
-For the type constructor there are also two ways to implement, depending on which method you used to make your type passable as a `TokenBase`:
+And then implement your type constructor:
 
 ```C++
-// First way:
-typedef Token<complex_struct> complex_type;
-TokenBase* complex_constructor(double real, double img) {
-  complex_type* result = new complex_type();
-  result->real = real;
-  result->img = img;
-  result->type = COMPLEX;
-  return result;
-}
-
-// Second way:
-struct complex_struct : public TokenBase {
+struct complex_type : public TokenBase {
   double real;
   double img;
   
-  complex_struct(double r, double i) : real(r), img(i) {
+  complex_type(double r, double i) : real(r), img(i) {
     this->type = COMPLEX;
   }
 
   // Implementing required virtual function:
   TokenBase* clone() const {
-    return new complex_struct(*this);
+    return new complex_type(*this);
   }
 };
 ```
@@ -210,22 +196,11 @@ It is also useful to declare a function or macro that attempts to convert a Toke
 ```C++
 #include "shunting-yard-exceptions.h"
 
-// First way:
 inline complex_type& asComplex(TokenBase* base) {
   if (base->type != COMPLEX) {
     throw bad_cast("The token `" + packToken::str(base) +
                    "` is not of type COMPLEX!");
   }
-  return static_cast<complex_type*>(base->val);
-}
-
-// Second way (where complex_struct inherits from TokenBase):
-inline complex_struct& asComplex(TokenBase* base) {
-  if (base->type != COMPLEX) {
-    throw bad_cast("The token `" + packToken::str(base) +
-                   "` is not of type COMPLEX!");
-  }
-  /* the only difference is on the following line: */
   return *static_cast<complex_type*>(base);
 }
 ```
@@ -234,23 +209,15 @@ inline complex_struct& asComplex(TokenBase* base) {
 
 Then finally you have finished declaring your new type.
 However, you will still need to implement functions and operations to use it.
+
 To exemplify how to do this, let's implement an operator to add two complex numerals:
 
 ```C++
-// First way:
 packToken ComplexAdd(const packToken& left,
                      const packToken& right, evaluationData* data) {
-  complex_type left = asComplex(left->token());
-  complex_type right = asComplex(right->token());
-  return complex_constructor(left.real + right.real, left.img + right.img);
-}
-
-// Second way:
-packToken ComplexAdd(const packToken& left,
-                     const packToken& right, evaluationData* data) {
-  complex_struct left = asComplex(left->token());
-  complex_struct right = asComplex(right->token());
-  return complex_struct(left.real + right.real, left.img + right.img);
+  complex_type& left = asComplex(left->token());
+  complex_type& right = asComplex(right->token());
+  return complex_type(left.real + right.real, left.img + right.img);
 }
 ```
 
@@ -270,7 +237,7 @@ struct Startup {
     opMap_t& opMap = calculator::Default().opMap;
     opMap.add({COMPLEX, "+", COMPLEX}, &ComplexAdd);
   }
-} startup;
+} Startup;
 ```
 
 ### Teaching `packToken::str()` how to stringify your type
