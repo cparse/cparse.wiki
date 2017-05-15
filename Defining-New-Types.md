@@ -126,8 +126,8 @@ Some notes on this implementation:
 
 For facilitating the creation of *Compound Types* there are currently 2 attribute names that are given a special meaning:
 
-- `__type__`: Will be used by the global `type()` function and expects a token of type STR.
-- `__str__`: Will be used by the global `str()` function and by the `packToken::str()` function and expects a token of type FUNC that returns a string.
+- `__type__`: Will be used by the global `type()` function and expects a packToken of type STR.
+- `__str__`: Will be used by the global `str()` function and by the `packToken::str()` function and expects a packToken of type FUNC that returns a string.
 
 The first one is used by the built in function `default_type()` the second one is used by function `packToken_str()` both on file `builtin-function/functions.h`.
 
@@ -211,10 +211,7 @@ It is also useful to declare a function or macro that attempts to convert a Toke
 #include "shunting-yard-exceptions.h"
 
 // First way:
-inline complex_type* asComplex(TokenBase* base) {
-  // Note: If you are concerned with efficiency you could create an `unsafe_asComplex()` function
-  // to make this conversion without checking if the type is COMPLEX,
-  // since in several cases this check is redundant.
+inline complex_type& asComplex(TokenBase* base) {
   if (base->type != COMPLEX) {
     throw bad_cast("The token `" + packToken::str(base) +
                    "` is not of type COMPLEX!");
@@ -223,17 +220,17 @@ inline complex_type* asComplex(TokenBase* base) {
 }
 
 // Second way (where complex_struct inherits from TokenBase):
-inline complex_struct* asComplex(TokenBase* base) {
+inline complex_struct& asComplex(TokenBase* base) {
   if (base->type != COMPLEX) {
     throw bad_cast("The token `" + packToken::str(base) +
                    "` is not of type COMPLEX!");
   }
   /* the only difference is on the following line: */
-  return static_cast<complex_type*>(base);
+  return *static_cast<complex_type*>(base);
 }
 ```
 
-> Note: When converting a function to your type, make sure it does not delete the original `TokenBase*`, since if it comes from inside a packToken the packToken itself will be responsible for deleting it.
+> Note: When working with `TokenBase*` remember one thing: You should not delete any `TokenBase*` contained within a `packToken` instance, because the packToken is already responsible for deleting it.
 
 Then finally you have finished declaring your new type.
 However, you will still need to implement functions and operations to use it.
@@ -241,7 +238,8 @@ To exemplify how to do this, let's implement an operator to add two complex nume
 
 ```C++
 // First way:
-packToken ComplexAdd(const packToken& left, const packToken& right, evaluationData* data) {
+packToken ComplexAdd(const packToken& left,
+                     const packToken& right, evaluationData* data) {
   complex_type left = asComplex(left->token());
   complex_type right = asComplex(right->token());
   return complex_constructor(left.real + right.real, left.img + right.img);
@@ -275,7 +273,72 @@ struct Startup {
 } startup;
 ```
 
-There are some drawbacks in using this method. The most notable are the need to implement functions to convert the type to the desired one and need of manually setting and checking the correct type.
-However, this method also makes you lose the support of some of the packToken functions such as the `str()` function. If you try to use the `packToken::str(const TokenBase*)` to stringify your token it will return "unknown_type".
+### Teaching `packToken::str()` how to stringify your type
 
-We are trying to think of a way to expose an API for the user to add your own stringify method for the `packToken::str()` function, however, this is not a high priority task since the system works without it.
+It is possible to write a function and register it on `packToken::str_custom()` so that the `packToken::str()` function will try to stringify any tokens first by using your function.
+
+There is an example on how to do this on file `builtin-features/functions.h`, it goes like this:
+
+```C++
+std::string packToken_str(const TokenBase* base, uint32_t nest) {
+  // ...
+}
+
+struct Startup {
+  Startup() {
+    packToken::str_custom() = packToken_str;
+  }
+} Startup;
+```
+
+In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [https://isocpp.org/wiki/faq/ctors#static-init-order].
+
+So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
+
+### What not to do when working with `TokenBase*`
+
+Working with `TokenBase*` is a little dangerous since you have to concern yourself with memory management. There are some rules that can keep you safe:
+
+1. Do not delete tokens associated with packTokens:
+
+   ```C++
+   TokenBase* my_token = new complex_constructor(1,2);
+   packToken p(my_token1);
+   delete my_token; // Will cause a segmentation fault.
+   ```
+   or
+   ```C++
+   packToken p(new complex_constructor(1,2));
+   delete p.token(); // Will cause a segmentation fault.
+   ```
+2. If you need you may clone the `TokenBase*`:
+
+   ```C++
+   TokenBase* my_token = new complex_constructor(1,2);
+   packToken p(my_token->clone());
+   delete my_token; // It's ok and necessary.
+   ```
+   or
+   ```C++
+   packToken p(new complex_constructor(1,2));
+   TokenBase* my_clone = p.token()->clone();
+   delete my_clone; // It is ok and necessary.
+   ```
+
+3. But prefer to work with packTokens as often as possible, e.g.:
+   
+   ```C++
+   packToken p1(new complex_constructor(1,2)), p2;
+   p2 = p1; // Makes a clone implicitly.
+
+   complex_type& c = asComplex(p2);
+   // ... Do whatever you need ...
+   ```
+
+   Also note that the packToken default constructors should recognize your type, e.g.:
+   
+   ```C++
+   packToken myFunc(TokenMap scope) {
+     return complex_constructor(1,2); // This should work.
+   }
+   ```
