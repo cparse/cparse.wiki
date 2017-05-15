@@ -251,10 +251,14 @@ There is an example on how to do this on file `builtin-features/functions.h`, it
 
 ```C++
 std::string packToken_str(const TokenBase* base, uint32_t nest) {
-  // ...
-  return "str representation";
-  // or return an empty string:
-  return ""; // This will cause `packToken::str()` to resume its normal behavior.
+
+  if (base->type == MY_TYPE) {
+    // ... build the str representation ...
+    return str_representation;
+  } else {
+    // return an empty string:
+    return ""; // This will cause `packToken::str()` to resume its normal behavior.
+  }
 }
 
 struct Startup {
@@ -264,7 +268,7 @@ struct Startup {
 } Startup;
 ```
 
-In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [https://isocpp.org/wiki/faq/ctors#static-init-order].
+In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [Static Initialization Order Fiasco](https://isocpp.org/wiki/faq/ctors#static-init-order).
 
 So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
 
