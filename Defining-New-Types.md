@@ -292,17 +292,18 @@ Working with `TokenBase*` is a little dangerous since you have to concern yourse
    delete my_clone; // It is ok and necessary.
    ```
 
-3. But prefer to work with packTokens as often as possible, e.g.:
+3. When possible avoid using `TokenBase*`, prefer instead to convert directly to your type:
    
    ```C++
    packToken p1(new complex_constructor(1,2)), p2;
    p2 = p1; // Makes a clone implicitly.
 
-   complex_type& c = asComplex(p2);
-   // ... Do whatever you need ...
+   complex_type& c = asComplex(p2.token());
+   // ... Do whatever you need with c ...
+   packToken result(c);
    ```
 
-   Also note that the packToken default constructors should recognize your type, e.g.:
+   Also note that the packToken default constructors should recognize your type, so you can return it as if it was a packToken, e.g.:
    
    ```C++
    packToken myFunc(TokenMap scope) {
