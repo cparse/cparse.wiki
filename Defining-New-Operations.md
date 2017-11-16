@@ -44,6 +44,70 @@ struct Startup {
 } Startup;
 ```
 
+### Declaring Unary Operations
+
+#### Declaring Left Unary Operations
+
+Unary operators are operators that work with a single operand.
+The most common type of unary operator is the left unary operator such as `-a` or `!a`.
+
+Declaring such operation is simillar to declaring a binary operation, however,
+you have to use `opp.addUnary("++", 3)` instead of `opp.add()`
+and to declare the operation mask with a `UNARY` token on the left side of it e.g. `{UNARY, "-", NUM}`.
+In the example below we declare a minus unary operator that works on the left side of an operand:
+
+```C++
+struct Startup {
+  Startup() {
+    OppMap_t& opp = calculator::Default().opPrecedence;
+
+    // 1. When declaring its opPrecedence use `addUnary` instead of `add`:
+    opp.addUnary("-", 2);
+
+    opMap_t& opMap = calculator::Default().opMap;
+
+    // 2. When declaring the operation mask,
+    // use the UNARY mask for the left operand:
+    opMap.add({UNARY, "-", NUM}, &minus_sign);
+  }
+} Startup;
+```
+
+When writing the `minus_sign` function, note that the left operand is of type `UNARY` is not useful for anything, so you might as well just ignore it, e.g.:
+
+```C++
+packToken minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
+  if (left->type == UNARY) {
+    std::cout << "It's an unary token! It serves no purpose" << std::endl;
+  }
+
+  return -right.asDouble();
+}
+```
+
+#### Declaring Right Unary Operations
+
+There is also a second type of unary operator that is used less often, the right unary operator.
+An example of such operator is the increment and decrement operators in C++: `a++` and `a--`, that
+may be used on the right side of the operation.
+
+Declaring such operation requires you to use `opp.addRightUnary("++", 3)` instead of `opp.addUnary()` and to declare the operation mask with the `UNARY` token on the right side. In the example below we declare a boolean operator "not" that works on the right side of the operand:
+
+```C++
+struct Startup {
+  Startup() {
+    OppMap_t& opp = calculator::Default().opPrecedence;
+    opMap_t& opMap = calculator::Default().opMap;
+
+    // Declare its precedence:
+    opp.addRightUnary("!", 2);
+
+    // Add the operation's function to the opMap:
+    opMap.add({BOOL, "!", UNARY}, &my_boolean_negation);
+  }
+} Startup;
+```
+
 ### Operator's Precedence
 
 About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator "+", since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
