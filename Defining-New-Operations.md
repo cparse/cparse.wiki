@@ -60,11 +60,10 @@ In the example below we declare a minus unary operator that works on the left si
 struct Startup {
   Startup() {
     OppMap_t& opp = calculator::Default().opPrecedence;
+    opMap_t& opMap = calculator::Default().opMap;
 
     // 1. When declaring its opPrecedence use `addUnary` instead of `add`:
     opp.addUnary("-", 2);
-
-    opMap_t& opMap = calculator::Default().opMap;
 
     // 2. When declaring the operation mask,
     // use the UNARY mask for the left operand:
