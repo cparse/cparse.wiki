@@ -13,7 +13,8 @@ To understand which built-in types of tokens exist read the [Basic Token Types][
 The first thing to do is to declare a function describing how the operation should behave:
 
 ```C++
-packToken my_sum(const packToken& left, const packToken& right, evaluationData* data) {
+packToken my_sum(const packToken& left, const packToken& right,
+                 evaluationData* data) {
   return left.asDouble() + right.asDouble();
 }
 ```
@@ -58,7 +59,8 @@ When declaring a left unary operation you must follow the same steps as you did 
 - Use the type `UNARY` on the left side of the operation mask, i.e.: `{UNARY, "-", NUM}`
 
 ```C++
-packToken left_minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
+packToken left_minus_sign(const packToken& left, const packToken& right,
+                          evaluationData* data) {
   // Ignore the left operand and use only the right one:
   return -right.asDouble();
 }
@@ -70,7 +72,8 @@ struct Startup {
 
     // 1. When declaring its opPrecedence use `addUnary` instead of `add`:
     opp.addUnary("-", 2);
-    // 2. When declaring the operation mask, use the UNARY mask for the left operand:
+    // 2. When declaring the operation mask,
+    //    use the UNARY mask for the left operand:
     opMap.add({UNARY, "-", NUM}, &left_minus_sign);
   }
 } Startup;
@@ -84,7 +87,8 @@ When declaring right unary operators is also much like declaring binary operator
 - Use the type `UNARY` on the right side of the operation mask, i.e.: `{NUM, "-", UNARY}`
 
 ```C++
-packToken right_minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
+packToken right_minus_sign(const packToken& left, const packToken& right,
+                           evaluationData* data) {
   // Ignore the right operand and use only the left one:
   return -left.asDouble();
 }
@@ -96,7 +100,8 @@ struct Startup {
 
     // 1. When declaring its opPrecedence use `addRightUnary` instead of `add`:
     opp.addUnary("-", 2);
-    // 2. When declaring the operation mask, use the UNARY mask for the right operand:
+    // 2. When declaring the operation mask,
+          use the UNARY mask for the right operand:
     opMap.add({NUM, "-", UNARY}, &right_minus_sign);
   }
 } Startup;
