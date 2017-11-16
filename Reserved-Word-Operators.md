@@ -35,7 +35,7 @@ struct Startup_Op {
 
 > Note: Operator names starting with capital letters "L" and "R" are reserved
 > for internal usage of the engine. So avoid using these as
-> starting letters for the names of your operators.
+> starting letters for the names of your operators and prefere lowercased names.
 
 ## Registering the Reserved Word
 
