@@ -46,9 +46,9 @@ struct Startup {
 
 ### Operator's Precedence
 
-About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator ("+"), since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
+About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator "+", since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
 
-Note that the smaller the number represents greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 1, that is a valid value and smaller than the precedence of "+" which was set to 2, e.g.:
+Note that smaller numbers represent greater precedence. So if you wanted to define the operator "*" to have more precedence than "+" you should set it to 1, that is a valid value and smaller than the precedence of "+" which was set to 2, e.g.:
 
 ```C++
     OppMap_t& opp = calculator::Default().opPrecedence;
