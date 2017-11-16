@@ -46,17 +46,23 @@ struct Startup {
 
 ### Declaring Unary Operations
 
+There are two types of unary operators: The left side ones and the right side ones.
+
+Declaring any of them is very simple once you know how to declare normal operators as described above and is explained in details below:
+
 #### Declaring Left Unary Operations
 
-Unary operators are operators that work with a single operand.
-The most common type of unary operator is the left unary operator such as `-a` or `!a`.
+When declaring a left unary operation you must follow the same steps as you did for the binary operations with 2 changes:
 
-Declaring such operation is simillar to declaring a binary operation, however,
-you have to use `opp.addUnary()` instead of `opp.add()`
-and to declare the operation mask with a `UNARY` token on the left side of it e.g. `{UNARY, "-", NUM}`.
-In the example below we declare a minus unary operator that works on the left side of an operand:
+- Use `opp.addUnary()` instead of `opp.add()`
+- Use the type `UNARY` on the left side of the operation mask, i.e.: `{UNARY, "-", NUM}`
 
 ```C++
+packToken left_minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
+  // Ignore the left operand and use only the right one:
+  return -right.asDouble();
+}
+
 struct Startup {
   Startup() {
     OppMap_t& opp = calculator::Default().opPrecedence;
@@ -64,46 +70,34 @@ struct Startup {
 
     // 1. When declaring its opPrecedence use `addUnary` instead of `add`:
     opp.addUnary("-", 2);
-
-    // 2. When declaring the operation mask,
-    // use the UNARY mask for the left operand:
-    opMap.add({UNARY, "-", NUM}, &minus_sign);
+    // 2. When declaring the operation mask, use the UNARY mask for the left operand:
+    opMap.add({UNARY, "-", NUM}, &left_minus_sign);
   }
 } Startup;
 ```
 
-When writing the `minus_sign` function, note that the left operand is of type `UNARY` and is not useful for anything, so you should just ignore it:
-
-```C++
-packToken minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
-  if (left->type == UNARY) {
-    std::cout << "It's an unary token! It serves no purpose" << std::endl;
-  }
-
-  return -right.asDouble();
-}
-```
-
 #### Declaring Right Unary Operations
 
-There is also a second type of unary operator that is used less often, the right unary operator.
-An example of such operator is the increment and decrement operators in C++: `a++` and `a--`, that
-may be used on the right side of the operation.
+When declaring right unary operators is also much like declaring binary operators with 2 changes:
 
-Declaring such operation requires you to use `opp.addRightUnary()` instead of `opp.addUnary()` and to declare the operation mask with the `UNARY` token on the right side.
-In the example below we declare a boolean operator "not" that works on the right side of the operand:
+- Use `opp.addRightUnary()` instead of `opp.add()`
+- Use the type `UNARY` on the right side of the operation mask, i.e.: `{NUM, "-", UNARY}`
 
 ```C++
+packToken right_minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
+  // Ignore the right operand and use only the left one:
+  return -left.asDouble();
+}
+
 struct Startup {
   Startup() {
     OppMap_t& opp = calculator::Default().opPrecedence;
     opMap_t& opMap = calculator::Default().opMap;
 
-    // Declare its precedence:
-    opp.addRightUnary("!", 2);
-
-    // Add the operation's function to the opMap:
-    opMap.add({BOOL, "!", UNARY}, &my_boolean_negation);
+    // 1. When declaring its opPrecedence use `addRightUnary` instead of `add`:
+    opp.addUnary("-", 2);
+    // 2. When declaring the operation mask, use the UNARY mask for the right operand:
+    opMap.add({NUM, "-", UNARY}, &right_minus_sign);
   }
 } Startup;
 ```
