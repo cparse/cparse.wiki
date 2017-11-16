@@ -33,6 +33,10 @@ struct Startup_Op {
 } Startup_Op;
 ```
 
+> Note: Operator names starting with capital letters "L" and "R" are reserved
+> for internal usage of the engine. So avoid using these as
+> starting letters for the names of your operators.
+
 ## Registering the Reserved Word
 
 After that you must define a parser for your reserved word operator, and add it to the parser map:
