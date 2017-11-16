@@ -101,7 +101,7 @@ struct Startup {
     // 1. When declaring its opPrecedence use `addRightUnary` instead of `add`:
     opp.addUnary("-", 2);
     // 2. When declaring the operation mask,
-          use the UNARY mask for the right operand:
+    //    use the UNARY mask for the right operand:
     opMap.add({NUM, "-", UNARY}, &right_minus_sign);
   }
 } Startup;
