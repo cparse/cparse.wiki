@@ -49,7 +49,7 @@ struct Startup {
 
 There are two types of unary operators: The left side ones and the right side ones.
 
-Declaring any of them is very simple once you know how to declare normal operators as described above and is explained in details below:
+Declaring any of them is very simple once you know how to declare normal operators as described above and it is explained in details below:
 
 #### Declaring Left Unary Operations
 
