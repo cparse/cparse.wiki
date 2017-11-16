@@ -52,7 +52,7 @@ Unary operators are operators that work with a single operand.
 The most common type of unary operator is the left unary operator such as `-a` or `!a`.
 
 Declaring such operation is simillar to declaring a binary operation, however,
-you have to use `opp.addUnary("++", 3)` instead of `opp.add()`
+you have to use `opp.addUnary()` instead of `opp.add()`
 and to declare the operation mask with a `UNARY` token on the left side of it e.g. `{UNARY, "-", NUM}`.
 In the example below we declare a minus unary operator that works on the left side of an operand:
 
@@ -90,7 +90,8 @@ There is also a second type of unary operator that is used less often, the right
 An example of such operator is the increment and decrement operators in C++: `a++` and `a--`, that
 may be used on the right side of the operation.
 
-Declaring such operation requires you to use `opp.addRightUnary("++", 3)` instead of `opp.addUnary()` and to declare the operation mask with the `UNARY` token on the right side. In the example below we declare a boolean operator "not" that works on the right side of the operand:
+Declaring such operation requires you to use `opp.addRightUnary()` instead of `opp.addUnary()` and to declare the operation mask with the `UNARY` token on the right side.
+In the example below we declare a boolean operator "not" that works on the right side of the operand:
 
 ```C++
 struct Startup {
