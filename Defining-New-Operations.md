@@ -72,7 +72,7 @@ struct Startup {
 } Startup;
 ```
 
-When writing the `minus_sign` function, note that the left operand is of type `UNARY` is not useful for anything, so you might as well just ignore it, e.g.:
+When writing the `minus_sign` function, note that the left operand is of type `UNARY` and is not useful for anything, so you should just ignore it, e.g.:
 
 ```C++
 packToken minus_sign(const packToken& left, const packToken& right, evaluationData* data) {
