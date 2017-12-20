@@ -142,6 +142,8 @@ To execute an operation, first the calculator identify the correct function to u
 
 Internally the operations are stored by key, where the key is the operator string, e.g.: "==" or "+". So the first step when matching operations is to find the operations that work with that specific operator. All others are discarded. If no match is found for that specific operator then operation loop starts again for the operations that use the `ANY_OP` wildcard.
 
+> As a consequence of this, operations with the ANY_OP wild card will never match if there is a more specific operator mask defined for the current operator. 
+
 Once the operator group was selected the operations are stored in a list. And starting from the beginning of the list the system tries to execute it. To do so it will first try to match the `left operand mask` with the left operand and the `right operand mask` with the right operand (more on masks on the section below). If they match the operation function is called and if it returns normally the matching process stops here.
 
 If it throws instead of returning, it might mean 2 things:
@@ -174,6 +176,7 @@ struct Startup {
     opp.add("+", 2);
     
     opMap_t& opMap = calculator::Default().opMap;
+    opMap.add({NUM, ANY_OP, NUM}, &my_throw_operation);
     opMap.add({REAL, "+", REAL}, &my_operation);
     opMap.add({NUM, "+", NUM}, &my_reject_operation);
     opMap.add({NUM, "+", INT}, &my_throw_operation);
@@ -183,9 +186,11 @@ struct Startup {
 } Startup;
 ```
 
+First note that the first operation using the ANY_OP wildcard operator will be evaluated in last, even if it is declared first. Because the matching loop for this type of operation runs after the normal loop.
+
 Now if we run: `10.0 + 10.0` the first match would be on the REAL/REAL mask, and it would return normally, making the loop ignore all remaining operations on the list.
 
-The INT/INT operation: `10 + 10` would ignore the REAL/REAL mask and match first `my_reject_operation`, but it would throw an Operation::Reject and then the loop would resume. After that the operation would match NUM/INT mask, but this time the exception is not an expected one, meaning it will end the loop with an error, an the operation will not be processed.
+The INT/INT operation: `10 + 10` would ignore the REAL/REAL mask and match first `my_reject_operation`, but it would throw an Operation::Reject and then the loop would resume. After that the operation would match NUM/INT mask, but this time the exception is not an expected one, meaning it will end the loop with an error, and the operation will not be processed.
 
 If we try to run the INT/REAL operation: `10 + 10.0` the first match would be with `my_reject_operation` resulting in nothing being done, and the second match would be with `my_operation` that would return and then end the matching loop.
 
