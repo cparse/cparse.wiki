@@ -140,7 +140,7 @@ To exemplify this if we wanted to set the operator "-" to associate from right-t
 
 To execute an operation, first the calculator identify the correct function to use. This process is done by the Operation Matching Loop.
 
-Internally the operations are stored by key, where the key is the operator string, e.g.: "==" or "+". So the first step when matching operations is to find the operations that work with that specific operator. All others are discarded (except for those whose operator is the ANY_OP wildcard).
+Internally the operations are stored by key, where the key is the operator string, e.g.: "==" or "+". So the first step when matching operations is to find the operations that work with that specific operator. All others are discarded. If no match is found for that specific operator then operation loop starts again for the operations that use the `ANY_OP` wildcard.
 
 Once the operator group was selected the operations are stored in a list. And starting from the beginning of the list the system tries to execute it. To do so it will first try to match the `left operand mask` with the left operand and the `right operand mask` with the right operand (more on masks on the section below). If they match the operation function is called and if it returns normally the matching process stops here.
 
