@@ -241,40 +241,6 @@ struct Startup {
     opMap.add({COMPLEX, "+", COMPLEX}, &ComplexAdd);
   }
 } Startup;
-```
-### Specializing `packToken::as<T>` to make it easy to cast to your type
-
-When working with built-in types it is very convenient to be able to cast easily from types,
-e.g.: `packToken(10).asDouble()`, however, when working with your own types this would not work.
-
-To fix it you may specialize the template function `packToken::as<T>()` and then use it like this:
-
-```C++
-myType& t = some_pack_token.as<myType>();
-```
-
-To do this you just need to add the specialization to the files where your myType is declared:
-
-In `my_type.h`:
-
-```C++
-class myType { ... };
-
-template<> myType& packToken::as<myType>() const;
-```
-
-In `my_type.cpp`:
-
-```C++
-template <>
-myType& packToken::as<myType>() const {
-  if (base->type != MY_TYPE_CODE) {
-    throw bad_cast(
-        "The Token is not a myType!");
-  }
-  return *static_cast<myType*>(base);
-}
-```
 
 ### Teaching `packToken::str()` how to stringify your type
 
@@ -305,6 +271,41 @@ struct Startup {
 In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [Static Initialization Order Fiasco](https://isocpp.org/wiki/faq/ctors#static-init-order).
 
 So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
+```
+
+### Making it easy to cast to your type
+
+When working with built-in types it is very convenient to be able to cast a packToken to some type,
+e.g.: `packToken(10).asDouble()`, however, when working with your own types this would not work.
+
+To fix it you may specialize the template function `packToken::as<T>()` and then use it like this:
+
+```C++
+myType& t = some_pack_token.as<myType>();
+```
+
+To do this you just need to add the specialization to the files where your myType is declared:
+
+In `my_type.h`:
+
+```C++
+class myType { ... };
+
+template<> myType& packToken::as<myType>() const;
+```
+
+In `my_type.cpp`:
+
+```C++
+template <>
+myType& packToken::as<myType>() const {
+  if (base->type != MY_TYPE_CODE) {
+    throw bad_cast(
+        "The Token is not a myType!");
+  }
+  return *static_cast<myType*>(base);
+}
+```
 
 ### What **NOT** to do when working with `TokenBase*`
 
