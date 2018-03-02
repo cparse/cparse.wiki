@@ -241,6 +241,7 @@ struct Startup {
     opMap.add({COMPLEX, "+", COMPLEX}, &ComplexAdd);
   }
 } Startup;
+```
 
 ### Teaching `packToken::str()` how to stringify your type
 
@@ -271,7 +272,6 @@ struct Startup {
 In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [Static Initialization Order Fiasco](https://isocpp.org/wiki/faq/ctors#static-init-order).
 
 So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
-```
 
 ### Making it easy to cast to your type
 
