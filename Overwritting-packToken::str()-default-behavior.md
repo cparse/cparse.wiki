@@ -13,10 +13,7 @@ The framework comes already with an implementation of the `packToken::str_custom
 which is easy to extend: It checks if there is a **type specific function** implemented for this type with the
 name `__str__`, and if there is it will use it.
 
-Thus, if you just want to change the stringify behavior you can just implement that function for the desired type,
-see [Type-specific functions][type-specific-funcs].
-
-[type-specific-funcs]: https://github.com/cparse/cparse/wiki/Defining-New-Functions#type-specific-functions
+Thus, if you just want to change the stringify behavior you can just implement that function for the desired type.
 
 For example suppose you prefer the boolean type to be printed as lowercased "true" and "false" instead of the default "True" and "False":
 
@@ -37,6 +34,11 @@ struct Startup {
   }
 } Startup;
 ```
+
+For a more in-depth understanding of how to use type-specific functions read [Type-specific functions][type-specific-funcs].
+
+[type-specific-funcs]: https://github.com/cparse/cparse/wiki/Defining-New-Functions#type-specific-functions
+
 
 ## Fully overwritting the `packToken::str()` behavior:
 
