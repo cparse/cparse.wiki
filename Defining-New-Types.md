@@ -248,7 +248,7 @@ struct Startup {
 By default `packToken::str()` will only work with built-in types. This means that error messages and the default
 `print` function will show your type as `unknown_type` which is not very helpful.
 
-Also if you try to print your `packToken` to `std::out` it will output the same string, e.g.:
+Also, if you try to print your `packToken` to `std::out` it will output the same thing, e.g.:
 
 ```C++
 std::cout << packToken(MyType()) << std::endl; // "unknown_type"
