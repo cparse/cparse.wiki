@@ -23,4 +23,4 @@
 
 ### Utility features
 
-- [Stringifying your types](https://github.com/cparse/cparse/wiki/Overwritting-packToken::str()-default-behavior)
+- [Stringifying Your Types](https://github.com/cparse/cparse/wiki/Overwritting-packToken::str()-default-behavior)
