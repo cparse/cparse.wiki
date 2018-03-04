@@ -24,4 +24,4 @@
 ### Utility features
 
 - [Stringifying Your Types](https://github.com/cparse/cparse/wiki/Stringifying-Your-Types)
-- [Casting to Your Types](https://github.com/cparse/cparse/wiki/Casting-to-Your-Types)
+- [Casting to Your Types](https://github.com/cparse/cparse/wiki/Making-it-Easy-to-Cast-to-Your-Types)
