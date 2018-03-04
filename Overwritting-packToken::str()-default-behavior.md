@@ -11,7 +11,7 @@ implemented behavior.
 
 The framework comes already with an implementation of the `packToken::str_custom()` in `builtin-features/functions.h`,
 which is easy to extend: It checks if there is a **type specific function** implemented for this type with the
-name "__str__", and if there is it will use it.
+name `__str__`, and if there is it will use it.
 
 Thus, if you just want to change the stringify behavior you can just implement that function for the desired type,
 see [Type-specific functions][type-specific-funcs].
