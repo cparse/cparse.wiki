@@ -15,6 +15,7 @@
 - [Defining New Operations](https://github.com/cparse/cparse/wiki/Defining-New-Operations)
 - [Defining New Types](https://github.com/cparse/cparse/wiki/Defining-New-Types)
 - [Defining New Reserved Words](https://github.com/cparse/cparse/wiki/Defining-Reserved-Words)
+- [Stringifying your types](https://github.com/cparse/cparse/wiki/Overwritting-packToken::str()-default-behavior)
 
 ### Advanced Examples
 
