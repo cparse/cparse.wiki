@@ -245,8 +245,17 @@ struct Startup {
 
 ### Teaching `packToken::str()` how to stringify your type
 
-When you create and for example try to print it by default it will output "unknown_type".
-To overwrite this behavior you may read [Stringifying Your Types][stringifying-your-types].
+By default `packToken::str()` will only work with built-in types. This means that error messages and the default
+`print` function will show your type as `unknown_type` which is not very helpful.
+
+Also if you try to print your `packToken` to `std::out` it will output the same string, e.g.:
+
+```C++
+std::cout << packToken(MyType()) << std::endl; // "unknown_type"
+```
+
+It is adivisable to fix this by specializing the behavior of the `packToken::str()` function for your type,
+for more info on how to do that please read [Stringifying Your Types][stringifying-your-types].
 
 [stringifying-your-types]: https://github.com/cparse/cparse/wiki/Stringifying-Your-Types
 
@@ -255,8 +264,13 @@ To overwrite this behavior you may read [Stringifying Your Types][stringifying-y
 When working with built-in types it is very convenient to be able to cast a packToken to some type,
 e.g.: `packToken(10).asDouble()`, however, when working with your own types this would not work.
 
-Fortunately there is an easy way to do implement that so it will work like `MyType = myPackToken.as<MyType>()`,
-if you want to know more about that please read [Casting to Your Types][casting-to-your-types].
+Fortunately there is an easy way to do implement that so it will work like:
+
+```C++
+MyType = myPackToken.as<MyType>();
+```
+
+If you want to know more about that please read [Casting to Your Types][casting-to-your-types].
 
 [casting-to-your-types]: https://github.com/cparse/cparse/wiki/Making-it-Easy-to-Cast-to-Your-Types
 
