@@ -255,34 +255,10 @@ To overwrite this behavior you may read [Stringifying Your Types][stringifying-y
 When working with built-in types it is very convenient to be able to cast a packToken to some type,
 e.g.: `packToken(10).asDouble()`, however, when working with your own types this would not work.
 
-To fix it you may specialize the template function `packToken::as<T>()` and then use it like this:
+Fortunately there is an easy way to do implement that so it will work like `MyType = myPackToken.as<MyType>()`,
+if you want to know more about that please read [Casting to Your Types][casting-to-your-types].
 
-```C++
-myType& t = some_pack_token.as<myType>();
-```
-
-To do this you just need to add the specialization to the files where your myType is declared:
-
-In `my_type.h`:
-
-```C++
-class myType { ... };
-
-template<> myType& packToken::as<myType>() const;
-```
-
-In `my_type.cpp`:
-
-```C++
-template <>
-myType& packToken::as<myType>() const {
-  if (base->type != MY_TYPE_CODE) {
-    throw bad_cast(
-        "The Token is not a myType!");
-  }
-  return *static_cast<myType*>(base);
-}
-```
+[casting-to-your-types]: https://github.com/cparse/cparse/wiki/Making-it-Easy-to-Cast-to-Your-Types
 
 ### What **NOT** to do when working with `TokenBase*`
 
