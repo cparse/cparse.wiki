@@ -54,6 +54,14 @@ calculator::calculate("my_string_stringify_function = ''.__str__");
 calculator::calculate("my_int_stringify_function = 0.__str__");
 ```
 
+Or if the type is a MAP and the user can write his own functions, he might be able to overwrite how his MAP will be
+stringified, e.g.:
+
+```C++
+packToken myMap = calculator::calculate("myMap = { __str__: function() { return 'foo'; } }");
+std::cout << myMap << std::endl; // foo
+```
+
 If you don't like this behavior you might want to reimplement the `packToken::str_custom()` function.
 To do that you may follow an example available on file `builtin-features/functions.h`, it goes like this:
 
