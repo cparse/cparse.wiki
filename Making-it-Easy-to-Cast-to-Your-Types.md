@@ -1,5 +1,3 @@
-### Making it easy to cast to your type
-
 When working with built-in types it is very convenient to be able to cast a packToken to some type,
 e.g.: `packToken(10).asDouble()`, however, when working with your own types this would not work.
 
