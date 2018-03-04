@@ -58,7 +58,8 @@ Or if the type is a MAP and the user can write his own functions, he might be ab
 stringified, e.g.:
 
 ```C++
-packToken myMap = calculator::calculate("myMap = { __str__: function() { return 'foo'; } }");
+packToken myMap = calculator::calculate(
+    "myMap = { __str__: function() { return 'foo'; } }");
 std::cout << myMap << std::endl; // foo
 ```
 
