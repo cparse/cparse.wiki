@@ -1,15 +1,16 @@
-The function `packToken::str()` have default implementations of how to print a MAP, a TUPLE or an INT or a LIST.
+The function `packToken::str()` have default implementations of how to print all the built-in types.
 But you might not like it and want to change it.
 Another reason for changing it is when you create new type and want `packToken::str()` to work with it.
 This also improves how errors will look, since this function is also used when generating error messages.
 
-To make this possible `packToken::str()` will first execute the function `packToken::str_custom()` if it exists,
-if the return value is a non empty string it returns it, else it will use its built-in implemented behavior.
+To make this possible `packToken::str()` will first execute the function `packToken::str_custom()` if it is defined
+and if the return value is a non empty string it will return it, if not it will fallback to the built-in
+implemented behavior.
 
 ## Easy way to specialize `packToken::str()` for your type:
 
 The framework comes already with an implementation of the `packToken::str_custom()` in `builtin-features/functions.h`,
-that is very useful: It checks if there is a type specific function implemented for this type with the
+which is very useful: It checks if there is a type specific function implemented for this type with the
 name "__str__", and if there is it will use it.
 
 Thus, if you just want to change the stringify behavior you can just implement that function for the desired type,
@@ -17,7 +18,7 @@ see [Type-specific functions][type-specific-funcs].
 
 [type-specific-funcs]: https://github.com/cparse/cparse/wiki/Defining-New-Functions#type-specific-functions
 
-For example suppose you prefer the boolean type to be printed as lowercased "true" and "false":
+For example suppose you prefer the boolean type to be printed as lowercased "true" and "false" instead of the default "True" and "False":
 
 ```C++
 packToken Boolean_str(TokenMap scope) {
@@ -42,8 +43,8 @@ struct Startup {
 > This method is not very clean, so it will probably be changed or deprecated in future.
 > Use it only if you really need it.
 
-However this default implementation comes with one side effect, that might not be desired;
-the users of your language will be able to access this stringify function like this:
+The default implementation of `packToken::str_custom()` comes with one side effect that might not be desired:
+the users of your language will be able to access this stringify function like this, e.g.:
 
 ```C++
 calculator::calculate("my_string_stringify_function = ''.__str__");
@@ -51,7 +52,7 @@ calculator::calculate("my_string_stringify_function = ''.__str__");
 calculator::calculate("my_int_stringify_function = 0.__str__");
 ```
 
-If you don't like this behavior you might prefer to reimplement the `packToken::str_custom()` function.
+If you don't like this behavior you might want to reimplement the `packToken::str_custom()` function.
 To do that you may follow an example available on file `builtin-features/functions.h`, it goes like this:
 
 ```C++
