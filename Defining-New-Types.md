@@ -245,33 +245,10 @@ struct Startup {
 
 ### Teaching `packToken::str()` how to stringify your type
 
-It is possible to write a function and register it on `packToken::str_custom()` so that the `packToken::str()` function will try to stringify any tokens first by using your function.
+When you create and for example try to print it by default it will output "unknown_type".
+To overwrite this behavior you may read [Stringifying Your Types][stringifying-your-types].
 
-There is an example on how to do this on file `builtin-features/functions.h`, it goes like this:
-
-```C++
-std::string packToken_str(const TokenBase* base, uint32_t nest) {
-
-  if (base->type == MY_TYPE) {
-    // ... build the str representation ...
-    return str_representation;
-  } else {
-    // return an empty string to make `packToken::str()`
-    // resume its normal behavior:
-    return "";
-  }
-}
-
-struct Startup {
-  Startup() {
-    packToken::str_custom() = packToken_str;
-  }
-} Startup;
-```
-
-In this case, since we are dealing with global variables, there is one caveat: You can't declare this function twice or it might have unexpected results, see [Static Initialization Order Fiasco](https://isocpp.org/wiki/faq/ctors#static-init-order).
-
-So if you want to change the default behavior of the built-in function, please copy the `builtin-features.cpp` file and respective directory to your project and modify the original declaration there, so that you may be sure it is only being declared once.
+[stringifying-your-types]: https://github.com/cparse/cparse/wiki/Stringifying-Your-Types
 
 ### Making it easy to cast to your type
 
