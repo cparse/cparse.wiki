@@ -3,7 +3,7 @@
 - [Getting Started](https://github.com/cparse/cparse/wiki/Getting-Started)
 - [Examples](https://github.com/cparse/cparse/wiki/Examples)
 
-### Basic concepts
+### Basic Concepts
 
 - [Basic Token Types](https://github.com/cparse/cparse/wiki/Basic-Token-Types)
 - [Basic Containers](https://github.com/cparse/cparse/wiki/Basic-Containers)
@@ -21,7 +21,7 @@
 - [Reserved Word Operators](https://github.com/cparse/cparse/wiki/Reserved-Word-Operators)
 - [Creating a Built-in Class](https://github.com/cparse/cparse/wiki/Creating-a-Built-in-Class)
 
-### Utility features
+### Utility Features
 
 - [Stringifying Your Types](https://github.com/cparse/cparse/wiki/Stringifying-Your-Types)
 - [Casting to Your Types](https://github.com/cparse/cparse/wiki/Making-it-Easy-to-Cast-to-Your-Types)
