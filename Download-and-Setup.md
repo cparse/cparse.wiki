@@ -1,3 +1,5 @@
+## For Linux Users
+
 1. Clone or download it from the [official github repo][official-repo] into your project's folder:
 
 [official-repo]: https://github.com/cparse/cparse
@@ -33,13 +35,58 @@
   $ g++ -I./cparse your_code.cpp cparse/{core-shunting-yard.o,builtin-features.o}
   ```
 
-  If you want to write your own operations and functions, you should compile it using only the core binary file:
+  If you want to modify existing builtin functions and operations please see the topic:
+  [Overwritting the built-in functions and operations][builtin-features].
+
+[builtin-features]: #overwritting-the-built-in-functions-and-operations
+
+## For Visual Studio/Windows Users
+
+1. Clone or download it from the [official github repo][official-repo] into your project's folder:
+
+[official-repo]: https://github.com/cparse/cparse
 
   ```bash
-  $ g++ -I./cparse your_code.cpp cparse/core-shunting-yard.o
+  git clone https://github.com/cparse/cparse.git cparse
   ```
 
-  When using this second option it's **strongly advisable** to make a copy of **`builtin-features.cpp`** into your own project instead of writing all your operations from scratch. That way you can customize only what you need, saving a *lot* of work.
+2. Include the core files into your project:
 
-  Also note that this library with no defined operations is not functional and can not evaluate anything.
-  When using this option you must either define a set of operations on your code or use copy and edit the built-in ones.
+* `cparse/shunting-yard.cpp`
+* `cparse/packToken.cpp`
+* `cparse/functions.cpp`
+* `cparse/containers.cpp`
+
+3. Write your code including the shunting-yard header file and the optional `builtin-features.inc` file:
+
+  ```C++
+  // your_code.cpp
+  #include <iostream>
+  #include "./cparse/shunting-yard.h"
+  #include "./cparse/builtin-features.inc"
+
+  int main() {
+    // Initialize it only once:
+    cparse_startup();
+
+    std::cout << calculator::calculate("'Hello ' + 'World'") << std::endl;
+  }
+  ```
+
+4. Compile your project it should just work.
+
+## Overwritting the built-in functions and operations:
+
+If you just want to add new functions alongside the built-in ones this step is not required.
+
+This topic will explain how to erase/replace/modify existing functionalities to make sure your
+programming language has only the functions you want in it.
+
+So, if you want to modify the existing set of operations and functions, you should:
+  
+* Not include the `builtin-features.inc` file or the `builtin-features.o` binary.
+* Copy the directory `cparse/builtin-features/` and the file `cparse/builtin-features.inc` to your project
+* Edit your copy of the `builtin-features.inc` to include the files from your copy of the
+  `builtin-features/` directory.
+* Edit any files in your copy of `builtin-features/` directory to match your needs
+
