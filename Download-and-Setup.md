@@ -35,8 +35,9 @@
   $ g++ -I./cparse your_code.cpp cparse/{core-shunting-yard.o,builtin-features.o}
   ```
 
-  If you want to modify existing builtin functions and operations please see the topic:
-  [Overwritting the built-in functions and operations][builtin-features].
+If you want to modify existing built-in functions and operations please see the topic:
+
+* [Overwritting the built-in functions and operations][builtin-features].
 
 [builtin-features]: #overwritting-the-built-in-functions-and-operations
 
@@ -75,18 +76,27 @@
 
 4. Compile your project it should just work.
 
-## Overwritting the built-in functions and operations:
+## Overwriting the built-in functions and operations:
 
-If you just want to add new functions alongside the built-in ones this step is not required.
+Please note that this is an advanced option: If you just want to add new functions and operations alongside the built-in ones this is not required for you.
+This topic is required only if you want to erase/replace/modify existing functionalities
+to make sure your programming language has only the functions you want in it.
 
-This topic will explain how to erase/replace/modify existing functionalities to make sure your
-programming language has only the functions you want in it.
-
-So, if you want to modify the existing set of operations and functions, you should:
+To make it possible to modify the existing built-in features, their code is kept separate.
+So to modify it you just need to make a copy of it and use it instead or explaining in more details:
   
-* Not include the `builtin-features.inc` file or the `builtin-features.o` binary.
-* Copy the directory `cparse/builtin-features/` and the file `cparse/builtin-features.inc` to your project
-* Edit your copy of the `builtin-features.inc` to include the files from your copy of the
+* You should not include the `cparse/builtin-features.inc` file or the `cparse/builtin-features.o` binary.
+* You should copy the directory `cparse/builtin-features/` and the file `cparse/builtin-features.inc`
+  to your project
+* Then edit your copy of the `builtin-features.inc` to include the files from your copy of the
   `builtin-features/` directory.
-* Edit any files in your copy of `builtin-features/` directory to match your needs
 
+And that's it.
+
+Now you can safely edit any of the files in your copy of the directory `builtin-features/` and instead of including the `cparse/builtin-features.o` binary file or including the `cparse/builtin-features.inc` file you
+should just make use of your own copies of them.
+
+> Note:
+> In the case of the `builtin-features.o` file you should also make a copy of the
+> `cparse/builtin-features.cpp` file and change it to use your copy of `builtin-features.inc`,
+> then compile it into the `.o` version using the `gcc -c` option.
