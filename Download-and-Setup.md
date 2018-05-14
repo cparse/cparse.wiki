@@ -43,6 +43,8 @@ If you want to modify existing built-in functions and operations please see the 
 
 ## For Visual Studio/Windows Users
 
+> Note: VS 2017 or later is required for `C++11` support.
+
 1. Clone or download it from the [official github repo][official-repo] into your project's folder:
 
 [official-repo]: https://github.com/cparse/cparse
@@ -51,14 +53,16 @@ If you want to modify existing built-in functions and operations please see the 
   git clone https://github.com/cparse/cparse.git cparse
   ```
 
-2. Include the core files into your project:
+2. Include the `cparse` directory to your project's path
+
+3. Include the core files into your project:
 
 * `cparse/shunting-yard.cpp`
 * `cparse/packToken.cpp`
 * `cparse/functions.cpp`
 * `cparse/containers.cpp`
 
-3. Write your code including the shunting-yard header file and the optional `builtin-features.inc` file:
+4. Write your code including the shunting-yard header file and the optional `builtin-features.inc` file:
 
   ```C++
   // your_code.cpp
@@ -74,7 +78,7 @@ If you want to modify existing built-in functions and operations please see the 
   }
   ```
 
-4. Compile your project it should just work.
+4. Compile and run your project. The output "Hello World" should appear on the console.
 
 ## Overwriting the built-in functions and operations:
 
