@@ -107,97 +107,6 @@ struct Startup {
 } Startup;
 ```
 
-### Creating Advanced Operations
-
-When defining a new operation sometimes we need to access some contextual data to correctly implement the behavior of our operation.
-To make it possible for the operation function to use contextual information and also keep its signature simple, all contextual information used by the parser is available in the third argument of each function, namely the data argument:
-
-- `evaluationData* data`
-
-There is a total of four attributes you might want to use. Of them 2 are already familiar:
-
-- `data->scope`: Use this if you need access to the local scope where the operation is taking place.
-- `data->op`: Use this if your operation accepts many possible operators and you want to find out which one was used.
-
-The other two should be used when you are writing an operation that needs to reference the source variable of one of one your operands:
-
-- `data->left`
-- `data->right`
-
-Both are of the type `RefToken` and have 2 important attributes: The `key` and the `origin` of your operand:
-
-- `data->left.key` of type INT or STR and `data->left.source` of type MAP or LIST respectively.
-- `data->right.key` of type INT or STR and `data->right.source` of type MAP or LIST respectively.
-
-They are both of the packTokens and their actual `->type` depend from where your operand came from:
-
-- If `source->type == LIST`, then the `key` will be an index of type `INT` and it came from a `TokenList`.
-- If `source->type == MAP`, then the `key` will be a name of type `STR` and it came from a `TokenMap`.
-- If `source->type == NONE`, it means this is a local variable and it belongs to the local scope.
-
-If your variable is on the local scope, you need to keep in mind some concepts:
-
-1. The TokenMaps, especially the ones used for scopes, may have parent [prototypes](https://github.com/cparse/cparse/wiki/The-Power-of-the-TokenMap#tokenmaps-and-prototypes).
-2. The upmost prototype of a local scope is usually the global scope.
-3. Your variable may be declared in any of the prototype levels of the local scope or even not declared at all, it might just be a new variable.
-
-> Note: To handle this situation there is a special function that allows you to get the actual TokenMap where
-> your variable is declared (or null if it is a new variable) called `findMap()`.
-> For example if you want to get the actual TokenMap where your left operand was declared you could do
-> it like this: `data->scope.findMap(data->left->key)`
-
-To make sure your new operator will work without unexpected behaviors you should consider all these cases.
-
-The easiest and also, the recomended approach is just to copy and modify the built-in definition of the
-assignment operator "=", which is defined in the file [builtin-features/operators.inc][operators.inc]:
-
-[operators.inc]: https://github.com/cparse/cparse/blob/master/builtin-features/operations.inc
-
-```C++
-packToken Assign(const packToken& left, const packToken& right, evaluationData* data) {
-  packToken& key = data->left->key;
-  packToken& origin = data->left->origin;
-
-  // If the left operand has a name:
-  if (key->type == STR) {
-    std::string& var_name = key.asString();
-
-    // If it is an attribute of a TokenMap:
-    if (origin->type == MAP) {
-      TokenMap& map = origin.asMap();
-      map[var_name] = right;
-
-    // If it is a local variable:
-    } else {
-      // Find the parent map where this variable is stored:
-      TokenMap* map = data->scope.findMap(var_name);
-
-      // Note:
-      // It is not possible to assign directly to
-      // the global scope. It would be easy for the user
-      // to do it by accident, thus:
-      if (!map || *map == TokenMap::default_global()) {
-        data->scope[var_name] = right;
-      } else {
-        (*map)[var_name] = right;
-      }
-    }
-  // If the left operand has an index number:
-  } else if (key->type & NUM) {
-    if (origin->type == LIST) {
-      TokenList& list = origin.asList();
-      size_t index = key.asInt();
-      list[index] = right;
-    } else {
-      throw std::domain_error("Left operand of assignment is not a list!");
-    }
-  } else {
-    throw undefined_operation(data->op, key, right);
-  }
-  return right;
-}
-```
-
 ### Operator's Precedence
 
 About operators precedence: it is a relative value that describes which operator should be evaluated first. For example the operator "*" should have a greater precedence (smaller number) than the operator "+", since in conventional math we expected the expression `2 + 2 * 2` to result in 6 instead of 8.
@@ -322,4 +231,95 @@ And sometimes you might want to handle all operations with a given pair of opera
 
 ```C++
 opMap.add({NUM, ANY_OP, NUM}, &my_numerical_operations_handler);
+```
+
+### Creating Advanced Operations
+
+When defining a new operation sometimes we need to access some contextual data to correctly implement the behavior of our operation.
+To make it possible for the operation function to use contextual information and also keep its signature simple, all contextual information used by the parser is available in the third argument of each function, namely the data argument:
+
+- `evaluationData* data`
+
+There is a total of four attributes you might want to use. Of them 2 are already familiar:
+
+- `data->scope`: Use this if you need access to the local scope where the operation is taking place.
+- `data->op`: Use this if your operation accepts many possible operators and you want to find out which one was used.
+
+The other two should be used when you are writing an operation that needs to reference the source variable of one of one your operands:
+
+- `data->left`
+- `data->right`
+
+Both are of the type `RefToken` and have 2 important attributes: The `key` and the `origin` of your operand:
+
+- `data->left.key` of type INT or STR and `data->left.source` of type MAP or LIST respectively.
+- `data->right.key` of type INT or STR and `data->right.source` of type MAP or LIST respectively.
+
+They are both of the packTokens and their actual `->type` depend from where your operand came from:
+
+- If `source->type == LIST`, then the `key` will be an index of type `INT` and it came from a `TokenList`.
+- If `source->type == MAP`, then the `key` will be a name of type `STR` and it came from a `TokenMap`.
+- If `source->type == NONE`, it means this is a local variable and it belongs to the local scope.
+
+If your variable is on the local scope, you need to keep in mind some concepts:
+
+1. The TokenMaps, especially the ones used for scopes, may have parent [prototypes](https://github.com/cparse/cparse/wiki/The-Power-of-the-TokenMap#tokenmaps-and-prototypes).
+2. The upmost prototype of a local scope is usually the global scope.
+3. Your variable may be declared in any of the prototype levels of the local scope or even not declared at all, it might just be a new variable.
+
+> Note: To handle this situation there is a special function that allows you to get the actual TokenMap where
+> your variable is declared (or null if it is a new variable) called `findMap()`.
+> For example if you want to get the actual TokenMap where your left operand was declared you could do
+> it like this: `data->scope.findMap(data->left->key)`
+
+To make sure your new operator will work without unexpected behaviors you should consider all these cases.
+
+The easiest and also, the recomended approach is just to copy and modify the built-in definition of the
+assignment operator "=", which is defined in the file [builtin-features/operators.inc][operators.inc]:
+
+[operators.inc]: https://github.com/cparse/cparse/blob/master/builtin-features/operations.inc
+
+```C++
+packToken Assign(const packToken& left, const packToken& right, evaluationData* data) {
+  packToken& key = data->left->key;
+  packToken& origin = data->left->origin;
+
+  // If the left operand has a name:
+  if (key->type == STR) {
+    std::string& var_name = key.asString();
+
+    // If it is an attribute of a TokenMap:
+    if (origin->type == MAP) {
+      TokenMap& map = origin.asMap();
+      map[var_name] = right;
+
+    // If it is a local variable:
+    } else {
+      // Find the parent map where this variable is stored:
+      TokenMap* map = data->scope.findMap(var_name);
+
+      // Note:
+      // It is not possible to assign directly to
+      // the global scope. It would be easy for the user
+      // to do it by accident, thus:
+      if (!map || *map == TokenMap::default_global()) {
+        data->scope[var_name] = right;
+      } else {
+        (*map)[var_name] = right;
+      }
+    }
+  // If the left operand has an index number:
+  } else if (key->type & NUM) {
+    if (origin->type == LIST) {
+      TokenList& list = origin.asList();
+      size_t index = key.asInt();
+      list[index] = right;
+    } else {
+      throw std::domain_error("Left operand of assignment is not a list!");
+    }
+  } else {
+    throw undefined_operation(data->op, key, right);
+  }
+  return right;
+}
 ```
