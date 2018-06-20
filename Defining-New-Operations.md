@@ -1,6 +1,6 @@
 Declaring new operations is much like declaring new functions. The only difference is that to add a new operation to the `default operations map` you must specify which operands and operator it will accept, for example a subtraction operation would expect the minus operator between 2 numbers and it would de described by a tuple like `{NUM, "-", NUM}`.
 
-Since all built-in operations (except the assignment "=" and the call "()" operations) are defined using this method, you can take a look at how it is done on the [builtin-features/operations.h][builtin] file.
+Since all built-in operations (except the call "()" operation) are defined using this method, you can take a look at how it is done on the [builtin-features/operations.h][builtin] file.
 
 [builtin]: ../blob/master/builtin-features/operations.h
 
@@ -25,7 +25,7 @@ The second step is to add it to the `default operation map` so it can be accesse
 
 This step is a little more complicated than it was when adding a new function for 2 reasons:
 
-1. You must declare all operators precedence before declaring the operations.
+1. You must declare all operators' precedence before declaring the operations.
 2. The order you add the operations to the `default operations map` is important, since the operations added earlier will be evaluated earlier and only the first matching operation will be used, so in ambiguous cases the first ones have priority.
 
 ```C++
@@ -53,7 +53,7 @@ Declaring any of them is very simple once you know how to declare normal operato
 
 #### Declaring Left Unary Operations
 
-When declaring a left unary operation you must follow the same steps as you did for the binary operations with 2 changes:
+When declaring a left-unary operation you must follow the same steps as you did for the binary operations with 2 changes:
 
 - Use `opp.addUnary()` instead of `opp.add()`
 - Use the type `UNARY` on the left side of the operation mask, i.e.: `{UNARY, "-", NUM}`
@@ -81,7 +81,7 @@ struct Startup {
 
 #### Declaring Right Unary Operations
 
-When declaring right unary operators is also much like declaring binary operators with 2 changes:
+When declaring right unary operators it is also much like declaring binary operators with 2 changes:
 
 - Use `opp.addRightUnary()` instead of `opp.add()`
 - Use the type `UNARY` on the right side of the operation mask, i.e.: `{NUM, "-", UNARY}`
@@ -105,6 +105,97 @@ struct Startup {
     opMap.add({NUM, "-", UNARY}, &right_minus_sign);
   }
 } Startup;
+```
+
+### Creating Advanced Operations
+
+When defining a new operation sometimes we need to access some contextual data to correctly implement the behavior of our operation.
+To make it possible for the operation function to use contextual information and also keep its signature simple, all contextual information used by the parser is available in the third argument of each function, namely the data argument:
+
+- `evaluationData* data`
+
+There is a total of four attributes you might want to use. Of them 2 are already familiar:
+
+- `data->scope`: Use this if you need access to the local scope where the operation is taking place.
+- `data->op`: Use this if your operation accepts many possible operators and you want to find out which one was used.
+
+The other two should be used when you are writing an operation that needs to reference the source variable of one of one your operands:
+
+- `data->left`
+- `data->right`
+
+Both are of the type `RefToken` and have 2 important attributes: The `key` and the `origin` of your operand:
+
+- `data->left.key` of type INT or STR and `data->left.source` of type MAP or LIST respectively.
+- `data->right.key` of type INT or STR and `data->right.source` of type MAP or LIST respectively.
+
+They are both of the packTokens and their actual `->type` depend from where your operand came from:
+
+- If `source->type == LIST`, then the `key` will be an index of type `INT` and it came from a `TokenList`.
+- If `source->type == MAP`, then the `key` will be a name of type `STR` and it came from a `TokenMap`.
+- If `source->type == NONE`, it means this is a local variable and it belongs to the local scope.
+
+If your variable is on the local scope, you need to keep in mind some concepts:
+
+1. The TokenMaps, especially the ones used for scopes, may have parent [prototypes](https://github.com/cparse/cparse/wiki/The-Power-of-the-TokenMap#tokenmaps-and-prototypes).
+2. The upmost prototype of a local scope is usually the global scope.
+3. Your variable may be declared in any of the prototype levels of the local scope or even not declared at all, it might just be a new variable.
+
+> Note: To handle this situation there is a special function that allows you to get the actual TokenMap where
+> your variable is declared (or null if it is a new variable) called `findMap()`.
+> For example if you want to get the actual TokenMap where your left operand was declared you could do
+> it like this: `data->scope.findMap(data->left->key)`
+
+To make sure your new operator will work without unexpected behaviors you should consider all these cases.
+
+The easiest and also, the recomended approach is just to copy and modify the built-in definition of the
+assignment operator "=", which is defined in the file [builtin-features/operators.inc][operators.inc]:
+
+[operators.inc]: https://github.com/cparse/cparse/blob/master/builtin-features/operations.inc
+
+```C++
+packToken Assign(const packToken& left, const packToken& right, evaluationData* data) {
+  packToken& key = data->left->key;
+  packToken& origin = data->left->origin;
+
+  // If the left operand has a name:
+  if (key->type == STR) {
+    std::string& var_name = key.asString();
+
+    // If it is an attribute of a TokenMap:
+    if (origin->type == MAP) {
+      TokenMap& map = origin.asMap();
+      map[var_name] = right;
+
+    // If it is a local variable:
+    } else {
+      // Find the parent map where this variable is stored:
+      TokenMap* map = data->scope.findMap(var_name);
+
+      // Note:
+      // It is not possible to assign directly to
+      // the global scope. It would be easy for the user
+      // to do it by accident, thus:
+      if (!map || *map == TokenMap::default_global()) {
+        data->scope[var_name] = right;
+      } else {
+        (*map)[var_name] = right;
+      }
+    }
+  // If the left operand has an index number:
+  } else if (key->type & NUM) {
+    if (origin->type == LIST) {
+      TokenList& list = origin.asList();
+      size_t index = key.asInt();
+      list[index] = right;
+    } else {
+      throw std::domain_error("Left operand of assignment is not a list!");
+    }
+  } else {
+    throw undefined_operation(data->op, key, right);
+  }
+  return right;
+}
 ```
 
 ### Operator's Precedence
@@ -138,7 +229,7 @@ To exemplify this if we wanted to set the operator "-" to associate from right-t
 
 ### Operation Matching Loop
 
-To execute an operation, first the calculator identify the correct function to use. This process is done by the Operation Matching Loop.
+To execute an operation, first, the calculator identify the correct function to use. This process is done by the Operation Matching Loop.
 
 Internally the operations are stored by key, where the key is the operator string, e.g.: "==" or "+". So the first step when matching operations is to find the operations that work with that specific operator. All others are discarded. If no match is found for that specific operator then the operation matching loop starts again for the operations that use the `ANY_OP` wildcard operator.
 
